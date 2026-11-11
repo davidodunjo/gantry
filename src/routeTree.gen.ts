@@ -12,25 +12,40 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DocsRouteRouteImport } from './routes/_docs/route'
 import { Route as DocsInstallationRouteRouteImport } from './routes/_docs/installation/route'
+import { Route as DocsComponentsAccordionRouteImport } from './routes/_docs/components.accordion'
+import { Route as DocsComponentsAlertRouteImport } from './routes/_docs/components.alert'
 import { Route as DocsComponentsAlertDialogRouteImport } from './routes/_docs/components.alert-dialog'
+import { Route as DocsComponentsAspectRatioRouteImport } from './routes/_docs/components.aspect-ratio'
 import { Route as DocsComponentsAvatarRouteImport } from './routes/_docs/components.avatar'
 import { Route as DocsComponentsBadgeRouteImport } from './routes/_docs/components.badge'
 import { Route as DocsComponentsBadgeGroupRouteImport } from './routes/_docs/components.badge-group'
+import { Route as DocsComponentsBreadcrumbRouteImport } from './routes/_docs/components.breadcrumb'
 import { Route as DocsComponentsButtonRouteImport } from './routes/_docs/components.button'
 import { Route as DocsComponentsButtonGroupRouteImport } from './routes/_docs/components.button-group'
 import { Route as DocsComponentsCalendarRouteImport } from './routes/_docs/components.calendar'
 import { Route as DocsComponentsCardRouteImport } from './routes/_docs/components.card'
 import { Route as DocsComponentsCheckboxRouteImport } from './routes/_docs/components.checkbox'
+import { Route as DocsComponentsCollapsibleRouteImport } from './routes/_docs/components.collapsible'
 import { Route as DocsComponentsComboboxRouteImport } from './routes/_docs/components.combobox'
+import { Route as DocsComponentsContextMenuRouteImport } from './routes/_docs/components.context-menu'
 import { Route as DocsComponentsDialogRouteImport } from './routes/_docs/components.dialog'
+import { Route as DocsComponentsDrawerRouteImport } from './routes/_docs/components.drawer'
 import { Route as DocsComponentsDropdownMenuRouteImport } from './routes/_docs/components.dropdown-menu'
 import { Route as DocsComponentsEmptyRouteImport } from './routes/_docs/components.empty'
+import { Route as DocsComponentsFieldRouteImport } from './routes/_docs/components.field'
+import { Route as DocsComponentsHoverCardRouteImport } from './routes/_docs/components.hover-card'
 import { Route as DocsComponentsInputRouteImport } from './routes/_docs/components.input'
+import { Route as DocsComponentsInputGroupRouteImport } from './routes/_docs/components.input-group'
+import { Route as DocsComponentsKbdRouteImport } from './routes/_docs/components.kbd'
 import { Route as DocsComponentsLabelRouteImport } from './routes/_docs/components.label'
+import { Route as DocsComponentsMenubarRouteImport } from './routes/_docs/components.menubar'
+import { Route as DocsComponentsNativeSelectRouteImport } from './routes/_docs/components.native-select'
+import { Route as DocsComponentsNavigationMenuRouteImport } from './routes/_docs/components.navigation-menu'
 import { Route as DocsComponentsPaginationRouteImport } from './routes/_docs/components.pagination'
 import { Route as DocsComponentsPopoverRouteImport } from './routes/_docs/components.popover'
 import { Route as DocsComponentsProgressRouteImport } from './routes/_docs/components.progress'
 import { Route as DocsComponentsRadioGroupRouteImport } from './routes/_docs/components.radio-group'
+import { Route as DocsComponentsScrollAreaRouteImport } from './routes/_docs/components.scroll-area'
 import { Route as DocsComponentsSelectRouteImport } from './routes/_docs/components.select'
 import { Route as DocsComponentsSeparatorRouteImport } from './routes/_docs/components.separator'
 import { Route as DocsComponentsSheetRouteImport } from './routes/_docs/components.sheet'
@@ -59,10 +74,26 @@ const DocsInstallationRouteRoute = DocsInstallationRouteRouteImport.update({
   path: '/installation',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsAccordionRoute = DocsComponentsAccordionRouteImport.update({
+  id: '/components/accordion',
+  path: '/components/accordion',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsAlertRoute = DocsComponentsAlertRouteImport.update({
+  id: '/components/alert',
+  path: '/components/alert',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const DocsComponentsAlertDialogRoute =
   DocsComponentsAlertDialogRouteImport.update({
     id: '/components/alert-dialog',
     path: '/components/alert-dialog',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsAspectRatioRoute =
+  DocsComponentsAspectRatioRouteImport.update({
+    id: '/components/aspect-ratio',
+    path: '/components/aspect-ratio',
     getParentRoute: () => DocsRouteRoute,
   } as any)
 const DocsComponentsAvatarRoute = DocsComponentsAvatarRouteImport.update({
@@ -79,6 +110,12 @@ const DocsComponentsBadgeGroupRoute =
   DocsComponentsBadgeGroupRouteImport.update({
     id: '/components/badge-group',
     path: '/components/badge-group',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsBreadcrumbRoute =
+  DocsComponentsBreadcrumbRouteImport.update({
+    id: '/components/breadcrumb',
+    path: '/components/breadcrumb',
     getParentRoute: () => DocsRouteRoute,
   } as any)
 const DocsComponentsButtonRoute = DocsComponentsButtonRouteImport.update({
@@ -107,14 +144,31 @@ const DocsComponentsCheckboxRoute = DocsComponentsCheckboxRouteImport.update({
   path: '/components/checkbox',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsCollapsibleRoute =
+  DocsComponentsCollapsibleRouteImport.update({
+    id: '/components/collapsible',
+    path: '/components/collapsible',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
 const DocsComponentsComboboxRoute = DocsComponentsComboboxRouteImport.update({
   id: '/components/combobox',
   path: '/components/combobox',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsContextMenuRoute =
+  DocsComponentsContextMenuRouteImport.update({
+    id: '/components/context-menu',
+    path: '/components/context-menu',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
 const DocsComponentsDialogRoute = DocsComponentsDialogRouteImport.update({
   id: '/components/dialog',
   path: '/components/dialog',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsDrawerRoute = DocsComponentsDrawerRouteImport.update({
+  id: '/components/drawer',
+  path: '/components/drawer',
   getParentRoute: () => DocsRouteRoute,
 } as any)
 const DocsComponentsDropdownMenuRoute =
@@ -128,9 +182,30 @@ const DocsComponentsEmptyRoute = DocsComponentsEmptyRouteImport.update({
   path: '/components/empty',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsFieldRoute = DocsComponentsFieldRouteImport.update({
+  id: '/components/field',
+  path: '/components/field',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsHoverCardRoute = DocsComponentsHoverCardRouteImport.update({
+  id: '/components/hover-card',
+  path: '/components/hover-card',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const DocsComponentsInputRoute = DocsComponentsInputRouteImport.update({
   id: '/components/input',
   path: '/components/input',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsInputGroupRoute =
+  DocsComponentsInputGroupRouteImport.update({
+    id: '/components/input-group',
+    path: '/components/input-group',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsKbdRoute = DocsComponentsKbdRouteImport.update({
+  id: '/components/kbd',
+  path: '/components/kbd',
   getParentRoute: () => DocsRouteRoute,
 } as any)
 const DocsComponentsLabelRoute = DocsComponentsLabelRouteImport.update({
@@ -138,6 +213,23 @@ const DocsComponentsLabelRoute = DocsComponentsLabelRouteImport.update({
   path: '/components/label',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsMenubarRoute = DocsComponentsMenubarRouteImport.update({
+  id: '/components/menubar',
+  path: '/components/menubar',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsNativeSelectRoute =
+  DocsComponentsNativeSelectRouteImport.update({
+    id: '/components/native-select',
+    path: '/components/native-select',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsNavigationMenuRoute =
+  DocsComponentsNavigationMenuRouteImport.update({
+    id: '/components/navigation-menu',
+    path: '/components/navigation-menu',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
 const DocsComponentsPaginationRoute =
   DocsComponentsPaginationRouteImport.update({
     id: '/components/pagination',
@@ -158,6 +250,12 @@ const DocsComponentsRadioGroupRoute =
   DocsComponentsRadioGroupRouteImport.update({
     id: '/components/radio-group',
     path: '/components/radio-group',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsScrollAreaRoute =
+  DocsComponentsScrollAreaRouteImport.update({
+    id: '/components/scroll-area',
+    path: '/components/scroll-area',
     getParentRoute: () => DocsRouteRoute,
   } as any)
 const DocsComponentsSelectRoute = DocsComponentsSelectRouteImport.update({
@@ -230,25 +328,40 @@ const DocsComponentsTooltipRoute = DocsComponentsTooltipRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/installation': typeof DocsInstallationRouteRoute
+  '/components/accordion': typeof DocsComponentsAccordionRoute
+  '/components/alert': typeof DocsComponentsAlertRoute
   '/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
+  '/components/aspect-ratio': typeof DocsComponentsAspectRatioRoute
   '/components/avatar': typeof DocsComponentsAvatarRoute
   '/components/badge': typeof DocsComponentsBadgeRoute
   '/components/badge-group': typeof DocsComponentsBadgeGroupRoute
+  '/components/breadcrumb': typeof DocsComponentsBreadcrumbRoute
   '/components/button': typeof DocsComponentsButtonRoute
   '/components/button-group': typeof DocsComponentsButtonGroupRoute
   '/components/calendar': typeof DocsComponentsCalendarRoute
   '/components/card': typeof DocsComponentsCardRoute
   '/components/checkbox': typeof DocsComponentsCheckboxRoute
+  '/components/collapsible': typeof DocsComponentsCollapsibleRoute
   '/components/combobox': typeof DocsComponentsComboboxRoute
+  '/components/context-menu': typeof DocsComponentsContextMenuRoute
   '/components/dialog': typeof DocsComponentsDialogRoute
+  '/components/drawer': typeof DocsComponentsDrawerRoute
   '/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/components/empty': typeof DocsComponentsEmptyRoute
+  '/components/field': typeof DocsComponentsFieldRoute
+  '/components/hover-card': typeof DocsComponentsHoverCardRoute
   '/components/input': typeof DocsComponentsInputRoute
+  '/components/input-group': typeof DocsComponentsInputGroupRoute
+  '/components/kbd': typeof DocsComponentsKbdRoute
   '/components/label': typeof DocsComponentsLabelRoute
+  '/components/menubar': typeof DocsComponentsMenubarRoute
+  '/components/native-select': typeof DocsComponentsNativeSelectRoute
+  '/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
   '/components/pagination': typeof DocsComponentsPaginationRoute
   '/components/popover': typeof DocsComponentsPopoverRoute
   '/components/progress': typeof DocsComponentsProgressRoute
   '/components/radio-group': typeof DocsComponentsRadioGroupRoute
+  '/components/scroll-area': typeof DocsComponentsScrollAreaRoute
   '/components/select': typeof DocsComponentsSelectRoute
   '/components/separator': typeof DocsComponentsSeparatorRoute
   '/components/sheet': typeof DocsComponentsSheetRoute
@@ -266,25 +379,40 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/installation': typeof DocsInstallationRouteRoute
+  '/components/accordion': typeof DocsComponentsAccordionRoute
+  '/components/alert': typeof DocsComponentsAlertRoute
   '/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
+  '/components/aspect-ratio': typeof DocsComponentsAspectRatioRoute
   '/components/avatar': typeof DocsComponentsAvatarRoute
   '/components/badge': typeof DocsComponentsBadgeRoute
   '/components/badge-group': typeof DocsComponentsBadgeGroupRoute
+  '/components/breadcrumb': typeof DocsComponentsBreadcrumbRoute
   '/components/button': typeof DocsComponentsButtonRoute
   '/components/button-group': typeof DocsComponentsButtonGroupRoute
   '/components/calendar': typeof DocsComponentsCalendarRoute
   '/components/card': typeof DocsComponentsCardRoute
   '/components/checkbox': typeof DocsComponentsCheckboxRoute
+  '/components/collapsible': typeof DocsComponentsCollapsibleRoute
   '/components/combobox': typeof DocsComponentsComboboxRoute
+  '/components/context-menu': typeof DocsComponentsContextMenuRoute
   '/components/dialog': typeof DocsComponentsDialogRoute
+  '/components/drawer': typeof DocsComponentsDrawerRoute
   '/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/components/empty': typeof DocsComponentsEmptyRoute
+  '/components/field': typeof DocsComponentsFieldRoute
+  '/components/hover-card': typeof DocsComponentsHoverCardRoute
   '/components/input': typeof DocsComponentsInputRoute
+  '/components/input-group': typeof DocsComponentsInputGroupRoute
+  '/components/kbd': typeof DocsComponentsKbdRoute
   '/components/label': typeof DocsComponentsLabelRoute
+  '/components/menubar': typeof DocsComponentsMenubarRoute
+  '/components/native-select': typeof DocsComponentsNativeSelectRoute
+  '/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
   '/components/pagination': typeof DocsComponentsPaginationRoute
   '/components/popover': typeof DocsComponentsPopoverRoute
   '/components/progress': typeof DocsComponentsProgressRoute
   '/components/radio-group': typeof DocsComponentsRadioGroupRoute
+  '/components/scroll-area': typeof DocsComponentsScrollAreaRoute
   '/components/select': typeof DocsComponentsSelectRoute
   '/components/separator': typeof DocsComponentsSeparatorRoute
   '/components/sheet': typeof DocsComponentsSheetRoute
@@ -304,25 +432,40 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_docs': typeof DocsRouteRouteWithChildren
   '/_docs/installation': typeof DocsInstallationRouteRoute
+  '/_docs/components/accordion': typeof DocsComponentsAccordionRoute
+  '/_docs/components/alert': typeof DocsComponentsAlertRoute
   '/_docs/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
+  '/_docs/components/aspect-ratio': typeof DocsComponentsAspectRatioRoute
   '/_docs/components/avatar': typeof DocsComponentsAvatarRoute
   '/_docs/components/badge': typeof DocsComponentsBadgeRoute
   '/_docs/components/badge-group': typeof DocsComponentsBadgeGroupRoute
+  '/_docs/components/breadcrumb': typeof DocsComponentsBreadcrumbRoute
   '/_docs/components/button': typeof DocsComponentsButtonRoute
   '/_docs/components/button-group': typeof DocsComponentsButtonGroupRoute
   '/_docs/components/calendar': typeof DocsComponentsCalendarRoute
   '/_docs/components/card': typeof DocsComponentsCardRoute
   '/_docs/components/checkbox': typeof DocsComponentsCheckboxRoute
+  '/_docs/components/collapsible': typeof DocsComponentsCollapsibleRoute
   '/_docs/components/combobox': typeof DocsComponentsComboboxRoute
+  '/_docs/components/context-menu': typeof DocsComponentsContextMenuRoute
   '/_docs/components/dialog': typeof DocsComponentsDialogRoute
+  '/_docs/components/drawer': typeof DocsComponentsDrawerRoute
   '/_docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/_docs/components/empty': typeof DocsComponentsEmptyRoute
+  '/_docs/components/field': typeof DocsComponentsFieldRoute
+  '/_docs/components/hover-card': typeof DocsComponentsHoverCardRoute
   '/_docs/components/input': typeof DocsComponentsInputRoute
+  '/_docs/components/input-group': typeof DocsComponentsInputGroupRoute
+  '/_docs/components/kbd': typeof DocsComponentsKbdRoute
   '/_docs/components/label': typeof DocsComponentsLabelRoute
+  '/_docs/components/menubar': typeof DocsComponentsMenubarRoute
+  '/_docs/components/native-select': typeof DocsComponentsNativeSelectRoute
+  '/_docs/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
   '/_docs/components/pagination': typeof DocsComponentsPaginationRoute
   '/_docs/components/popover': typeof DocsComponentsPopoverRoute
   '/_docs/components/progress': typeof DocsComponentsProgressRoute
   '/_docs/components/radio-group': typeof DocsComponentsRadioGroupRoute
+  '/_docs/components/scroll-area': typeof DocsComponentsScrollAreaRoute
   '/_docs/components/select': typeof DocsComponentsSelectRoute
   '/_docs/components/separator': typeof DocsComponentsSeparatorRoute
   '/_docs/components/sheet': typeof DocsComponentsSheetRoute
@@ -342,25 +485,40 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/installation'
+    | '/components/accordion'
+    | '/components/alert'
     | '/components/alert-dialog'
+    | '/components/aspect-ratio'
     | '/components/avatar'
     | '/components/badge'
     | '/components/badge-group'
+    | '/components/breadcrumb'
     | '/components/button'
     | '/components/button-group'
     | '/components/calendar'
     | '/components/card'
     | '/components/checkbox'
+    | '/components/collapsible'
     | '/components/combobox'
+    | '/components/context-menu'
     | '/components/dialog'
+    | '/components/drawer'
     | '/components/dropdown-menu'
     | '/components/empty'
+    | '/components/field'
+    | '/components/hover-card'
     | '/components/input'
+    | '/components/input-group'
+    | '/components/kbd'
     | '/components/label'
+    | '/components/menubar'
+    | '/components/native-select'
+    | '/components/navigation-menu'
     | '/components/pagination'
     | '/components/popover'
     | '/components/progress'
     | '/components/radio-group'
+    | '/components/scroll-area'
     | '/components/select'
     | '/components/separator'
     | '/components/sheet'
@@ -378,25 +536,40 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/installation'
+    | '/components/accordion'
+    | '/components/alert'
     | '/components/alert-dialog'
+    | '/components/aspect-ratio'
     | '/components/avatar'
     | '/components/badge'
     | '/components/badge-group'
+    | '/components/breadcrumb'
     | '/components/button'
     | '/components/button-group'
     | '/components/calendar'
     | '/components/card'
     | '/components/checkbox'
+    | '/components/collapsible'
     | '/components/combobox'
+    | '/components/context-menu'
     | '/components/dialog'
+    | '/components/drawer'
     | '/components/dropdown-menu'
     | '/components/empty'
+    | '/components/field'
+    | '/components/hover-card'
     | '/components/input'
+    | '/components/input-group'
+    | '/components/kbd'
     | '/components/label'
+    | '/components/menubar'
+    | '/components/native-select'
+    | '/components/navigation-menu'
     | '/components/pagination'
     | '/components/popover'
     | '/components/progress'
     | '/components/radio-group'
+    | '/components/scroll-area'
     | '/components/select'
     | '/components/separator'
     | '/components/sheet'
@@ -415,25 +588,40 @@ export interface FileRouteTypes {
     | '/'
     | '/_docs'
     | '/_docs/installation'
+    | '/_docs/components/accordion'
+    | '/_docs/components/alert'
     | '/_docs/components/alert-dialog'
+    | '/_docs/components/aspect-ratio'
     | '/_docs/components/avatar'
     | '/_docs/components/badge'
     | '/_docs/components/badge-group'
+    | '/_docs/components/breadcrumb'
     | '/_docs/components/button'
     | '/_docs/components/button-group'
     | '/_docs/components/calendar'
     | '/_docs/components/card'
     | '/_docs/components/checkbox'
+    | '/_docs/components/collapsible'
     | '/_docs/components/combobox'
+    | '/_docs/components/context-menu'
     | '/_docs/components/dialog'
+    | '/_docs/components/drawer'
     | '/_docs/components/dropdown-menu'
     | '/_docs/components/empty'
+    | '/_docs/components/field'
+    | '/_docs/components/hover-card'
     | '/_docs/components/input'
+    | '/_docs/components/input-group'
+    | '/_docs/components/kbd'
     | '/_docs/components/label'
+    | '/_docs/components/menubar'
+    | '/_docs/components/native-select'
+    | '/_docs/components/navigation-menu'
     | '/_docs/components/pagination'
     | '/_docs/components/popover'
     | '/_docs/components/progress'
     | '/_docs/components/radio-group'
+    | '/_docs/components/scroll-area'
     | '/_docs/components/select'
     | '/_docs/components/separator'
     | '/_docs/components/sheet'
@@ -477,11 +665,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsInstallationRouteRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/accordion': {
+      id: '/_docs/components/accordion'
+      path: '/components/accordion'
+      fullPath: '/components/accordion'
+      preLoaderRoute: typeof DocsComponentsAccordionRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/alert': {
+      id: '/_docs/components/alert'
+      path: '/components/alert'
+      fullPath: '/components/alert'
+      preLoaderRoute: typeof DocsComponentsAlertRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/alert-dialog': {
       id: '/_docs/components/alert-dialog'
       path: '/components/alert-dialog'
       fullPath: '/components/alert-dialog'
       preLoaderRoute: typeof DocsComponentsAlertDialogRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/aspect-ratio': {
+      id: '/_docs/components/aspect-ratio'
+      path: '/components/aspect-ratio'
+      fullPath: '/components/aspect-ratio'
+      preLoaderRoute: typeof DocsComponentsAspectRatioRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/avatar': {
@@ -503,6 +712,13 @@ declare module '@tanstack/react-router' {
       path: '/components/badge-group'
       fullPath: '/components/badge-group'
       preLoaderRoute: typeof DocsComponentsBadgeGroupRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/breadcrumb': {
+      id: '/_docs/components/breadcrumb'
+      path: '/components/breadcrumb'
+      fullPath: '/components/breadcrumb'
+      preLoaderRoute: typeof DocsComponentsBreadcrumbRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/button': {
@@ -540,6 +756,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsCheckboxRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/collapsible': {
+      id: '/_docs/components/collapsible'
+      path: '/components/collapsible'
+      fullPath: '/components/collapsible'
+      preLoaderRoute: typeof DocsComponentsCollapsibleRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/combobox': {
       id: '/_docs/components/combobox'
       path: '/components/combobox'
@@ -547,11 +770,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsComboboxRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/context-menu': {
+      id: '/_docs/components/context-menu'
+      path: '/components/context-menu'
+      fullPath: '/components/context-menu'
+      preLoaderRoute: typeof DocsComponentsContextMenuRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/dialog': {
       id: '/_docs/components/dialog'
       path: '/components/dialog'
       fullPath: '/components/dialog'
       preLoaderRoute: typeof DocsComponentsDialogRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/drawer': {
+      id: '/_docs/components/drawer'
+      path: '/components/drawer'
+      fullPath: '/components/drawer'
+      preLoaderRoute: typeof DocsComponentsDrawerRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/dropdown-menu': {
@@ -568,6 +805,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsEmptyRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/field': {
+      id: '/_docs/components/field'
+      path: '/components/field'
+      fullPath: '/components/field'
+      preLoaderRoute: typeof DocsComponentsFieldRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/hover-card': {
+      id: '/_docs/components/hover-card'
+      path: '/components/hover-card'
+      fullPath: '/components/hover-card'
+      preLoaderRoute: typeof DocsComponentsHoverCardRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/input': {
       id: '/_docs/components/input'
       path: '/components/input'
@@ -575,11 +826,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsInputRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/input-group': {
+      id: '/_docs/components/input-group'
+      path: '/components/input-group'
+      fullPath: '/components/input-group'
+      preLoaderRoute: typeof DocsComponentsInputGroupRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/kbd': {
+      id: '/_docs/components/kbd'
+      path: '/components/kbd'
+      fullPath: '/components/kbd'
+      preLoaderRoute: typeof DocsComponentsKbdRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/label': {
       id: '/_docs/components/label'
       path: '/components/label'
       fullPath: '/components/label'
       preLoaderRoute: typeof DocsComponentsLabelRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/menubar': {
+      id: '/_docs/components/menubar'
+      path: '/components/menubar'
+      fullPath: '/components/menubar'
+      preLoaderRoute: typeof DocsComponentsMenubarRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/native-select': {
+      id: '/_docs/components/native-select'
+      path: '/components/native-select'
+      fullPath: '/components/native-select'
+      preLoaderRoute: typeof DocsComponentsNativeSelectRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/navigation-menu': {
+      id: '/_docs/components/navigation-menu'
+      path: '/components/navigation-menu'
+      fullPath: '/components/navigation-menu'
+      preLoaderRoute: typeof DocsComponentsNavigationMenuRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/pagination': {
@@ -608,6 +894,13 @@ declare module '@tanstack/react-router' {
       path: '/components/radio-group'
       fullPath: '/components/radio-group'
       preLoaderRoute: typeof DocsComponentsRadioGroupRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/scroll-area': {
+      id: '/_docs/components/scroll-area'
+      path: '/components/scroll-area'
+      fullPath: '/components/scroll-area'
+      preLoaderRoute: typeof DocsComponentsScrollAreaRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/select': {
@@ -706,25 +999,40 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteRouteChildren {
   DocsInstallationRouteRoute: typeof DocsInstallationRouteRoute
+  DocsComponentsAccordionRoute: typeof DocsComponentsAccordionRoute
+  DocsComponentsAlertRoute: typeof DocsComponentsAlertRoute
   DocsComponentsAlertDialogRoute: typeof DocsComponentsAlertDialogRoute
+  DocsComponentsAspectRatioRoute: typeof DocsComponentsAspectRatioRoute
   DocsComponentsAvatarRoute: typeof DocsComponentsAvatarRoute
   DocsComponentsBadgeRoute: typeof DocsComponentsBadgeRoute
   DocsComponentsBadgeGroupRoute: typeof DocsComponentsBadgeGroupRoute
+  DocsComponentsBreadcrumbRoute: typeof DocsComponentsBreadcrumbRoute
   DocsComponentsButtonRoute: typeof DocsComponentsButtonRoute
   DocsComponentsButtonGroupRoute: typeof DocsComponentsButtonGroupRoute
   DocsComponentsCalendarRoute: typeof DocsComponentsCalendarRoute
   DocsComponentsCardRoute: typeof DocsComponentsCardRoute
   DocsComponentsCheckboxRoute: typeof DocsComponentsCheckboxRoute
+  DocsComponentsCollapsibleRoute: typeof DocsComponentsCollapsibleRoute
   DocsComponentsComboboxRoute: typeof DocsComponentsComboboxRoute
+  DocsComponentsContextMenuRoute: typeof DocsComponentsContextMenuRoute
   DocsComponentsDialogRoute: typeof DocsComponentsDialogRoute
+  DocsComponentsDrawerRoute: typeof DocsComponentsDrawerRoute
   DocsComponentsDropdownMenuRoute: typeof DocsComponentsDropdownMenuRoute
   DocsComponentsEmptyRoute: typeof DocsComponentsEmptyRoute
+  DocsComponentsFieldRoute: typeof DocsComponentsFieldRoute
+  DocsComponentsHoverCardRoute: typeof DocsComponentsHoverCardRoute
   DocsComponentsInputRoute: typeof DocsComponentsInputRoute
+  DocsComponentsInputGroupRoute: typeof DocsComponentsInputGroupRoute
+  DocsComponentsKbdRoute: typeof DocsComponentsKbdRoute
   DocsComponentsLabelRoute: typeof DocsComponentsLabelRoute
+  DocsComponentsMenubarRoute: typeof DocsComponentsMenubarRoute
+  DocsComponentsNativeSelectRoute: typeof DocsComponentsNativeSelectRoute
+  DocsComponentsNavigationMenuRoute: typeof DocsComponentsNavigationMenuRoute
   DocsComponentsPaginationRoute: typeof DocsComponentsPaginationRoute
   DocsComponentsPopoverRoute: typeof DocsComponentsPopoverRoute
   DocsComponentsProgressRoute: typeof DocsComponentsProgressRoute
   DocsComponentsRadioGroupRoute: typeof DocsComponentsRadioGroupRoute
+  DocsComponentsScrollAreaRoute: typeof DocsComponentsScrollAreaRoute
   DocsComponentsSelectRoute: typeof DocsComponentsSelectRoute
   DocsComponentsSeparatorRoute: typeof DocsComponentsSeparatorRoute
   DocsComponentsSheetRoute: typeof DocsComponentsSheetRoute
@@ -742,25 +1050,40 @@ interface DocsRouteRouteChildren {
 
 const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsInstallationRouteRoute: DocsInstallationRouteRoute,
+  DocsComponentsAccordionRoute: DocsComponentsAccordionRoute,
+  DocsComponentsAlertRoute: DocsComponentsAlertRoute,
   DocsComponentsAlertDialogRoute: DocsComponentsAlertDialogRoute,
+  DocsComponentsAspectRatioRoute: DocsComponentsAspectRatioRoute,
   DocsComponentsAvatarRoute: DocsComponentsAvatarRoute,
   DocsComponentsBadgeRoute: DocsComponentsBadgeRoute,
   DocsComponentsBadgeGroupRoute: DocsComponentsBadgeGroupRoute,
+  DocsComponentsBreadcrumbRoute: DocsComponentsBreadcrumbRoute,
   DocsComponentsButtonRoute: DocsComponentsButtonRoute,
   DocsComponentsButtonGroupRoute: DocsComponentsButtonGroupRoute,
   DocsComponentsCalendarRoute: DocsComponentsCalendarRoute,
   DocsComponentsCardRoute: DocsComponentsCardRoute,
   DocsComponentsCheckboxRoute: DocsComponentsCheckboxRoute,
+  DocsComponentsCollapsibleRoute: DocsComponentsCollapsibleRoute,
   DocsComponentsComboboxRoute: DocsComponentsComboboxRoute,
+  DocsComponentsContextMenuRoute: DocsComponentsContextMenuRoute,
   DocsComponentsDialogRoute: DocsComponentsDialogRoute,
+  DocsComponentsDrawerRoute: DocsComponentsDrawerRoute,
   DocsComponentsDropdownMenuRoute: DocsComponentsDropdownMenuRoute,
   DocsComponentsEmptyRoute: DocsComponentsEmptyRoute,
+  DocsComponentsFieldRoute: DocsComponentsFieldRoute,
+  DocsComponentsHoverCardRoute: DocsComponentsHoverCardRoute,
   DocsComponentsInputRoute: DocsComponentsInputRoute,
+  DocsComponentsInputGroupRoute: DocsComponentsInputGroupRoute,
+  DocsComponentsKbdRoute: DocsComponentsKbdRoute,
   DocsComponentsLabelRoute: DocsComponentsLabelRoute,
+  DocsComponentsMenubarRoute: DocsComponentsMenubarRoute,
+  DocsComponentsNativeSelectRoute: DocsComponentsNativeSelectRoute,
+  DocsComponentsNavigationMenuRoute: DocsComponentsNavigationMenuRoute,
   DocsComponentsPaginationRoute: DocsComponentsPaginationRoute,
   DocsComponentsPopoverRoute: DocsComponentsPopoverRoute,
   DocsComponentsProgressRoute: DocsComponentsProgressRoute,
   DocsComponentsRadioGroupRoute: DocsComponentsRadioGroupRoute,
+  DocsComponentsScrollAreaRoute: DocsComponentsScrollAreaRoute,
   DocsComponentsSelectRoute: DocsComponentsSelectRoute,
   DocsComponentsSeparatorRoute: DocsComponentsSeparatorRoute,
   DocsComponentsSheetRoute: DocsComponentsSheetRoute,
