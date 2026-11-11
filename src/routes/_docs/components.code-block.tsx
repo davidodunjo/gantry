@@ -64,6 +64,7 @@ function CodeBlockPage() {
             description="Shows code in a frame that scrolls and copies."
         >
             <ComponentPlayground
+                tall
                 code={`<CodeBlock${rootProps} className="w-lg max-w-full">${headerCode}<CodeBlockContent${contentProps}>{code}</CodeBlockContent></CodeBlock>`}
                 controls={
                     <>
