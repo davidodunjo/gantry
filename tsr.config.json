@@ -1,3 +1,4 @@
 {
-    "target": "react"
+    "target": "react",
+    "routeFileIgnorePattern": "^(api|components|configs|contexts|dialogs|drawers|forms|hooks|lib|models|services|tabs|types|ui|views)$"
 }
