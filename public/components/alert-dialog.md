@@ -197,9 +197,7 @@ Alert Dialog reads these CSS variables. The values are Gantry's theme.
     --color-muted-foreground: var(--muted-foreground);
     --color-border: var(--border);
     --color-input: var(--input);
-    --shadow-skeuomorphic:
-        inset 0 0 0 1px rgb(0 0 0 / 0.18), inset 0 -2px 0 rgb(0 0 0 / 0.05),
-        0 1px 2px rgb(0 0 0 / 0.05);
+    --shadow-skeuomorphic: inset 0 -2px 0 rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
 :root {

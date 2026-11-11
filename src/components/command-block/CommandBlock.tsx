@@ -46,7 +46,7 @@ function CommandBlock({ componentNames }: CommandBlockProps) {
 
     return (
         <div
-            className="flex h-12 w-fit max-w-full items-center gap-1 rounded-full bg-card p-1.5 shadow-[inset_0_-2px_0_rgb(0_0_0/0.05),0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-input ring-inset"
+            className="flex h-12 w-fit max-w-full items-center gap-1 rounded-full bg-card p-1.5 shadow-skeuomorphic ring-1 ring-input ring-inset"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onFocus={() => setIsPaused(true)}
