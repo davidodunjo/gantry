@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Trash01 } from "@untitledui/icons";
 import { useState } from "react";
+import AlertDialogExamples from "@/components/component-examples/AlertDialogExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -39,6 +40,7 @@ function AlertDialogPage() {
 
     return (
         <ComponentPage
+            examples={<AlertDialogExamples />}
             name="Alert Dialog"
             description="Interrupts to confirm an action that cannot be undone."
         >

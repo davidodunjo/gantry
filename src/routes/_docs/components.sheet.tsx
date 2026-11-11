@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import SheetExamples from "@/components/component-examples/SheetExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -29,7 +30,11 @@ function SheetPage() {
     const sideProp = side === "right" ? "" : ` side="${side}"`;
 
     return (
-        <ComponentPage name="Sheet" description="Slides a panel in from the edge of the screen.">
+        <ComponentPage
+            examples={<SheetExamples />}
+            name="Sheet"
+            description="Slides a panel in from the edge of the screen."
+        >
             <ComponentPlayground
                 code={`<Sheet><SheetTrigger render={<Button variant="outline" />}>Edit profile</SheetTrigger><SheetContent${sideProp}>${bodyCode}</SheetContent></Sheet>`}
                 controls={

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import SliderExamples from "@/components/component-examples/SliderExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -26,9 +27,13 @@ function SliderPage() {
     const disabledProp = disabled === "yes" ? " disabled" : "";
 
     return (
-        <ComponentPage name="Slider" description="Picks a value or a range by dragging.">
+        <ComponentPage
+            examples={<SliderExamples />}
+            name="Slider"
+            description="Picks a value or a range by dragging."
+        >
             <ComponentPlayground
-                code={`<Slider ${valueProp}${labelProp}${disabledProp} aria-label="Price" className="w-80" />`}
+                code={`<Slider ${valueProp}${labelProp}${disabledProp} aria-label="Price" className="w-80 max-w-full" />`}
                 controls={
                     <>
                         <PlaygroundControl
@@ -58,7 +63,7 @@ function SliderPage() {
                     format={label === "none" ? undefined : percentFormat}
                     disabled={disabled === "yes"}
                     aria-label="Price"
-                    className="w-80"
+                    className="w-80 max-w-full"
                 />
             </ComponentPlayground>
         </ComponentPage>

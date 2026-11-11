@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import CardExamples from "@/components/component-examples/CardExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -35,10 +36,14 @@ function CardPage() {
     const sizeProp = size === "default" ? "" : ` size="${size}"`;
 
     return (
-        <ComponentPage name="Card" description="Groups related content and actions on a surface.">
+        <ComponentPage
+            examples={<CardExamples />}
+            name="Card"
+            description="Groups related content and actions on a surface."
+        >
             <ComponentPlayground
                 tall
-                code={`<Card${sizeProp} className="w-sm">${headerCode}${contentCode}${footer === "yes" ? footerCode : ""}</Card>`}
+                code={`<Card${sizeProp} className="w-sm max-w-full">${headerCode}${contentCode}${footer === "yes" ? footerCode : ""}</Card>`}
                 controls={
                     <>
                         <PlaygroundControl
@@ -56,7 +61,7 @@ function CardPage() {
                     </>
                 }
             >
-                <Card size={size} className="w-sm">
+                <Card size={size} className="w-sm max-w-full">
                     <CardHeader>
                         <CardTitle>Invite people</CardTitle>
                         <CardDescription>They get an email with a link to join.</CardDescription>

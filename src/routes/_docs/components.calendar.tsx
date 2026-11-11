@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import type { DateRange } from "react-day-picker";
+import CalendarExamples from "@/components/component-examples/CalendarExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -28,7 +29,11 @@ function CalendarPage() {
             : `<Calendar mode="range" selected={range} onSelect={setRange}${captionProp} />`;
 
     return (
-        <ComponentPage name="Calendar" description="Picks a date or a range of dates.">
+        <ComponentPage
+            examples={<CalendarExamples />}
+            name="Calendar"
+            description="Picks a date or a range of dates."
+        >
             <ComponentPlayground
                 tall
                 stageKey={`${mode}-${caption}`}

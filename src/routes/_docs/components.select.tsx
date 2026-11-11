@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HelpCircle } from "@untitledui/icons";
 import { useState } from "react";
+import SelectExamples from "@/components/component-examples/SelectExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -48,9 +49,13 @@ function SelectPage() {
         .join("");
 
     return (
-        <ComponentPage name="Select" description="Picks one option from a list.">
+        <ComponentPage
+            examples={<SelectExamples />}
+            name="Select"
+            description="Picks one option from a list."
+        >
             <ComponentPlayground
-                code={`<div className="grid w-80 gap-1.5"><Label htmlFor="member">Team member${helpCode}</Label><Select required${disabledProp}><SelectTrigger id="member"${sizeProp}${invalidProp}><SelectValue placeholder="Select team member" /></SelectTrigger><SelectContent>${itemsCode}</SelectContent></Select><p className="${hintClass}">${hint}</p></div>`}
+                code={`<div className="grid w-80 max-w-full gap-1.5"><Label htmlFor="member">Team member${helpCode}</Label><Select required${disabledProp}><SelectTrigger id="member"${sizeProp}${invalidProp}><SelectValue placeholder="Select team member" /></SelectTrigger><SelectContent>${itemsCode}</SelectContent></Select><p className="${hintClass}">${hint}</p></div>`}
                 controls={
                     <>
                         <PlaygroundControl
@@ -68,7 +73,7 @@ function SelectPage() {
                     </>
                 }
             >
-                <div className="grid w-80 gap-1.5">
+                <div className="grid w-80 max-w-full gap-1.5">
                     <Label htmlFor="member">
                         Team member
                         <Tooltip>

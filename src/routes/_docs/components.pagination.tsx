@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import PaginationExamples from "@/components/component-examples/PaginationExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -46,7 +47,11 @@ function PaginationPage() {
     };
 
     return (
-        <ComponentPage name="Pagination" description="Moves between pages of results.">
+        <ComponentPage
+            examples={<PaginationExamples />}
+            name="Pagination"
+            description="Moves between pages of results."
+        >
             <ComponentPlayground
                 stageKey="pagination"
                 code={`<Pagination className="w-full"><PaginationContent><PaginationItem><PaginationPrevious href="#" /></PaginationItem>${itemsCode}<PaginationItem><PaginationNext href="#" /></PaginationItem></PaginationContent></Pagination>`}

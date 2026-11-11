@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import TableExamples from "@/components/component-examples/TableExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -67,7 +68,11 @@ function TablePage() {
         .join("");
 
     return (
-        <ComponentPage name="Table" description="Lays out rows of data in columns.">
+        <ComponentPage
+            examples={<TableExamples />}
+            name="Table"
+            description="Lays out rows of data in columns."
+        >
             <ComponentPlayground
                 tall
                 code={`<Table${sizeProp} className="w-lg"><TableHeader><TableRow>${checkHead}<TableHead>Name</TableHead><TableHead>Status</TableHead><TableHead>Role</TableHead></TableRow></TableHeader><TableBody>${rowsCode}</TableBody></Table>`}

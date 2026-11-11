@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import SpinnerExamples from "@/components/component-examples/SpinnerExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -33,7 +34,11 @@ function SpinnerPage() {
     const spinner = <Spinner variant={variant} className={sizeClass} />;
 
     return (
-        <ComponentPage name="Spinner" description="Shows that something is loading.">
+        <ComponentPage
+            examples={<SpinnerExamples />}
+            name="Spinner"
+            description="Shows that something is loading."
+        >
             <ComponentPlayground
                 code={code}
                 controls={

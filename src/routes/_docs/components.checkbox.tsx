@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import CheckboxExamples from "@/components/component-examples/CheckboxExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -24,7 +25,11 @@ function CheckboxPage() {
     const disabledProp = disabled === "yes" ? " disabled" : "";
 
     return (
-        <ComponentPage name="Checkbox" description="Turns one or more choices on or off.">
+        <ComponentPage
+            examples={<CheckboxExamples />}
+            name="Checkbox"
+            description="Turns one or more choices on or off."
+        >
             <ComponentPlayground
                 code={`<Checkbox${sizeProp}${stateProp}${disabledProp} />`}
                 controls={

@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-type CopyButtonProps = { text: string };
+type CopyButtonProps = { text: string; className?: string };
 
-function CopyButton({ text }: CopyButtonProps) {
+function CopyButton({ text, className }: CopyButtonProps) {
     const [isCopied, setIsCopied] = useState(false);
 
     async function handleCopy() {
@@ -18,6 +18,7 @@ function CopyButton({ text }: CopyButtonProps) {
         <Button
             variant="ghost"
             size="icon"
+            className={className}
             aria-label={isCopied ? "Copied" : "Copy"}
             onClick={handleCopy}
         >

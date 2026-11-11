@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import TabsExamples from "@/components/component-examples/TabsExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -41,7 +42,11 @@ function TabsPage() {
         .join("");
 
     return (
-        <ComponentPage name="Tabs" description="Switches between views of related content.">
+        <ComponentPage
+            examples={<TabsExamples />}
+            name="Tabs"
+            description="Switches between views of related content."
+        >
             <ComponentPlayground
                 code={`<Tabs defaultValue="details"${orientationProp}><TabsList${variantProp}${sizeProp}>${triggersCode}</TabsList></Tabs>`}
                 controls={

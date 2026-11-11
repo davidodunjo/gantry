@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { User01 } from "@untitledui/icons";
 import { useState } from "react";
+import AvatarExamples from "@/components/component-examples/AvatarExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -69,7 +70,11 @@ function AvatarPage() {
     }[layout];
 
     return (
-        <ComponentPage name="Avatar" description="Shows a person as an image, initials or an icon.">
+        <ComponentPage
+            examples={<AvatarExamples />}
+            name="Avatar"
+            description="Shows a person as an image, initials or an icon."
+        >
             <ComponentPlayground
                 code={code}
                 controls={

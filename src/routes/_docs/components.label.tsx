@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HelpCircle } from "@untitledui/icons";
 import { useState } from "react";
+import LabelExamples from "@/components/component-examples/LabelExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -31,10 +32,14 @@ function LabelPage() {
     const code =
         control === "checkbox"
             ? `<div className="flex items-center gap-2"><Checkbox id="terms"${controlProps} /><Label htmlFor="terms">Accept terms</Label></div>`
-            : `<div className="group grid w-64 gap-1.5"${groupDisabledProp}><Label htmlFor="email">Email${hasHelp ? helpCode : ""}</Label><Input id="email"${controlProps} placeholder="you@example.com" /></div>`;
+            : `<div className="group grid w-64 max-w-full gap-1.5"${groupDisabledProp}><Label htmlFor="email">Email${hasHelp ? helpCode : ""}</Label><Input id="email"${controlProps} placeholder="you@example.com" /></div>`;
 
     return (
-        <ComponentPage name="Label" description="Names a form control.">
+        <ComponentPage
+            examples={<LabelExamples />}
+            name="Label"
+            description="Names a form control."
+        >
             <ComponentPlayground
                 code={code}
                 controls={
@@ -75,7 +80,7 @@ function LabelPage() {
                     </div>
                 ) : (
                     <div
-                        className="group grid w-64 gap-1.5"
+                        className="group grid w-64 max-w-full gap-1.5"
                         data-disabled={isDisabled ? "true" : undefined}
                     >
                         <Label htmlFor="email">

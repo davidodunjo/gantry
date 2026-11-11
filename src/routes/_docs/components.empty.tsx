@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus, SearchLg } from "@untitledui/icons";
 import { useState } from "react";
+import EmptyExamples from "@/components/component-examples/EmptyExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -33,7 +34,11 @@ function EmptyPage() {
     }[actions];
 
     return (
-        <ComponentPage name="Empty" description="Explains why there is nothing to show yet.">
+        <ComponentPage
+            examples={<EmptyExamples />}
+            name="Empty"
+            description="Explains why there is nothing to show yet."
+        >
             <ComponentPlayground
                 tall
                 code={`<Empty><EmptyHeader>${mediaCode}<EmptyTitle>No projects found</EmptyTitle><EmptyDescription>Nothing matches your search. Try another term.</EmptyDescription></EmptyHeader>${actionsCode}</Empty>`}

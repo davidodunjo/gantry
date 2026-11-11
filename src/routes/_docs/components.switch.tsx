@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import SwitchExamples from "@/components/component-examples/SwitchExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -20,7 +21,11 @@ function SwitchPage() {
     const disabledProp = disabled === "yes" ? " disabled" : "";
 
     return (
-        <ComponentPage name="Switch" description="Applies a setting straight away.">
+        <ComponentPage
+            examples={<SwitchExamples />}
+            name="Switch"
+            description="Applies a setting straight away."
+        >
             <ComponentPlayground
                 code={`<Switch${sizeProp}${stateProp}${disabledProp} />`}
                 controls={

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Archive, Edit01, Trash01 } from "@untitledui/icons";
 import { useState } from "react";
+import ButtonGroupExamples from "@/components/component-examples/ButtonGroupExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -42,7 +43,11 @@ function ButtonGroupPage() {
         .join("");
 
     return (
-        <ComponentPage name="Button Group" description="Joins related buttons into one control.">
+        <ComponentPage
+            examples={<ButtonGroupExamples />}
+            name="Button Group"
+            description="Joins related buttons into one control."
+        >
             <ComponentPlayground
                 code={`<ButtonGroup${orientationProp} aria-label="Actions">${buttonsCode}</ButtonGroup>`}
                 controls={

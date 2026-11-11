@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import PopoverExamples from "@/components/component-examples/PopoverExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -27,7 +28,11 @@ function PopoverPage() {
     const alignProp = align === "center" ? "" : ` align="${align}"`;
 
     return (
-        <ComponentPage name="Popover" description="Shows rich content in a panel beside a trigger.">
+        <ComponentPage
+            examples={<PopoverExamples />}
+            name="Popover"
+            description="Shows rich content in a panel beside a trigger."
+        >
             <ComponentPlayground
                 code={`<Popover><PopoverTrigger render={<Button variant="outline" />}>Dimensions</PopoverTrigger><PopoverContent${alignProp}>${bodyCode}</PopoverContent></Popover>`}
                 controls={

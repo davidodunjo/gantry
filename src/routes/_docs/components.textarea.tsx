@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import TextareaExamples from "@/components/component-examples/TextareaExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -18,7 +19,11 @@ function TextareaPage() {
     const disabledProp = state === "disabled" ? " disabled" : "";
 
     return (
-        <ComponentPage name="Textarea" description="Takes several lines of text.">
+        <ComponentPage
+            examples={<TextareaExamples />}
+            name="Textarea"
+            description="Takes several lines of text."
+        >
             <ComponentPlayground
                 code={`<Textarea${sizeProp}${invalidProp}${disabledProp} placeholder="Add a note" />`}
                 controls={
@@ -39,7 +44,7 @@ function TextareaPage() {
                 }
             >
                 <Textarea
-                    className="w-72"
+                    className="w-72 max-w-full"
                     size={size}
                     aria-invalid={state === "invalid" || undefined}
                     disabled={state === "disabled"}

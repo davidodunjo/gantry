@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import InputExamples from "@/components/component-examples/InputExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -18,7 +19,11 @@ function InputPage() {
     const disabledProp = state === "disabled" ? " disabled" : "";
 
     return (
-        <ComponentPage name="Input" description="Takes a single line of text.">
+        <ComponentPage
+            examples={<InputExamples />}
+            name="Input"
+            description="Takes a single line of text."
+        >
             <ComponentPlayground
                 code={`<Input${sizeProp}${invalidProp}${disabledProp} placeholder="you@example.com" />`}
                 controls={
@@ -39,7 +44,7 @@ function InputPage() {
                 }
             >
                 <Input
-                    className="w-64"
+                    className="w-64 max-w-full"
                     size={size}
                     aria-invalid={state === "invalid" || undefined}
                     disabled={state === "disabled"}

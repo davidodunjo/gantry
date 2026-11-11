@@ -15,7 +15,7 @@ function ThemeToggle() {
         <div
             role="group"
             aria-label="Theme"
-            className="absolute top-4 right-4 z-40 flex rounded-full bg-card p-0.5 shadow-skeuomorphic ring-1 ring-border ring-inset lg:fixed"
+            className="fixed top-3 right-4 z-40 flex rounded-full bg-accent p-0.5 lg:top-4"
         >
             {themeOptions.map(({ theme, label, Icon }) => (
                 <button
@@ -29,7 +29,7 @@ function ThemeToggle() {
                     {activeTheme === theme && (
                         <motion.span
                             layoutId="theme-toggle-indicator"
-                            className="absolute inset-0 rounded-full bg-accent"
+                            className="absolute inset-0 rounded-full bg-thumb shadow-xs ring-1 ring-border ring-inset"
                             transition={{ type: "spring", bounce: 0, duration: 0.3 }}
                         />
                     )}

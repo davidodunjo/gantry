@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "@untitledui/icons";
 import { useState } from "react";
+import BadgeExamples from "@/components/component-examples/BadgeExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -25,7 +26,11 @@ function BadgePage() {
     const iconEnd = icon === "end" ? '<Check data-icon="inline-end" />' : "";
 
     return (
-        <ComponentPage name="Badge" description="Labels a status or category.">
+        <ComponentPage
+            examples={<BadgeExamples />}
+            name="Badge"
+            description="Labels a status or category."
+        >
             <ComponentPlayground
                 code={`<Badge${variantProp}${sizeProp}${shapeProp}>${iconStart}Active${iconEnd}</Badge>`}
                 controls={

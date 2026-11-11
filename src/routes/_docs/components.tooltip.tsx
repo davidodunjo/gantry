@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import TooltipExamples from "@/components/component-examples/TooltipExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -20,6 +21,7 @@ function TooltipPage() {
 
     return (
         <ComponentPage
+            examples={<TooltipExamples />}
             name="Tooltip"
             description="Explains a control when it is hovered or focused."
         >

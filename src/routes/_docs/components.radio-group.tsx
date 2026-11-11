@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import RadioGroupExamples from "@/components/component-examples/RadioGroupExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -37,7 +38,11 @@ function RadioGroupPage() {
         .join("");
 
     return (
-        <ComponentPage name="Radio Group" description="Picks one option from a set.">
+        <ComponentPage
+            examples={<RadioGroupExamples />}
+            name="Radio Group"
+            description="Picks one option from a set."
+        >
             <ComponentPlayground
                 code={`<RadioGroup defaultValue="${selected}"${disabledProp}>${itemsCode}</RadioGroup>`}
                 controls={

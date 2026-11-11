@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus } from "@untitledui/icons";
 import { useState } from "react";
+import ButtonExamples from "@/components/component-examples/ButtonExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -22,7 +23,11 @@ function ButtonPage() {
     const iconEnd = icon === "end" ? '<Plus data-icon="inline-end" />' : "";
 
     return (
-        <ComponentPage name="Button" description="Starts an action or submits a form.">
+        <ComponentPage
+            name="Button"
+            description="Starts an action or submits a form."
+            examples={<ButtonExamples />}
+        >
             <ComponentPlayground
                 code={`<Button${variantProp}${sizeProp}>${iconStart}Continue${iconEnd}</Button>`}
                 controls={

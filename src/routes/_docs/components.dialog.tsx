@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import DialogExamples from "@/components/component-examples/DialogExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -35,7 +36,11 @@ function DialogPage() {
     const closeProp = close === "yes" ? "" : " showCloseButton={false}";
 
     return (
-        <ComponentPage name="Dialog" description="Asks for a decision in a window over the page.">
+        <ComponentPage
+            examples={<DialogExamples />}
+            name="Dialog"
+            description="Asks for a decision in a window over the page."
+        >
             <ComponentPlayground
                 code={`<Dialog><DialogTrigger render={<Button variant="outline" />}>${triggerLabel}</DialogTrigger><DialogContent${closeProp}>${content === "confirm" ? confirmCode : formCode}</DialogContent></Dialog>`}
                 controls={

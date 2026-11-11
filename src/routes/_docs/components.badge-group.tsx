@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "@untitledui/icons";
 import { useState } from "react";
+import BadgeGroupExamples from "@/components/component-examples/BadgeGroupExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -29,7 +30,11 @@ function BadgeGroupPage() {
         : 'Read the changelog<BadgeGroupAddon>New<ArrowRight data-icon="inline-end" /></BadgeGroupAddon>';
 
     return (
-        <ComponentPage name="Badge Group" description="Pairs a short label with a message.">
+        <ComponentPage
+            examples={<BadgeGroupExamples />}
+            name="Badge Group"
+            description="Pairs a short label with a message."
+        >
             <ComponentPlayground
                 code={`<BadgeGroup${variantProp}${sizeProp}${renderProp}>${childrenCode}</BadgeGroup>`}
                 controls={

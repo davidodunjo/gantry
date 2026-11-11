@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import ProgressExamples from "@/components/component-examples/ProgressExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -15,27 +16,31 @@ function ProgressPage() {
     const [display, setDisplay] = useState<(typeof displayOptions)[number]>("label");
     const numericValue = Number(value);
     const code = {
-        label: `<Progress value={${value}} className="w-64"><ProgressLabel>Uploading</ProgressLabel><ProgressValue /></Progress>`,
-        floating: `<Progress value={${value}} aria-label="Uploading" className="w-64"><ProgressValue floating="top" /></Progress>`,
-        bar: `<Progress value={${value}} aria-label="Uploading" className="w-64" />`,
+        label: `<Progress value={${value}} className="w-64 max-w-full"><ProgressLabel>Uploading</ProgressLabel><ProgressValue /></Progress>`,
+        floating: `<Progress value={${value}} aria-label="Uploading" className="w-64 max-w-full"><ProgressValue floating="top" /></Progress>`,
+        bar: `<Progress value={${value}} aria-label="Uploading" className="w-64 max-w-full" />`,
     }[display];
     const stage = {
         label: (
-            <Progress value={numericValue} className="w-64">
+            <Progress value={numericValue} className="w-64 max-w-full">
                 <ProgressLabel>Uploading</ProgressLabel>
                 <ProgressValue />
             </Progress>
         ),
         floating: (
-            <Progress value={numericValue} aria-label="Uploading" className="w-64">
+            <Progress value={numericValue} aria-label="Uploading" className="w-64 max-w-full">
                 <ProgressValue floating="top" />
             </Progress>
         ),
-        bar: <Progress value={numericValue} aria-label="Uploading" className="w-64" />,
+        bar: <Progress value={numericValue} aria-label="Uploading" className="w-64 max-w-full" />,
     }[display];
 
     return (
-        <ComponentPage name="Progress" description="Shows how much of a task is complete.">
+        <ComponentPage
+            examples={<ProgressExamples />}
+            name="Progress"
+            description="Shows how much of a task is complete."
+        >
             <ComponentPlayground
                 code={code}
                 stageKey={display}

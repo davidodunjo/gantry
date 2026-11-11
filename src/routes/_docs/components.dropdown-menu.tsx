@@ -12,6 +12,7 @@ import {
     User01,
 } from "@untitledui/icons";
 import { useState } from "react";
+import DropdownMenuExamples from "@/components/component-examples/DropdownMenuExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -68,7 +69,11 @@ function DropdownMenuPage() {
             : triggerCode.icon;
 
     return (
-        <ComponentPage name="Dropdown Menu" description="Shows a list of actions from a trigger.">
+        <ComponentPage
+            examples={<DropdownMenuExamples />}
+            name="Dropdown Menu"
+            description="Shows a list of actions from a trigger."
+        >
             <ComponentPlayground
                 code={`<DropdownMenu>${triggerMarkup}<DropdownMenuContent>${contentCode}</DropdownMenuContent></DropdownMenu>`}
                 controls={

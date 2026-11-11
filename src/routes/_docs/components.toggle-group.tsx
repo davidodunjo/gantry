@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Bold01, Italic01, Underline01 } from "@untitledui/icons";
 import { useState } from "react";
+import ToggleGroupExamples from "@/components/component-examples/ToggleGroupExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -52,7 +53,11 @@ function ToggleGroupPage() {
     const valueProp = multiple ? `multiple defaultValue={["bold"]}` : `defaultValue={["weekly"]}`;
 
     return (
-        <ComponentPage name="Toggle Group" description="Picks one or more options from a set.">
+        <ComponentPage
+            examples={<ToggleGroupExamples />}
+            name="Toggle Group"
+            description="Picks one or more options from a set."
+        >
             <ComponentPlayground
                 code={`<ToggleGroup ${valueProp}${variantProp}${sizeProp} aria-label="${multiple ? "Text style" : "Period"}">${itemsCode}</ToggleGroup>`}
                 controls={

@@ -1,0 +1,42 @@
+export const sampleTeam = [
+    {
+        name: "Olivia Rhye",
+        initials: "OR",
+        email: "olivia@example.com",
+        handle: "@olivia",
+        role: "Product Designer",
+        status: "Active",
+    },
+    {
+        name: "Phoenix Baker",
+        initials: "PB",
+        email: "phoenix@example.com",
+        handle: "@phoenix",
+        role: "Product Manager",
+        status: "Active",
+    },
+    {
+        name: "Lana Steiner",
+        initials: "LS",
+        email: "lana@example.com",
+        handle: "@lana",
+        role: "Frontend Developer",
+        status: "Away",
+    },
+    {
+        name: "Demi Wilkinson",
+        initials: "DW",
+        email: "demi@example.com",
+        handle: "@demi",
+        role: "Backend Developer",
+        status: "Active",
+    },
+    {
+        name: "Candice Wu",
+        initials: "CW",
+        email: "candice@example.com",
+        handle: "@candice",
+        role: "Fullstack Developer",
+        status: "Invited",
+    },
+] as const;

@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { motion } from "motion/react";
 import { type ReactNode, useState } from "react";
 import PlaygroundCode from "@/components/component-playground/PlaygroundCode";
@@ -78,15 +79,17 @@ function ComponentPlayground({
     const formattedCode = codeLines.join("\n");
 
     return (
-        <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border ring-inset">
-            <div className={tall ? "relative h-[26rem]" : "relative h-60"}>
+        <div className="overflow-hidden rounded-3xl bg-card shadow-xs ring-1 ring-border ring-inset">
+            <div className="relative">
                 <div className="absolute top-3 right-3 z-10 flex items-center gap-1">
-                    {view === "code" && <CopyButton text={formattedCode} />}
+                    {view === "code" && (
+                        <CopyButton text={formattedCode} className="size-8 rounded-full" />
+                    )}
 
                     <div
                         role="group"
                         aria-label="View"
-                        className="flex rounded-full bg-card p-0.5 shadow-skeuomorphic ring-1 ring-border ring-inset"
+                        className="flex rounded-full bg-accent p-0.5"
                     >
                         {viewOptions.map((option) => (
                             <button
@@ -94,13 +97,17 @@ function ComponentPlayground({
                                 type="button"
                                 aria-pressed={view === option}
                                 onClick={() => setView(option)}
-                                className="relative h-7 rounded-full px-3 text-[13px] text-muted-foreground capitalize transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:text-foreground"
+                                className="relative h-7 cursor-pointer rounded-full px-3 text-[13px] text-muted-foreground capitalize transition-colors duration-100 ease-linear hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:text-foreground"
                             >
                                 {view === option && (
                                     <motion.span
                                         layoutId="playground-view"
-                                        className="absolute inset-0 rounded-full bg-accent"
-                                        transition={{ type: "spring", bounce: 0, duration: 0.3 }}
+                                        className="absolute inset-0 rounded-full bg-thumb shadow-xs ring-1 ring-border ring-inset"
+                                        transition={{
+                                            type: "spring",
+                                            bounce: 0.15,
+                                            duration: 0.35,
+                                        }}
                                     />
                                 )}
                                 <span className="relative">{option}</span>
@@ -109,34 +116,41 @@ function ComponentPlayground({
                     </div>
                 </div>
 
-                <motion.div
-                    key={view}
-                    className="h-full"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                >
-                    {view === "preview" ? (
-                        <div className="relative grid h-full place-items-center px-6">
-                            <div className="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] bg-size-[16px_16px]" />
-
-                            <motion.div
-                                key={stageKey ?? code}
-                                className="relative"
-                                initial={{ opacity: 0.5, scale: 0.94 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ type: "spring", bounce: 0.25, duration: 0.35 }}
-                            >
-                                {children}
-                            </motion.div>
-                        </div>
-                    ) : (
-                        <PlaygroundCode code={formattedCode} />
+                <div
+                    className={cn(
+                        "relative grid grid-cols-[minmax(0,1fr)] place-items-center px-4 pt-16 pb-8 sm:px-6",
+                        tall ? "min-h-[26rem]" : "min-h-64",
+                        view === "code" && "invisible",
                     )}
-                </motion.div>
+                >
+                    <div className="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] bg-size-[16px_16px]" />
+
+                    <motion.div
+                        key={stageKey ?? code}
+                        className="relative max-w-full"
+                        initial={{ opacity: 0.5, scale: 0.94 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ type: "spring", bounce: 0.25, duration: 0.35 }}
+                    >
+                        {children}
+                    </motion.div>
+                </div>
+
+                {view === "code" && (
+                    <motion.div
+                        className="absolute inset-0"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.2 }}
+                    >
+                        <PlaygroundCode code={formattedCode} />
+                    </motion.div>
+                )}
             </div>
 
-            <div className="space-y-3 border-t p-4">{controls}</div>
+            <div className="flex flex-wrap gap-x-5 gap-y-3 px-3 pb-3 sm:px-4 sm:pb-4">
+                {controls}
+            </div>
         </div>
     );
 }

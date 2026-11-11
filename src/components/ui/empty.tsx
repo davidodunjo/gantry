@@ -31,7 +31,7 @@ const emptyMediaVariants = cva(
         variants: {
             variant: {
                 default: "",
-                icon: "size-12 rounded-[10px] bg-card text-foreground/55 shadow-skeuomorphic ring-1 ring-input ring-inset before:absolute before:top-1/2 before:left-1/2 before:-z-10 before:size-60 before:-translate-1/2 before:rounded-full before:bg-[repeating-radial-gradient(circle,transparent_0_23px,var(--border)_23px_24px)] before:mask-[radial-gradient(circle,black_20%,transparent_70%)] [&_svg:not([class*='size-'])]:size-6",
+                icon: "size-12 rounded-[10px] bg-card text-foreground/55 shadow-skeuomorphic ring-1 ring-input ring-inset before:pointer-events-none before:absolute before:top-1/2 before:left-1/2 before:-z-10 before:size-60 before:-translate-1/2 before:rounded-full before:bg-[repeating-radial-gradient(circle,transparent_0_23px,var(--border)_23px_24px)] before:mask-[radial-gradient(circle,black_20%,transparent_70%)] [&_svg:not([class*='size-'])]:size-6",
             },
         },
         defaultVariants: {

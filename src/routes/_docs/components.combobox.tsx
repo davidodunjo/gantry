@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import ComboboxExamples from "@/components/component-examples/ComboboxExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -37,9 +38,13 @@ function ComboboxPage() {
     const clearProp = clear === "yes" ? " showClear" : "";
 
     return (
-        <ComponentPage name="Combobox" description="Searches a list and picks an option.">
+        <ComponentPage
+            examples={<ComboboxExamples />}
+            name="Combobox"
+            description="Searches a list and picks an option."
+        >
             <ComponentPlayground
-                code={`<Combobox items={members}><ComboboxInput${sizeProp}${clearProp} placeholder="Search team members" aria-label="Team member" className="w-80" /><ComboboxContent><ComboboxEmpty>No members found.</ComboboxEmpty><ComboboxList>{(member) => <ComboboxItem key={member} value={member}>{member}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox>`}
+                code={`<Combobox items={members}><ComboboxInput${sizeProp}${clearProp} placeholder="Search team members" aria-label="Team member" className="w-80 max-w-full" /><ComboboxContent><ComboboxEmpty>No members found.</ComboboxEmpty><ComboboxList>{(member) => <ComboboxItem key={member} value={member}>{member}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox>`}
                 controls={
                     <>
                         <PlaygroundControl
@@ -63,7 +68,7 @@ function ComboboxPage() {
                         showClear={clear === "yes"}
                         placeholder="Search team members"
                         aria-label="Team member"
-                        className="w-80"
+                        className="w-80 max-w-full"
                     />
                     <ComboboxContent>
                         <ComboboxEmpty>No members found.</ComboboxEmpty>

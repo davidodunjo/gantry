@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Bookmark } from "@untitledui/icons";
 import { useState } from "react";
+import ToggleExamples from "@/components/component-examples/ToggleExamples";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
@@ -27,7 +28,11 @@ function TogglePage() {
         : '<Bookmark data-icon="inline-start" />Bookmark';
 
     return (
-        <ComponentPage name="Toggle" description="Turns an option on or off with one button.">
+        <ComponentPage
+            examples={<ToggleExamples />}
+            name="Toggle"
+            description="Turns an option on or off with one button."
+        >
             <ComponentPlayground
                 code={`<Toggle aria-label="Bookmark"${variantProp}${sizeProp}>${childrenCode}</Toggle>`}
                 controls={
