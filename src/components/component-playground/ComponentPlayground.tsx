@@ -79,7 +79,7 @@ function ComponentPlayground({
     const formattedCode = codeLines.join("\n");
 
     return (
-        <div className="overflow-hidden rounded-3xl bg-card shadow-skeuomorphic ring-1 ring-input ring-inset">
+        <div className="overflow-hidden rounded-3xl bg-card shadow-[inset_0_-2px_0_rgb(0_0_0/0.05),0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-input ring-inset">
             <div className="relative">
                 <div className="absolute top-3 right-3 z-10 flex items-center gap-1">
                     {view === "code" && (
