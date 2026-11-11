@@ -128,7 +128,7 @@ Each part sets `data-slot` to its kebab-case name, such as `context-menu-item`. 
 
 ## Sizes
 
-Context Menu has one size: 36px items with 14px medium text in a 216px popup.
+Context Menu has one size, as compact as shadcn's: 28px items with 14px medium text in a popup at least 128px wide.
 
 ## Anatomy
 

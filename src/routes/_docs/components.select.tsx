@@ -55,7 +55,7 @@ function SelectPage() {
             description="Picks one option from a list."
         >
             <ComponentPlayground
-                code={`<div className="grid w-80 max-w-full gap-1.5"><Label htmlFor="member">Team member${helpCode}</Label><Select required${disabledProp}><SelectTrigger id="member"${sizeProp}${invalidProp}><SelectValue placeholder="Select team member" /></SelectTrigger><SelectContent>${itemsCode}</SelectContent></Select><p className="${hintClass}">${hint}</p></div>`}
+                code={`<div className="grid w-80 max-w-full gap-1.5"><Label htmlFor="member">Team member${helpCode}</Label><Select required${sizeProp}${disabledProp}><SelectTrigger id="member"${invalidProp}><SelectValue placeholder="Select team member" /></SelectTrigger><SelectContent>${itemsCode}</SelectContent></Select><p className="${hintClass}">${hint}</p></div>`}
                 controls={
                     <>
                         <PlaygroundControl
@@ -83,8 +83,8 @@ function SelectPage() {
                             <TooltipContent>Only members of this workspace.</TooltipContent>
                         </Tooltip>
                     </Label>
-                    <Select required disabled={state === "disabled"}>
-                        <SelectTrigger id="member" size={size} aria-invalid={invalid || undefined}>
+                    <Select required size={size} disabled={state === "disabled"}>
+                        <SelectTrigger id="member" aria-invalid={invalid || undefined}>
                             <SelectValue placeholder="Select team member" />
                         </SelectTrigger>
                         <SelectContent>

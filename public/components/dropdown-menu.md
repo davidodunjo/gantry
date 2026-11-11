@@ -61,7 +61,7 @@ bun add @base-ui/react @untitledui/icons cn tw-animate-css
 
 2. Add `@import "tw-animate-css";` and the design tokens in the [Required tokens](#required-tokens) section to your global CSS.
 
-3. Save the source in the [Source](#source) section as `components/ui/dropdown-menu.tsx`.
+3. Save the source in the [Source](#source) section as `components/ui/dropdown-menu.tsx`, and Gantry's `components/ui/list-item.ts` beside it. Every list's items share that file's padding.
 
 4. Update the import paths to match your project.
 
@@ -224,19 +224,19 @@ Accept every prop of Base UI's `Menu.SubmenuRoot`, `Menu.SubmenuTrigger` and Gan
 
 ## Sizes
 
-Dropdown Menu has one size, from Untitled: 36px items with 14px medium text in a 216px popup.
+Dropdown Menu has one size, as compact as shadcn's: 28px items with 14px medium text in a popup at least 128px wide.
 
 ## Anatomy
 
-| Part      | Value                                                                         | Purpose          |
-| --------- | ----------------------------------------------------------------------------- | ---------------- |
-| Popup     | `w-54`, `rounded-lg`, `bg-popover`, `ring-1 ring-border`, `shadow-lg`, `py-1` | Holds the items. |
-| Item      | `mx-1.5`, `px-2.5 py-2`, `rounded-md`, `gap-2`, `text-sm font-medium`         | One action.      |
-| Icon      | 16px, `stroke-[2.25px]`, `text-foreground/40`                                 | Leading glyph.   |
-| Check     | 16px, `text-primary`, before the text                                         | Checked state.   |
-| Shortcut  | `text-xs font-medium text-muted-foreground`, `ms-auto`                        | Keyboard hint.   |
-| Label     | `text-xs font-medium text-muted-foreground`, `px-4`                           | Names a group.   |
-| Separator | 1px, `bg-border`, full width, `my-1`                                          | Splits groups.   |
+| Part      | Value                                                                             | Purpose          |
+| --------- | --------------------------------------------------------------------------------- | ---------------- |
+| Popup     | `min-w-32`, `rounded-lg`, `bg-popover`, `ring-1 ring-border`, `shadow-lg`, `py-1` | Holds the items. |
+| Item      | `mx-1`, `px-1.5 py-1`, `rounded-md`, `gap-1.5`, `text-sm font-medium`             | One action.      |
+| Icon      | 16px, `stroke-[2.25px]`, `text-foreground/40`                                     | Leading glyph.   |
+| Check     | 16px, `text-primary`, before the text                                             | Checked state.   |
+| Shortcut  | `text-xs font-medium text-muted-foreground`, `ms-auto`                            | Keyboard hint.   |
+| Label     | `text-xs font-medium text-muted-foreground`, `px-4`                               | Names a group.   |
+| Separator | 1px, `bg-border`, full width, `my-1`                                              | Splits groups.   |
 
 ## States
 
@@ -292,7 +292,7 @@ Dropdown Menu reads these CSS variables. The values are Gantry's theme.
 | Topic     | shadcn                         | Gantry                                                 |
 | --------- | ------------------------------ | ------------------------------------------------------ |
 | Width     | Trigger width, 128px minimum   | 216px, never narrower than the trigger, from Untitled  |
-| Items     | 28px, regular weight, `px-1.5` | 36px, `font-medium`, `px-2.5`, size from Untitled      |
+| Items     | 28px, regular weight, `px-1.5` | 28px, `font-medium`, `px-1.5`, as compact as shadcn    |
 | Check     | At the end, `pr-8` items       | Before the text, from Untitled                         |
 | Icons     | Inherit the text color         | `text-foreground/40`, from Untitled                    |
 | Separator | Bleeds to the popup edge       | Full width with 4px above and below                    |
@@ -316,12 +316,15 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Check, ChevronRight } from "@untitledui/icons";
 import { cn } from "cn";
 import type { ComponentProps } from "react";
+import { listItemClassName, listLabelClassName } from "@/components/ui/list-item";
 
-const menuItemClassName =
-    "group/dropdown-menu-item relative mx-1.5 my-px flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-sm font-medium text-foreground/80 outline-none select-none transition-colors duration-100 ease-linear data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-foreground data-inset:ps-8.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:stroke-[2.25px] [&_svg:not([class*='text-'])]:text-foreground/40";
+const menuItemClassName = cn(
+    listItemClassName,
+    "group/dropdown-menu-item text-foreground/80 transition-colors duration-100 ease-linear data-highlighted:text-foreground data-inset:ps-7 [&_svg:not([class*='size-'])]:stroke-[2.25px]",
+);
 
 const menuPopupClassName =
-    "data-[side=bottom]:slide-in-from-top-0.5 data-[side=inline-end]:slide-in-from-left-0.5 data-[side=inline-start]:slide-in-from-right-0.5 data-[side=left]:slide-in-from-right-0.5 data-[side=right]:slide-in-from-left-0.5 data-[side=top]:slide-in-from-bottom-0.5 max-h-(--available-height) w-54 min-w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover py-1 text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-150 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0";
+    "data-[side=bottom]:slide-in-from-top-0.5 data-[side=inline-end]:slide-in-from-left-0.5 data-[side=inline-start]:slide-in-from-right-0.5 data-[side=left]:slide-in-from-right-0.5 data-[side=right]:slide-in-from-left-0.5 data-[side=top]:slide-in-from-bottom-0.5 max-h-(--available-height) min-w-[max(--spacing(32),var(--anchor-width))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-150 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0";
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
     return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
@@ -376,10 +379,7 @@ function DropdownMenuLabel({
         <MenuPrimitive.GroupLabel
             data-slot="dropdown-menu-label"
             data-inset={inset}
-            className={cn(
-                "px-4 pt-2 pb-1 text-xs font-medium text-muted-foreground data-inset:ps-10",
-                className,
-            )}
+            className={cn(listLabelClassName, "data-inset:ps-7", className)}
             {...props}
         />
     );
@@ -425,7 +425,7 @@ function DropdownMenuSubTrigger({
             data-inset={inset}
             className={cn(
                 menuItemClassName,
-                "pe-1.5 data-popup-open:bg-accent data-popup-open:text-foreground",
+                "pe-1 data-popup-open:bg-accent data-popup-open:text-foreground",
                 className,
             )}
             {...props}
@@ -517,7 +517,7 @@ function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.
     return (
         <MenuPrimitive.Separator
             data-slot="dropdown-menu-separator"
-            className={cn("my-1 h-px bg-border", className)}
+            className={cn("-mx-1 my-1 h-px bg-border", className)}
             {...props}
         />
     );

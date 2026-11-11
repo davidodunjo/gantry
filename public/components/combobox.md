@@ -40,7 +40,7 @@ const members = ["Olivia Rhye", "Phoenix Baker", "Lana Steiner"];
 
 - The list opens when the user types, presses the down arrow or clicks the chevron.
 - `items` drives filtering. `ComboboxList` takes a function that renders each match.
-- `size` goes on `ComboboxInput`. The field matches Input's and Select's heights.
+- `size` goes on `Combobox`, and sets both the field and its items. The field matches Input's and Select's heights.
 - `showClear` adds a clear button once a value is chosen.
 
 ## Installation
@@ -63,7 +63,7 @@ bun add @base-ui/react @untitledui/icons class-variance-authority cn tw-animate-
 
 2. Add `@import "tw-animate-css";` and the design tokens in the [Required tokens](#required-tokens) section to your global CSS.
 
-3. Save the source in the [Source](#source) section as `components/ui/combobox.tsx`.
+3. Save the source in the [Source](#source) section as `components/ui/combobox.tsx`, and Gantry's `components/ui/list-item.ts` beside it. Every list's items share that file's padding.
 
 4. Update the import paths to match your project.
 
@@ -140,27 +140,27 @@ const anchor = useComboboxAnchor();
 
 Accepts every prop of Base UI's `Combobox.Root`.
 
-| Prop            | Type                       | Default | Description                            |
-| --------------- | -------------------------- | ------- | -------------------------------------- |
-| `items`         | `readonly any[]`           | none    | Options to filter and render.          |
-| `value`         | `any`                      | none    | Controlled value.                      |
-| `defaultValue`  | `any`                      | none    | Initial uncontrolled value.            |
-| `onValueChange` | `(value, details) => void` | none    | Called when the value changes.         |
-| `multiple`      | `boolean`                  | `false` | Allows several values, shown as chips. |
-| `disabled`      | `boolean`                  | `false` | Disables the field.                    |
-| `required`      | `boolean`                  | `false` | Requires a value before submit.        |
-| `name`          | `string`                   | none    | Field name for form submission.        |
+| Prop            | Type                        | Default     | Description                            |
+| --------------- | --------------------------- | ----------- | -------------------------------------- |
+| `size`          | `"default" \| "md" \| "lg"` | `"default"` | Field and item size.                   |
+| `items`         | `readonly any[]`            | none        | Options to filter and render.          |
+| `value`         | `any`                       | none        | Controlled value.                      |
+| `defaultValue`  | `any`                       | none        | Initial uncontrolled value.            |
+| `onValueChange` | `(value, details) => void`  | none        | Called when the value changes.         |
+| `multiple`      | `boolean`                   | `false`     | Allows several values, shown as chips. |
+| `disabled`      | `boolean`                   | `false`     | Disables the field.                    |
+| `required`      | `boolean`                   | `false`     | Requires a value before submit.        |
+| `name`          | `string`                    | none        | Field name for form submission.        |
 
 ### ComboboxInput
 
-Accepts every prop of Base UI's `Combobox.Input` except the native `size`.
+Accepts every prop of Base UI's `Combobox.Input`. Its size comes from `Combobox`.
 
-| Prop          | Type                        | Default     | Description                               |
-| ------------- | --------------------------- | ----------- | ----------------------------------------- |
-| `size`        | `"default" \| "md" \| "lg"` | `"default"` | Field height.                             |
-| `showTrigger` | `boolean`                   | `true`      | Shows the chevron that opens the list.    |
-| `showClear`   | `boolean`                   | `false`     | Shows a clear button once a value is set. |
-| `className`   | `string`                    | none        | Applied to the field wrapper.             |
+| Prop          | Type      | Default | Description                               |
+| ------------- | --------- | ------- | ----------------------------------------- |
+| `showTrigger` | `boolean` | `true`  | Shows the chevron that opens the list.    |
+| `showClear`   | `boolean` | `false` | Shows a clear button once a value is set. |
+| `className`   | `string`  | none    | Applied to the field wrapper.             |
 
 ### ComboboxContent
 
@@ -190,6 +190,7 @@ Build a multiple-value field. `ComboboxChip` takes `showRemove` (default `true`)
 | `data-slot="combobox-content"` | Popup   | Set automatically.                     |
 | `data-slot="combobox-item"`    | Item    | Set automatically.                     |
 | `data-size`                    | Field   | The field size.                        |
+| `data-list-size`               | Popup   | The size its items read.               |
 | `data-popup-open`              | Trigger | Present while open. Turns the chevron. |
 | `data-highlighted`             | Item    | Present under the pointer or keyboard. |
 | `data-selected`                | Item    | Present on the chosen item.            |
@@ -207,7 +208,7 @@ Combobox has no variants.
 | `md`      | 40px   | 16px | 20px        |
 | `lg`      | 44px   | 16px | 20px        |
 
-Items are 36px with 14px text at every size.
+Items are 8px shorter than the field: 28px with 14px text at `default`, 32px with 16px text at `md`, and 36px with 16px text at `lg`. The size lives on the root, so the field and its list always match.
 
 ## Anatomy
 
@@ -218,7 +219,7 @@ Items are 36px with 14px text at every size.
 | Input   | `font-medium`, placeholder `font-normal text-muted-foreground`           | Query and value.         |
 | Chevron | 28px button, turns 180° while open                                       | Opens the list.          |
 | Popup   | `rounded-lg`, `bg-popover`, `ring-1 ring-border`, `shadow-lg`, 256px max | The list.                |
-| Item    | `p-2 pe-2.5`, `rounded-md`, `text-sm font-medium`                        | One option.              |
+| Item    | `px-1.5 py-1`, `rounded-md`, `text-sm font-medium`                       | One option.              |
 | Check   | 16px, `text-primary`, at the end                                         | Marks the chosen item.   |
 | Chip    | 24px, `rounded-md`, `ring-1 ring-input`, `text-xs font-medium`           | One value when multiple. |
 
@@ -288,7 +289,7 @@ Combobox reads these CSS variables. The values are Gantry's theme.
 | Search | None                                 | Leading `SearchLg` icon, from Untitled                   |
 | Sizes  | None                                 | `default`, `md`, `lg`, matching Select                   |
 | Popup  | 6px away, translucent blur           | 4px away, solid `bg-popover`, `shadow-lg`, from Untitled |
-| Items  | 28px, regular weight, check absolute | 36px, `font-medium`, check in the flow, as Select        |
+| Items  | 28px, regular weight, check absolute | 28px, `font-medium`, check in the flow, as Select        |
 | Chips  | `bg-muted`, 21px                     | Outline chips, 24px                                      |
 | Icons  | Lucide                               | `@untitledui/icons`                                      |
 
@@ -306,11 +307,25 @@ Combobox reads these CSS variables. The values are Gantry's theme.
 ```tsx
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { Check, ChevronDown, SearchLg, XClose } from "@untitledui/icons";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import { type ComponentPropsWithRef, useRef } from "react";
+import { type ComponentPropsWithRef, createContext, use, useRef } from "react";
+import { listItemClassName, listLabelClassName } from "@/components/ui/list-item";
 
-const Combobox = ComboboxPrimitive.Root;
+type ComboboxSize = "default" | "md" | "lg";
+
+const ComboboxSizeContext = createContext<ComboboxSize>("default");
+
+function Combobox<Value, Multiple extends boolean | undefined = false>({
+    size = "default",
+    ...props
+}: ComboboxPrimitive.Root.Props<Value, Multiple> & { size?: ComboboxSize }) {
+    return (
+        <ComboboxSizeContext value={size}>
+            <ComboboxPrimitive.Root {...props} />
+        </ComboboxSizeContext>
+    );
+}
 
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
     return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />;
@@ -370,13 +385,10 @@ function ComboboxInput({
     disabled = false,
     showTrigger = true,
     showClear = false,
-    size = "default",
     ...props
-}: Omit<ComboboxPrimitive.Input.Props, "size"> &
-    VariantProps<typeof comboboxInputVariants> & {
-        showTrigger?: boolean;
-        showClear?: boolean;
-    }) {
+}: ComboboxPrimitive.Input.Props & { showTrigger?: boolean; showClear?: boolean }) {
+    const size = use(ComboboxSizeContext);
+
     return (
         <ComboboxPrimitive.InputGroup
             data-slot="combobox-input"
@@ -409,6 +421,8 @@ function ComboboxContent({
         ComboboxPrimitive.Positioner.Props,
         "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
     >) {
+    const size = use(ComboboxSizeContext);
+
     return (
         <ComboboxPrimitive.Portal>
             <ComboboxPrimitive.Positioner
@@ -421,6 +435,7 @@ function ComboboxContent({
             >
                 <ComboboxPrimitive.Popup
                     data-slot="combobox-content"
+                    data-list-size={size}
                     className={cn(
                         "group/combobox-content data-[side=bottom]:slide-in-from-top-0.5 data-[side=top]:slide-in-from-bottom-0.5 relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-150 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0",
                         className,
@@ -437,7 +452,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
         <ComboboxPrimitive.List
             data-slot="combobox-list"
             className={cn(
-                "flex max-h-[min(--spacing(64),var(--available-height))] scroll-py-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-1.5 py-[5px] data-empty:p-0",
+                "flex max-h-[min(--spacing(64),var(--available-height))] scroll-py-1 flex-col overflow-y-auto overscroll-contain p-1 data-empty:p-0",
                 className,
             )}
             {...props}
@@ -450,7 +465,8 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
         <ComboboxPrimitive.Item
             data-slot="combobox-item"
             className={cn(
-                "relative flex w-full shrink-0 cursor-pointer items-center gap-2 rounded-md p-2 pe-2.5 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_span]:font-normal [&_span]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+                listItemClassName,
+                "shrink-0 text-foreground data-selected:bg-accent [&_span]:font-normal [&_span]:text-muted-foreground",
                 className,
             )}
             {...props}
@@ -459,7 +475,7 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
             <ComboboxPrimitive.ItemIndicator
                 render={<span data-slot="combobox-item-indicator" className="ms-auto flex" />}
             >
-                <Check className="size-4 stroke-[2.25px] text-primary" />
+                <Check className="stroke-[2.25px] text-primary" />
             </ComboboxPrimitive.ItemIndicator>
         </ComboboxPrimitive.Item>
     );
@@ -469,7 +485,7 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
     return (
         <ComboboxPrimitive.Group
             data-slot="combobox-group"
-            className={cn("flex flex-col gap-0.5", className)}
+            className={cn("flex flex-col", className)}
             {...props}
         />
     );
@@ -479,7 +495,7 @@ function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Pro
     return (
         <ComboboxPrimitive.GroupLabel
             data-slot="combobox-label"
-            className={cn("px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground", className)}
+            className={cn(listLabelClassName, className)}
             {...props}
         />
     );
@@ -506,7 +522,7 @@ function ComboboxSeparator({ className, ...props }: ComboboxPrimitive.Separator.
     return (
         <ComboboxPrimitive.Separator
             data-slot="combobox-separator"
-            className={cn("-mx-1.5 my-1 h-px shrink-0 bg-border", className)}
+            className={cn("-mx-1 my-1 h-px shrink-0 bg-border", className)}
             {...props}
         />
     );

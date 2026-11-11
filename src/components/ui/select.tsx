@@ -1,10 +1,24 @@
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Check, ChevronDown, ChevronUp } from "@untitledui/icons";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import type { ComponentProps } from "react";
+import { type ComponentProps, createContext, use } from "react";
+import { listItemClassName, listLabelClassName } from "@/components/ui/list-item";
 
-const Select = SelectPrimitive.Root;
+type SelectSize = "default" | "md" | "lg";
+
+const SelectSizeContext = createContext<SelectSize>("default");
+
+function Select<Value, Multiple extends boolean | undefined = false>({
+    size = "default",
+    ...props
+}: SelectPrimitive.Root.Props<Value, Multiple> & { size?: SelectSize }) {
+    return (
+        <SelectSizeContext value={size}>
+            <SelectPrimitive.Root {...props} />
+        </SelectSizeContext>
+    );
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
     return (
@@ -42,12 +56,9 @@ const selectTriggerVariants = cva(
     },
 );
 
-function SelectTrigger({
-    className,
-    size = "default",
-    children,
-    ...props
-}: SelectPrimitive.Trigger.Props & VariantProps<typeof selectTriggerVariants>) {
+function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigger.Props) {
+    const size = use(SelectSizeContext);
+
     return (
         <SelectPrimitive.Trigger
             data-slot="select-trigger"
@@ -84,6 +95,8 @@ function SelectContent({
         SelectPrimitive.Positioner.Props,
         "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
     >) {
+    const size = use(SelectSizeContext);
+
     return (
         <SelectPrimitive.Portal>
             <SelectPrimitive.Positioner
@@ -96,6 +109,7 @@ function SelectContent({
             >
                 <SelectPrimitive.Popup
                     data-slot="select-content"
+                    data-list-size={size}
                     className={cn(
                         "data-[side=bottom]:slide-in-from-top-0.5 data-[side=top]:slide-in-from-bottom-0.5 relative max-h-[min(var(--available-height),--spacing(64))] w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-150 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0",
                         className,
@@ -103,7 +117,7 @@ function SelectContent({
                     {...props}
                 >
                     <SelectScrollUpButton />
-                    <SelectPrimitive.List className="flex flex-col gap-0.5 px-1.5 py-[5px]">
+                    <SelectPrimitive.List className="flex flex-col p-1">
                         {children}
                     </SelectPrimitive.List>
                     <SelectScrollDownButton />
@@ -117,7 +131,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
     return (
         <SelectPrimitive.GroupLabel
             data-slot="select-label"
-            className={cn("px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground", className)}
+            className={cn(listLabelClassName, className)}
             {...props}
         />
     );
@@ -127,10 +141,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
     return (
         <SelectPrimitive.Item
             data-slot="select-item"
-            className={cn(
-                "relative flex w-full cursor-pointer items-center gap-2 rounded-md p-2 pe-2.5 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-foreground/40",
-                className,
-            )}
+            className={cn(listItemClassName, "text-foreground data-selected:bg-accent", className)}
             {...props}
         >
             <SelectPrimitive.ItemText className="flex min-w-0 flex-1 items-center gap-2 truncate [&_span]:font-normal [&_span]:text-muted-foreground">
@@ -139,7 +150,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
             <SelectPrimitive.ItemIndicator
                 render={<span data-slot="select-item-indicator" className="ms-auto flex" />}
             >
-                <Check className="size-4 stroke-[2.25px] text-primary" />
+                <Check className="stroke-[2.25px] text-primary" />
             </SelectPrimitive.ItemIndicator>
         </SelectPrimitive.Item>
     );
@@ -149,7 +160,7 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
     return (
         <SelectPrimitive.Separator
             data-slot="select-separator"
-            className={cn("pointer-events-none -mx-1.5 my-1 h-px bg-border", className)}
+            className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
             {...props}
         />
     );
