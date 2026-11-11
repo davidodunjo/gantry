@@ -161,7 +161,7 @@ body {
     --scrollbar-track: color-mix(in srgb, var(--foreground) 12%, var(--background));
     --scrollbar-thumb: color-mix(in srgb, var(--foreground) 38%, var(--background));
     --scrollbar-thumb-hover: color-mix(in srgb, var(--foreground) 52%, var(--background));
-    --sidebar: var(--background);
+    --sidebar: var(--card);
     --sidebar-foreground: var(--foreground);
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--primary-foreground);
