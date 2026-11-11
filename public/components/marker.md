@@ -7,7 +7,7 @@ component: true
 
 # Marker
 
-Labels a point in a feed, such as a day, an unread line or a status change. Gantry's Marker keeps shadcn's three parts and takes Badge's type: 12px medium text, a 14px icon and tight spacing.
+Labels a point in a feed, such as a day, an unread line or a status change. Gantry's Marker keeps shadcn's three parts and takes the day divider from Untitled UI's messaging: 14px medium text, a 16px icon and 8px gaps.
 
 ## Quick reference
 
@@ -119,7 +119,7 @@ Each accepts every native `<span>` attribute.
 
 ## Sizes
 
-Marker has one size: 12px `font-medium` text in `text-muted-foreground`, a 14px icon in `text-foreground/40`, 6px gaps and a 20px minimum height, as Badge's default size.
+Marker has one size: 14px `font-medium` text in `text-muted-foreground`, a 16px icon in `text-foreground/40`, 8px gaps and a 20px minimum height, as Untitled's day divider.
 
 ## Anatomy
 
@@ -165,8 +165,8 @@ Marker
 
 | Topic   | shadcn                           | Gantry                                                     |
 | ------- | -------------------------------- | ---------------------------------------------------------- |
-| Type    | 14px regular                     | 12px medium, as Badge                                      |
-| Icon    | 16px, text colour                | 14px, `text-foreground/40`                                 |
+| Type    | 14px regular                     | 14px medium, as Untitled's day divider                     |
+| Icon    | 16px, text colour                | 16px, `text-foreground/40`                                 |
 | Links   | Underline on hover               | Soft underline that darkens on hover, with a focus outline |
 | Exports | Three parts and `markerVariants` | The same                                                   |
 | Icons   | `lucide-react`                   | `@untitledui/icons`                                        |
@@ -190,7 +190,7 @@ import { cn } from "cn";
 import type { ComponentProps } from "react";
 
 const markerVariants = cva(
-    "group/marker relative flex min-h-5 w-full items-center gap-1.5 text-start text-xs font-medium text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-foreground/40 [&_svg:not([class*='size-'])]:size-3.5 [a]:rounded [a]:underline [a]:decoration-foreground/25 [a]:underline-offset-3 [a]:transition-[color,text-decoration-color] [a]:duration-100 [a]:ease-linear [a]:hover:text-foreground [a]:hover:decoration-foreground/50 [a]:focus-visible:outline-2 [a]:focus-visible:outline-offset-2 [a]:focus-visible:outline-ring",
+    "group/marker relative flex min-h-5 w-full items-center gap-2 text-start text-sm leading-5 font-medium text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-foreground/40 [&_svg:not([class*='size-'])]:size-4 [a]:rounded [a]:underline [a]:decoration-foreground/25 [a]:underline-offset-3 [a]:transition-[color,text-decoration-color] [a]:duration-100 [a]:ease-linear [a]:hover:text-foreground [a]:hover:decoration-foreground/50 [a]:focus-visible:outline-2 [a]:focus-visible:outline-offset-2 [a]:focus-visible:outline-ring",
     {
         variants: {
             variant: {
@@ -226,7 +226,7 @@ function MarkerIcon({ className, ...props }: ComponentProps<"span">) {
             data-slot="marker-icon"
             aria-hidden="true"
             className={cn(
-                "inline-flex size-3.5 shrink-0 items-center justify-center [&_svg:not([class*='size-'])]:size-3.5",
+                "inline-flex size-4 shrink-0 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
                 className,
             )}
             {...props}

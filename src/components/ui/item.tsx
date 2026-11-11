@@ -77,7 +77,7 @@ const itemMediaVariants = cva(
         variants: {
             variant: {
                 default: "bg-transparent",
-                icon: "size-8 rounded-lg bg-card text-foreground/55 shadow-xs ring-1 ring-border ring-inset group-data-[size=lg]/item:size-10 group-data-[size=md]/item:size-9 [&_svg:not([class*='size-'])]:size-4 group-data-[size=lg]/item:[&_svg:not([class*='size-'])]:size-5",
+                icon: "size-8 rounded-lg bg-card text-foreground/80 shadow-skeuomorphic ring-1 ring-input ring-inset group-data-[size=lg]/item:size-10 group-data-[size=md]/item:size-9 [&_svg:not([class*='size-'])]:size-4 group-data-[size=lg]/item:[&_svg:not([class*='size-'])]:size-5",
                 image: "size-8 overflow-hidden rounded-md group-data-[size=lg]/item:size-12 group-data-[size=lg]/item:rounded-lg group-data-[size=md]/item:size-10 [&_img]:size-full [&_img]:object-cover",
             },
         },
@@ -182,5 +182,4 @@ export {
     ItemDescription,
     ItemHeader,
     ItemFooter,
-    itemVariants,
 };

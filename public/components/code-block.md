@@ -209,9 +209,9 @@ Each accepts every native `<div>` attribute.
 | Size      | Code      | Line height | Padding      |
 | --------- | --------- | ----------- | ------------ |
 | `default` | 13px mono | 20px        | 16px by 14px |
-| `md`      | 14px mono | 24px        | 20px by 16px |
+| `md`      | 14px mono | 22px        | 16px         |
 
-Corners are 12px at both sizes. The title stays 14px sans, and the footer is 12px, or 14px at `md`.
+`md` matches Untitled UI's code snippet. Corners are 12px at both sizes. The title stays 14px sans, and the footer is 12px, or 14px at `md`.
 
 ## Anatomy
 
@@ -272,15 +272,15 @@ CodeBlock
 
 ## Differences from shadcn
 
-| Topic         | shadcn                     | Gantry                                             |
-| ------------- | -------------------------- | -------------------------------------------------- |
-| Sizes         | `default` and smaller `sm` | `default` (13px) and larger `md` (14px)            |
-| Surface       | Bordered, 8px corners      | Inset ring on `bg-card`, 12px corners, `shadow-xs` |
-| Focus         | 3px translucent ring       | 2px `ring-ring`, as Gantry's fields                |
-| Scrollbar     | Thin scrollbar             | Hidden, with the edge fade only                    |
-| Copy feedback | Icon swap                  | Motion scale and fade between icons                |
-| Exports       | Eight parts                | The same eight, plus `codeBlockVariants`           |
-| Icons         | `lucide-react`             | `@untitledui/icons`                                |
+| Topic         | shadcn                     | Gantry                                           |
+| ------------- | -------------------------- | ------------------------------------------------ |
+| Sizes         | `default` and smaller `sm` | `default` (13px) and larger `md` (14px)          |
+| Surface       | Bordered, 8px corners      | Inset ring on `bg-card`, 12px corners, no shadow |
+| Focus         | 3px translucent ring       | 2px `ring-ring`, as Gantry's fields              |
+| Scrollbar     | Thin scrollbar             | Hidden, with the edge fade only                  |
+| Copy feedback | Icon swap                  | Motion scale and fade between icons              |
+| Line numbers  | Muted                      | `text-foreground/55`, as Untitled's              |
+| Icons         | `lucide-react`             | `@untitledui/icons`                              |
 
 ## Rules
 
@@ -303,7 +303,7 @@ import { type ComponentProps, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const codeBlockVariants = cva(
-    "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-card text-[13px] shadow-xs ring-1 transition-[box-shadow] duration-100 ease-linear ring-inset has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring data-[size=md]:text-sm",
+    "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-card text-[13px] ring-1 transition-[box-shadow] duration-100 ease-linear ring-inset has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring data-[size=md]:text-sm",
     {
         variants: {
             variant: {
@@ -339,7 +339,7 @@ function CodeBlockHeader({ className, ...props }: ComponentProps<"div">) {
         <div
             data-slot="code-block-header"
             className={cn(
-                "flex min-w-0 shrink-0 items-center gap-2 px-4 pt-3 text-muted-foreground group-data-[size=md]/code-block:px-5 group-data-[size=md]/code-block:pt-3.5 group-data-[variant=destructive]/code-block:text-destructive *:has-[>[data-slot=code-block-title]]:min-w-0",
+                "flex min-w-0 shrink-0 items-center gap-2 px-4 pt-3 text-muted-foreground group-data-[size=md]/code-block:pt-4 group-data-[variant=destructive]/code-block:text-destructive *:has-[>[data-slot=code-block-title]]:min-w-0",
                 className,
             )}
             {...props}
@@ -365,7 +365,7 @@ function CodeBlockActions({ className, ...props }: ComponentProps<"div">) {
         <div
             data-slot="code-block-actions"
             className={cn(
-                "-my-1.5 ms-auto -me-2 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:duration-100 [[data-slot=code-block]>&]:ease-linear [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-card [[data-slot=code-block]>&]:*:[button]:shadow-xs [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-border [[data-slot=code-block]>&]:*:[button]:ring-inset [[data-slot=code-block]>&]:*:[button]:hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)]",
+                "-my-1.5 ms-auto -me-2 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:duration-100 [[data-slot=code-block]>&]:ease-linear [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 [[data-slot=code-block]>&]:pointer-coarse:opacity-100",
                 className,
             )}
             {...props}
@@ -401,10 +401,7 @@ function CodeBlockCopyButton({
                 className={className}
                 onClick={(event) => {
                     onClick?.(event);
-                    navigator.clipboard
-                        .writeText(value)
-                        .then(() => setIsCopied(true))
-                        .catch(() => {});
+                    navigator.clipboard.writeText(value).then(() => setIsCopied(true));
                 }}
                 {...props}
             >
@@ -449,7 +446,7 @@ function CodeBlockContent({
             tabIndex={0}
             style={{ counterReset: `line ${startLine - 1}`, ...style }}
             className={cn(
-                "no-scrollbar min-h-0 min-w-0 scroll-fade-x overflow-auto px-4 py-3.5 text-start font-mono leading-5 outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=md]/code-block:px-5 group-data-[size=md]/code-block:py-4 group-data-[size=md]/code-block:leading-6 group-data-[size=md]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-2.5 data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
+                "no-scrollbar min-h-0 min-w-0 scroll-fade-x overflow-auto px-4 py-3.5 text-start font-mono leading-5 outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=md]/code-block:py-4 group-data-[size=md]/code-block:leading-[22px] group-data-[size=md]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-2.5 data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
                 className,
             )}
             {...props}
@@ -470,7 +467,7 @@ function CodeBlockContent({
 }
 
 const codeBlockLineVariants = cva(
-    "relative -mx-4 block min-h-lh px-4 group-data-[size=md]/code-block:-mx-5 group-data-[size=md]/code-block:px-5 after:absolute after:start-1.5 after:top-0 after:select-none group-data-[size=md]/code-block:after:start-2 in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-4 in-data-numbered:[counter-increment:line] in-data-numbered:before:min-w-5 in-data-numbered:before:text-end in-data-numbered:before:text-foreground/40 in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
+    "relative -mx-4 block min-h-lh px-4 after:absolute after:start-1.5 after:top-0 after:select-none group-data-[size=md]/code-block:after:start-2 in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-4 in-data-numbered:[counter-increment:line] in-data-numbered:before:min-w-5 in-data-numbered:before:text-end in-data-numbered:before:text-foreground/55 in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
     {
         variants: {
             variant: {
@@ -519,7 +516,7 @@ function CodeBlockFooter({ className, ...props }: ComponentProps<"div">) {
         <div
             data-slot="code-block-footer"
             className={cn(
-                "flex min-w-0 shrink-0 items-center gap-2 px-4 pb-3 font-sans text-xs text-muted-foreground group-data-[size=md]/code-block:px-5 group-data-[size=md]/code-block:pb-3.5 group-data-[size=md]/code-block:text-sm",
+                "flex min-w-0 shrink-0 items-center gap-2 px-4 pb-3 font-sans text-xs text-muted-foreground group-data-[size=md]/code-block:pb-4 group-data-[size=md]/code-block:text-sm",
                 className,
             )}
             {...props}
@@ -536,7 +533,6 @@ export {
     CodeBlockContent,
     CodeBlockLine,
     CodeBlockFooter,
-    codeBlockVariants,
 };
 ```
 

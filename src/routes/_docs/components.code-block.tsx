@@ -39,7 +39,7 @@ function CodeBlockPage() {
     const [variant, setVariant] = useState<(typeof variantOptions)[number]>("default");
     const [size, setSize] = useState<(typeof sizeOptions)[number]>("default");
     const [header, setHeader] = useState<(typeof headerOptions)[number]>("shown");
-    const [lineNumbers, setLineNumbers] = useState<(typeof lineNumberOptions)[number]>("off");
+    const [lineNumbers, setLineNumbers] = useState<(typeof lineNumberOptions)[number]>("on");
     const [wrap, setWrap] = useState<(typeof wrapOptions)[number]>("off");
     const isDestructive = variant === "destructive";
     const code = isDestructive ? errorCode : configCode;

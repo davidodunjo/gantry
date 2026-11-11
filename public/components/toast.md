@@ -73,7 +73,7 @@ toast.add({ title: "Upload failed", description: "The file is over 10 MB.", type
 
 ### With an action
 
-`actionProps` renders an outline button under the description. Close the toast from its handler.
+`actionProps` renders a link-style button under the description. Close the toast from its handler.
 
 ```tsx
 const id = toast.add({
@@ -139,7 +139,7 @@ The provider, portal, viewport and list in one. Accepts every `ToastProvider` pr
 | Option        | Type                       | Default    | Description                                                       |
 | ------------- | -------------------------- | ---------- | ----------------------------------------------------------------- |
 | `title`       | `ReactNode`                | none       | The first line.                                                   |
-| `description` | `ReactNode`                | none       | The muted line below.                                             |
+| `description` | `ReactNode`                | none       | The softer line below, `text-foreground/80`.                      |
 | `type`        | `string`                   | none       | `success`, `info`, `warning`, `error` or `loading` picks an icon. |
 | `timeout`     | `number`                   | provider's | Milliseconds before it closes. `0` keeps it.                      |
 | `priority`    | `"low" \| "high"`          | `"low"`    | `high` announces it at once, assertively.                         |
@@ -153,7 +153,7 @@ The provider, portal, viewport and list in one. Accepts every `ToastProvider` pr
 
 ### Toast, ToastContent, ToastTitle, ToastDescription, ToastAction, ToastClose
 
-Base UI's `Toast.Root`, `Content`, `Title`, `Description`, `Action` and `Close`, with Gantry's classes. Use them with `useToastManager` to build a custom list. `ToastAction` renders a Gantry outline `xs` Button and `ToastClose` a ghost `icon-xs` Button with `aria-label="Close toast"`.
+Base UI's `Toast.Root`, `Content`, `Title`, `Description`, `Action` and `Close`, with Gantry's classes. Use them with `useToastManager` to build a custom list. `ToastAction` renders a Gantry `link` Button in `text-foreground` and `ToastClose` a ghost `icon` Button, 8px from the top-right corner, with `aria-label="Close toast"`.
 
 ### ToastProvider, ToastPortal, ToastViewport
 
@@ -266,7 +266,7 @@ Base UI animates toasts through CSS: it writes the stack index, offsets and swip
 | Surface  | Bordered popover, 16px corners             | Inset ring on `bg-card`, 12px corners, `shadow-lg`                       |
 | Icon     | Plain 16px, coloured only for errors       | 20px with Alert's rings, coloured only for errors                        |
 | Layout   | Action beside the text, centred            | Action under the description, top-aligned, as Untitled's floating alerts |
-| Buttons  | Outline `sm` action, ghost `icon-sm` close | Outline `xs` action, ghost `icon-xs` close                               |
+| Buttons  | Outline `sm` action, ghost `icon-sm` close | Link action, 36px ghost close in the corner, as Untitled's notifications |
 | Loading  | A spinning loader icon                     | Gantry's Spinner                                                         |
 | Viewport | 16px from the corner                       | 16px on phones, 24px from 640px                                          |
 | Focus    | 3px translucent ring                       | 2px `outline-ring`, offset 2px                                           |
@@ -361,7 +361,7 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
     return (
         <ToastPrimitive.Title
             data-slot="toast-title"
-            className={cn("text-sm font-medium text-foreground/80", className)}
+            className={cn("text-sm font-medium text-foreground", className)}
             {...props}
         />
     );
@@ -371,7 +371,7 @@ function ToastDescription({ className, ...props }: ToastPrimitive.Description.Pr
     return (
         <ToastPrimitive.Description
             data-slot="toast-description"
-            className={cn("text-sm text-muted-foreground", className)}
+            className={cn("text-sm text-foreground/80", className)}
             {...props}
         />
     );
@@ -379,14 +379,14 @@ function ToastDescription({ className, ...props }: ToastPrimitive.Description.Pr
 
 function ToastAction({
     className,
-    render = <Button variant="outline" size="xs" />,
+    render = <Button variant="link" />,
     ...props
 }: ToastPrimitive.Action.Props) {
     return (
         <ToastPrimitive.Action
             data-slot="toast-action"
             render={render}
-            className={cn("shrink-0", className)}
+            className={cn("shrink-0 text-foreground hover:text-foreground/80", className)}
             {...props}
         />
     );
@@ -395,7 +395,7 @@ function ToastAction({
 function ToastClose({
     className,
     children,
-    render = <Button variant="ghost" size="icon-xs" />,
+    render = <Button variant="ghost" size="icon" />,
     ...props
 }: ToastPrimitive.Close.Props) {
     return (
@@ -403,7 +403,7 @@ function ToastClose({
             data-slot="toast-close"
             aria-label="Close toast"
             render={render}
-            className={cn("relative -my-1.5 -me-1.5 shrink-0", className)}
+            className={cn("absolute end-2 top-2", className)}
             {...props}
         >
             {children ?? <XClose aria-hidden="true" />}
@@ -419,31 +419,23 @@ const toastIcons: Record<string, ReactNode> = {
     loading: <Spinner aria-hidden="true" className="size-5 text-foreground/55" />,
 };
 
-function ToastIcon({ type }: { type: string | undefined }) {
-    const icon = type ? toastIcons[type] : undefined;
-
-    if (!icon) return null;
-
-    return (
-        <span
-            data-slot="toast-icon"
-            data-type={type}
-            aria-hidden="true"
-            className="mt-px flex size-5 shrink-0 text-foreground/55 data-[type=error]:text-destructive [&>svg]:pointer-events-none [&>svg:not([data-slot=spinner])]:size-5 [&>svg:not([data-slot=spinner])]:rounded-full [&>svg:not([data-slot=spinner])]:shadow-[0_0_0_2px_var(--card),0_0_0_4px_color-mix(in_srgb,currentColor_30%,transparent),0_0_0_7px_var(--card),0_0_0_9px_color-mix(in_srgb,currentColor_10%,transparent)]"
-        >
-            {icon}
-        </span>
-    );
-}
-
 function ToastList() {
     const { toasts } = ToastPrimitive.useToastManager();
 
     return toasts.map((toastItem) => (
         <Toast key={toastItem.id} toast={toastItem}>
             <ToastContent>
-                <ToastIcon type={toastItem.type} />
-                <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                {toastItem.type && toastIcons[toastItem.type] && (
+                    <span
+                        data-slot="toast-icon"
+                        data-type={toastItem.type}
+                        aria-hidden="true"
+                        className="mt-px flex size-5 shrink-0 text-foreground/55 data-[type=error]:text-destructive [&>svg]:pointer-events-none [&>svg:not([data-slot=spinner])]:size-5 [&>svg:not([data-slot=spinner])]:rounded-full [&>svg:not([data-slot=spinner])]:shadow-[0_0_0_2px_var(--card),0_0_0_4px_color-mix(in_srgb,currentColor_30%,transparent),0_0_0_7px_var(--card),0_0_0_9px_color-mix(in_srgb,currentColor_10%,transparent)]"
+                    >
+                        {toastIcons[toastItem.type]}
+                    </span>
+                )}
+                <div className="flex min-w-0 flex-1 flex-col items-start gap-1 pe-8">
                     <ToastTitle />
                     <ToastDescription />
                     <ToastAction className="mt-2" />

@@ -72,7 +72,7 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
     return (
         <ToastPrimitive.Title
             data-slot="toast-title"
-            className={cn("text-sm font-medium text-foreground/80", className)}
+            className={cn("text-sm font-medium text-foreground", className)}
             {...props}
         />
     );
@@ -82,7 +82,7 @@ function ToastDescription({ className, ...props }: ToastPrimitive.Description.Pr
     return (
         <ToastPrimitive.Description
             data-slot="toast-description"
-            className={cn("text-sm text-muted-foreground", className)}
+            className={cn("text-sm text-foreground/80", className)}
             {...props}
         />
     );
@@ -90,14 +90,14 @@ function ToastDescription({ className, ...props }: ToastPrimitive.Description.Pr
 
 function ToastAction({
     className,
-    render = <Button variant="outline" size="xs" />,
+    render = <Button variant="link" />,
     ...props
 }: ToastPrimitive.Action.Props) {
     return (
         <ToastPrimitive.Action
             data-slot="toast-action"
             render={render}
-            className={cn("shrink-0", className)}
+            className={cn("shrink-0 text-foreground hover:text-foreground/80", className)}
             {...props}
         />
     );
@@ -106,7 +106,7 @@ function ToastAction({
 function ToastClose({
     className,
     children,
-    render = <Button variant="ghost" size="icon-xs" />,
+    render = <Button variant="ghost" size="icon" />,
     ...props
 }: ToastPrimitive.Close.Props) {
     return (
@@ -114,7 +114,7 @@ function ToastClose({
             data-slot="toast-close"
             aria-label="Close toast"
             render={render}
-            className={cn("relative -my-1.5 -me-1.5 shrink-0", className)}
+            className={cn("absolute end-2 top-2", className)}
             {...props}
         >
             {children ?? <XClose aria-hidden="true" />}
@@ -130,31 +130,23 @@ const toastIcons: Record<string, ReactNode> = {
     loading: <Spinner aria-hidden="true" className="size-5 text-foreground/55" />,
 };
 
-function ToastIcon({ type }: { type: string | undefined }) {
-    const icon = type ? toastIcons[type] : undefined;
-
-    if (!icon) return null;
-
-    return (
-        <span
-            data-slot="toast-icon"
-            data-type={type}
-            aria-hidden="true"
-            className="mt-px flex size-5 shrink-0 text-foreground/55 data-[type=error]:text-destructive [&>svg]:pointer-events-none [&>svg:not([data-slot=spinner])]:size-5 [&>svg:not([data-slot=spinner])]:rounded-full [&>svg:not([data-slot=spinner])]:shadow-[0_0_0_2px_var(--card),0_0_0_4px_color-mix(in_srgb,currentColor_30%,transparent),0_0_0_7px_var(--card),0_0_0_9px_color-mix(in_srgb,currentColor_10%,transparent)]"
-        >
-            {icon}
-        </span>
-    );
-}
-
 function ToastList() {
     const { toasts } = ToastPrimitive.useToastManager();
 
     return toasts.map((toastItem) => (
         <Toast key={toastItem.id} toast={toastItem}>
             <ToastContent>
-                <ToastIcon type={toastItem.type} />
-                <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                {toastItem.type && toastIcons[toastItem.type] && (
+                    <span
+                        data-slot="toast-icon"
+                        data-type={toastItem.type}
+                        aria-hidden="true"
+                        className="mt-px flex size-5 shrink-0 text-foreground/55 data-[type=error]:text-destructive [&>svg]:pointer-events-none [&>svg:not([data-slot=spinner])]:size-5 [&>svg:not([data-slot=spinner])]:rounded-full [&>svg:not([data-slot=spinner])]:shadow-[0_0_0_2px_var(--card),0_0_0_4px_color-mix(in_srgb,currentColor_30%,transparent),0_0_0_7px_var(--card),0_0_0_9px_color-mix(in_srgb,currentColor_10%,transparent)]"
+                    >
+                        {toastIcons[toastItem.type]}
+                    </span>
+                )}
+                <div className="flex min-w-0 flex-1 flex-col items-start gap-1 pe-8">
                     <ToastTitle />
                     <ToastDescription />
                     <ToastAction className="mt-2" />

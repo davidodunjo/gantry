@@ -190,11 +190,11 @@ Accepts every Separator prop. Always horizontal.
 | `outline` | Standalone rows and stacked lists. | `bg-card`, `ring-border`, `shadow-xs` |
 | `muted`   | Quiet rows on a card.              | `bg-secondary`                        |
 
-| Media variant | Look                                                           |
-| ------------- | -------------------------------------------------------------- |
-| `default`     | As given, such as an Avatar.                                   |
-| `icon`        | 32, 36 or 40px tile, `bg-card`, `ring-border`, 16 or 20px icon |
-| `image`       | 32, 40 or 48px, cropped, 6px or 8px corners                    |
+| Media variant | Look                                                          |
+| ------------- | ------------------------------------------------------------- |
+| `default`     | As given, such as an Avatar.                                  |
+| `icon`        | 32, 36 or 40px tile, `bg-card`, `ring-input`, 16 or 20px icon |
+| `image`       | 32, 40 or 48px, cropped, 6px or 8px corners                   |
 
 ## Sizes
 
@@ -271,7 +271,6 @@ ItemGroup (optional)
 | Edges        | Borders                                  | Inset rings; `outline` adds `shadow-xs` on `bg-card` |
 | Icon media   | A bare 16px icon                         | A ringed tile, as Untitled's featured icons          |
 | Focus        | 3px translucent ring                     | 2px `outline-ring`, offset 2px                       |
-| Exports      | Ten parts                                | The same ten, plus `itemVariants`                    |
 
 ## Rules
 
@@ -365,7 +364,7 @@ const itemMediaVariants = cva(
         variants: {
             variant: {
                 default: "bg-transparent",
-                icon: "size-8 rounded-lg bg-card text-foreground/55 shadow-xs ring-1 ring-border ring-inset group-data-[size=lg]/item:size-10 group-data-[size=md]/item:size-9 [&_svg:not([class*='size-'])]:size-4 group-data-[size=lg]/item:[&_svg:not([class*='size-'])]:size-5",
+                icon: "size-8 rounded-lg bg-card text-foreground/80 shadow-skeuomorphic ring-1 ring-input ring-inset group-data-[size=lg]/item:size-10 group-data-[size=md]/item:size-9 [&_svg:not([class*='size-'])]:size-4 group-data-[size=lg]/item:[&_svg:not([class*='size-'])]:size-5",
                 image: "size-8 overflow-hidden rounded-md group-data-[size=lg]/item:size-12 group-data-[size=lg]/item:rounded-lg group-data-[size=md]/item:size-10 [&_img]:size-full [&_img]:object-cover",
             },
         },
@@ -470,7 +469,6 @@ export {
     ItemDescription,
     ItemHeader,
     ItemFooter,
-    itemVariants,
 };
 ```
 
