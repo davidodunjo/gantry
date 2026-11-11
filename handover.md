@@ -12,6 +12,8 @@ Everything through batch 8 is on `feat/component-library`. Batch 9 (Code Block, 
 
 ## Next
 
+David wants batch 9 redone against Untitled UI as it looks, not only its source: open each component's page on untitledui.com, run `scripts/setupReferences.sh` to set up the shadcn source, a fresh Untitled UI project and a shadcn `base-nova` project with the batch's five components under `~/Codebase`, then compare them side by side before restyling. Apply David's `writing-code` and `writing-tsx` skills from `davidodunjo/skills`. Gantry's own conventions in this file win where they clash, such as `export { X }` in `src/components/ui`. Drop `codeBlockVariants` and `itemVariants`, which nothing imports, and inline Toast's single-caller `ToastIcon` and `ToastList`. Never push to `main`.
+
 Review and merge batch 9 when David is happy with it. `briefs/next-session.md` is the prompt to start the next session, and the next batch is briefed in `briefs/next-components.md`. Components ship five at a time. Thirteen shadcn components remain, chat-only ones included, so three batches: Attachment, Bubble, Carousel, Chart, Command, Input OTP, Message, Message Scroller, Questionnaire, Resizable, Sidebar, Sonner and Trace.
 
 Eight of those need a dependency, and David must approve each: Carousel needs `embla-carousel-react`, Chart `recharts`, Command `cmdk`, Input OTP `input-otp`, Resizable `react-resizable-panels`, Sonner `sonner` and `next-themes`, and Message Scroller and Questionnaire `@shadcn/react`. Base UI already has an OTP Field that could replace `input-otp`, and Gantry's Toast already does Sonner's job, so ask whether Sonner is still wanted.
