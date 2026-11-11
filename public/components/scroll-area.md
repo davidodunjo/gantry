@@ -7,7 +7,7 @@ component: true
 
 # Scroll Area
 
-Scrolls content with a matching scrollbar. Gantry's Scroll Area keeps shadcn's two parts on Base UI, uses the site's scrollbar colours, and shows the bar on hover or while scrolling.
+Scrolls content with a matching scrollbar. Gantry's Scroll Area keeps shadcn's two parts on Base UI, takes Anthropic's scroll rail, and shows the bar on hover or while scrolling.
 
 ## Quick reference
 
@@ -87,7 +87,7 @@ Scroll Area has no variants.
 
 ## Sizes
 
-The scrollbar is 10px wide, with a 6px thumb.
+The scrollbar is a 6px rail inset 7px from the edge, with 6px corners, a tinted `--scrollbar-track` and a 20px-wide hit area.
 
 ## Anatomy
 
@@ -100,17 +100,18 @@ ScrollArea
 
 ## States
 
-| State         | Treatment                                |
-| ------------- | ---------------------------------------- |
-| Idle          | Bar hidden.                              |
-| Hover, scroll | Bar fades in over 150ms.                 |
-| Thumb hover   | Thumb goes to `--scrollbar-thumb-hover`. |
-| Focus         | 2px inset outline on the viewport.       |
+| State         | Treatment                                         |
+| ------------- | ------------------------------------------------- |
+| Idle          | Bar hidden.                                       |
+| Hover, scroll | Bar fades in over 150ms, at once while scrolling. |
+| Thumb hover   | Thumb goes to `--scrollbar-thumb-hover`.          |
+| Focus         | 2px inset outline on the viewport.                |
 
 ## Required tokens
 
 ```css
 :root {
+    --scrollbar-track: color-mix(in srgb, var(--foreground) 12%, var(--background));
     --scrollbar-thumb: color-mix(in srgb, var(--foreground) 38%, var(--background));
     --scrollbar-thumb-hover: color-mix(in srgb, var(--foreground) 52%, var(--background));
 }
@@ -165,14 +166,14 @@ function ScrollBar({
             data-slot="scroll-area-scrollbar"
             orientation={orientation}
             className={cn(
-                "flex touch-none p-0.5 opacity-0 transition-opacity duration-150 ease-linear select-none data-hovering:opacity-100 data-scrolling:opacity-100 data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2.5",
+                "pointer-events-none m-[7px] flex touch-none justify-center rounded-md bg-(--scrollbar-track) opacity-0 transition-opacity duration-150 ease-linear select-none before:absolute before:content-[''] data-hovering:pointer-events-auto data-hovering:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:before:h-5 data-[orientation=horizontal]:before:w-full data-[orientation=vertical]:w-1.5 data-[orientation=vertical]:before:h-full data-[orientation=vertical]:before:w-5",
                 className,
             )}
             {...props}
         >
             <ScrollAreaPrimitive.Thumb
                 data-slot="scroll-area-thumb"
-                className="relative flex-1 rounded-full bg-(--scrollbar-thumb) transition-colors duration-100 ease-linear hover:bg-(--scrollbar-thumb-hover)"
+                className="relative flex-1 rounded-[inherit] bg-(--scrollbar-thumb) transition-colors duration-100 ease-linear hover:bg-(--scrollbar-thumb-hover)"
             />
         </ScrollAreaPrimitive.Scrollbar>
     );

@@ -8,7 +8,7 @@ Fifty-two components exist in `src/components/ui`: Accordion, Alert, Alert Dialo
 
 Everything through batch 8 is on `feat/component-library`. Batch 9 (Code Block, Direction, Item, Marker, Toast) is on `claude/next-session-brief-xlzjrr`, restyled against untitledui.com and verified, waiting for David to merge. `DESIGN.md` is deleted in David's local working tree, and that deletion predates this work, so it is deliberately not committed. The `@gantry` registry is not published, so the install commands do not work yet; the installation page's last line says so, and David removed the note from the install block. `components.json` still says `"iconLibrary": "lucide"`.
 
-The install block in `src/components/command-block/` is a keycap: one raised pill on `shadow-skeuomorphic ring-input`, where clicking the runner (`bunx` or `npx`) switches the package manager and a solid round key copies the exact command. The playground card uses the same edge so the two match.
+The install block in `src/components/command-block/` is a keycap: one raised pill with a single `ring-input` edge, a soft bottom bevel and a 1px drop shadow, where clicking the runner (`bunx` or `npx`) switches the package manager and a solid round key copies the exact command. The playground card uses the same edge so the two match.
 
 `<Toaster />` is mounted once in `__root.tsx`, beside the `Outlet`, so `toast.add` works from any page.
 
@@ -79,7 +79,7 @@ Eight of those need a dependency, and David must approve each: Carousel needs `e
 - For a Motion height panel, use `keepMounted`, drop `hidden` from the render props, and set `inert={!state.open}`, as Accordion and Collapsible do.
 - Oden's dev server also uses port 3000. If it is running, Vite moves Gantry to 3001.
 - The sidebar is hidden below `lg`, where `DocsMobileMenu` opens the same links in Gantry's Sheet.
-- Setting `scrollbar-color` or `scrollbar-width` makes Chrome ignore the `::-webkit-scrollbar` rules.
+- Page and sidebar scrollbars are native and unstyled, as on anthropic.com, with `scrollbar-gutter: stable`. Only `ScrollArea` draws its own rail, copied from Anthropic's: 6px, inset 7px, shown on hover or scroll.
 - A `data-horizontal:` class beats a plain one, so a user's `w-80` loses to `data-horizontal:w-full`. Put base widths in plain classes, as Slider's root does.
 - Base UI writes positions as inline styles. To animate them, use `render` with a `motion` element and move the values from `style` into `animate`, as Slider and Tabs do. Skip the spring while `state.dragging` is true.
 - A Base UI Select trigger gets `aria-required`, not `data-required`. Label keys its `*` off that.
