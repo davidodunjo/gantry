@@ -8,6 +8,10 @@ Forty-seven components exist in `src/components/ui`: Accordion, Alert, Alert Dia
 
 Everything through batch 5 is committed and pushed on `feat/component-library`. The showcase redesign, batch 6 (Accordion, Alert, Breadcrumb, Collapsible, Hover Card), batch 7 (Aspect Ratio, Field, Input Group, Kbd, Native Select) and batch 8 (Context Menu, Drawer, Menubar, Navigation Menu, Scroll Area) are uncommitted for David to review. `DESIGN.md` is deleted in the working tree, and that deletion predates this work, so it is deliberately not committed. The `@gantry` registry is not published, so the install commands do not work yet, and the install block says so. `components.json` still says `"iconLibrary": "lucide"`.
 
+## Deploys
+
+The site is the `gantry` Worker on Cloudflare at https://gantry.ronaodunjo.workers.dev. Workers Builds is connected to `davidodunjo/gantry`. Every push to `main` runs `bun run build` and then `bunx wrangler deploy`. A push to any other branch runs `bunx wrangler versions upload`, which makes a preview URL without touching production. `wrangler.jsonc` serves `dist` as static assets with `not_found_handling: "single-page-application"`. Real files such as `/components/<name>.md` are served as `text/markdown`, and every other path gets `index.html`. Build settings live in the dashboard under the Worker's Settings, then Builds. `wrangler dev` crashes on Windows with `ERR_IPC_CHANNEL_CLOSED`, so test on a preview URL instead.
+
 ## Next
 
 Review and commit the uncommitted work when David is happy with it. `briefs/next-session.md` is the prompt to start the next session, and the next batch is briefed in `briefs/next-components.md`. Components ship five at a time. Eighteen shadcn components remain, chat-only ones included, so four batches: Attachment, Bubble, Carousel, Chart, Code Block, Command, Direction, Input OTP, Item, Marker, Message, Message Scroller, Questionnaire, Resizable, Sidebar, Sonner, Toast and Trace.
