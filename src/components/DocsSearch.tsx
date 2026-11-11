@@ -1,9 +1,11 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { linkOptions, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, CornerDownLeft, SearchLg } from "@untitledui/icons";
+import { cn } from "cn";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { listItemClassName, listLabelClassName } from "@/components/ui/list-item";
 import { componentLinks } from "@/configs/navigationConfig";
 
 const searchGroups = [
@@ -90,7 +92,9 @@ function DocsSearch() {
                                     items={searchGroup.items}
                                     className="pb-1"
                                 >
-                                    <ComboboxPrimitive.GroupLabel className="px-1.5 pt-2 pb-1 text-xs font-medium text-muted-foreground">
+                                    <ComboboxPrimitive.GroupLabel
+                                        className={cn(listLabelClassName, "pt-2")}
+                                    >
                                         {searchGroup.value}
                                     </ComboboxPrimitive.GroupLabel>
                                     <ComboboxPrimitive.Collection>
@@ -98,9 +102,12 @@ function DocsSearch() {
                                             <ComboboxPrimitive.Item
                                                 key={entry.name}
                                                 value={entry}
-                                                className="flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-foreground/80 outline-none select-none data-highlighted:bg-accent data-highlighted:text-foreground"
+                                                className={cn(
+                                                    listItemClassName,
+                                                    "text-foreground/80 data-highlighted:text-foreground",
+                                                )}
                                             >
-                                                <ArrowRight className="size-4 text-foreground/40" />
+                                                <ArrowRight />
                                                 {entry.name}
                                             </ComboboxPrimitive.Item>
                                         )}

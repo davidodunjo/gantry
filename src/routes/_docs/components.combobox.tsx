@@ -44,7 +44,7 @@ function ComboboxPage() {
             description="Searches a list and picks an option."
         >
             <ComponentPlayground
-                code={`<Combobox items={members}><ComboboxInput${sizeProp}${clearProp} placeholder="Search team members" aria-label="Team member" className="w-80 max-w-full" /><ComboboxContent><ComboboxEmpty>No members found.</ComboboxEmpty><ComboboxList>{(member) => <ComboboxItem key={member} value={member}>{member}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox>`}
+                code={`<Combobox items={members}${sizeProp}><ComboboxInput${clearProp} placeholder="Search team members" aria-label="Team member" className="w-80 max-w-full" /><ComboboxContent><ComboboxEmpty>No members found.</ComboboxEmpty><ComboboxList>{(member) => <ComboboxItem key={member} value={member}>{member}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox>`}
                 controls={
                     <>
                         <PlaygroundControl
@@ -62,9 +62,8 @@ function ComboboxPage() {
                     </>
                 }
             >
-                <Combobox items={members}>
+                <Combobox items={members} size={size}>
                     <ComboboxInput
-                        size={size}
                         showClear={clear === "yes"}
                         placeholder="Search team members"
                         aria-label="Team member"

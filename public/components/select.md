@@ -33,7 +33,7 @@ import {
 
 - The list stays closed until the field is clicked or opened from the keyboard.
 - `SelectValue` shows the selected value. Pass `items` to `Select` to show a label instead of a raw value.
-- `size` goes on `SelectTrigger`. The field matches Input's heights.
+- `size` goes on `Select`, and sets both the field and its items. The field matches Input's heights.
 - A `<span>` inside an item is supporting text, muted and regular weight.
 
 ## Installation
@@ -56,7 +56,7 @@ bun add @base-ui/react @untitledui/icons class-variance-authority cn tw-animate-
 
 2. Add `@import "tw-animate-css";` and the design tokens in the [Required tokens](#required-tokens) section to your global CSS.
 
-3. Save the source in the [Source](#source) section as `components/ui/select.tsx`.
+3. Save the source in the [Source](#source) section as `components/ui/select.tsx`, and Gantry's `components/ui/list-item.ts` beside it. Every list's items share that file's padding.
 
 4. Update the import paths to match your project.
 
@@ -143,28 +143,28 @@ const members = [
 
 Accepts every prop of Base UI's `Select.Root`.
 
-| Prop            | Type                                              | Default | Description                           |
-| --------------- | ------------------------------------------------- | ------- | ------------------------------------- |
-| `value`         | `any`                                             | none    | Controlled value.                     |
-| `defaultValue`  | `any`                                             | none    | Initial uncontrolled value.           |
-| `onValueChange` | `(value, details) => void`                        | none    | Called when the value changes.        |
-| `items`         | `Record<string, ReactNode> \| { value, label }[]` | none    | Labels shown by `SelectValue`.        |
-| `multiple`      | `boolean`                                         | `false` | Allows several values.                |
-| `required`      | `boolean`                                         | `false` | Requires a value before submit.       |
-| `disabled`      | `boolean`                                         | `false` | Disables the field.                   |
-| `name`          | `string`                                          | none    | Field name for form submission.       |
-| `modal`         | `boolean`                                         | `true`  | Locks page scroll while open.         |
-| `open`          | `boolean`                                         | none    | Controlled open state.                |
-| `onOpenChange`  | `(open, details) => void`                         | none    | Called when the list opens or closes. |
+| Prop            | Type                                              | Default     | Description                           |
+| --------------- | ------------------------------------------------- | ----------- | ------------------------------------- |
+| `size`          | `"default" \| "md" \| "lg"`                       | `"default"` | Field and item size.                  |
+| `value`         | `any`                                             | none        | Controlled value.                     |
+| `defaultValue`  | `any`                                             | none        | Initial uncontrolled value.           |
+| `onValueChange` | `(value, details) => void`                        | none        | Called when the value changes.        |
+| `items`         | `Record<string, ReactNode> \| { value, label }[]` | none        | Labels shown by `SelectValue`.        |
+| `multiple`      | `boolean`                                         | `false`     | Allows several values.                |
+| `required`      | `boolean`                                         | `false`     | Requires a value before submit.       |
+| `disabled`      | `boolean`                                         | `false`     | Disables the field.                   |
+| `name`          | `string`                                          | none        | Field name for form submission.       |
+| `modal`         | `boolean`                                         | `true`      | Locks page scroll while open.         |
+| `open`          | `boolean`                                         | none        | Controlled open state.                |
+| `onOpenChange`  | `(open, details) => void`                         | none        | Called when the list opens or closes. |
 
 ### SelectTrigger
 
 Accepts every prop of Base UI's `Select.Trigger`.
 
-| Prop        | Type                        | Default     | Description                                |
-| ----------- | --------------------------- | ----------- | ------------------------------------------ |
-| `size`      | `"default" \| "md" \| "lg"` | `"default"` | Field height.                              |
-| `className` | `string`                    | none        | Merged last, so its classes win conflicts. |
+| Prop        | Type     | Default | Description                                |
+| ----------- | -------- | ------- | ------------------------------------------ |
+| `className` | `string` | none    | Merged last, so its classes win conflicts. |
 
 ### SelectValue
 
@@ -204,6 +204,7 @@ Accept every prop of the matching Base UI part. The scroll buttons render inside
 | `data-slot="select-content"` | Popup   | Set automatically.                      |
 | `data-slot="select-item"`    | Item    | Set automatically.                      |
 | `data-size`                  | Trigger | The field size.                         |
+| `data-list-size`             | Popup   | The size its items read.                |
 | `data-placeholder`           | Trigger | Present with no value. Mutes the text.  |
 | `data-popup-open`            | Trigger | Present while open. Turns the chevron.  |
 | `data-highlighted`           | Item    | Present under the pointer or keyboard.  |
@@ -222,7 +223,7 @@ Select has no variants.
 | `md`      | 40px   | 16px | 12px           | 16px    |
 | `lg`      | 44px   | 16px | 14px           | 20px    |
 
-Items are 28px with 14px text at every size, as shadcn's.
+Items are 8px shorter than the field: 28px with 14px text at `default`, 32px with 16px text at `md`, and 36px with 16px text at `lg`. The size lives on the root, so the field and its list always match.
 
 ## Anatomy
 
@@ -299,6 +300,7 @@ Select reads these CSS variables. The values are Gantry's theme.
 | Topic      | shadcn                            | Gantry                                                 |
 | ---------- | --------------------------------- | ------------------------------------------------------ |
 | Placement  | Selected item over the field      | Below the field, 4px away, from Untitled               |
+| Size       | `size` on `SelectTrigger`         | `size` on `Select`, so items follow the field          |
 | Field      | 32px, border, `bg-transparent`    | 36px to 44px, inset ring, `bg-card`, `shadow-xs`       |
 | Sizes      | `sm`, `default`                   | `default`, `md`, `lg`, matching Input                  |
 | Open state | None on the field                 | 2px ring and a turning chevron                         |
@@ -321,11 +323,25 @@ Select reads these CSS variables. The values are Gantry's theme.
 ```tsx
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Check, ChevronDown, ChevronUp } from "@untitledui/icons";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import type { ComponentProps } from "react";
+import { type ComponentProps, createContext, use } from "react";
+import { listItemClassName, listLabelClassName } from "@/components/ui/list-item";
 
-const Select = SelectPrimitive.Root;
+type SelectSize = "default" | "md" | "lg";
+
+const SelectSizeContext = createContext<SelectSize>("default");
+
+function Select<Value, Multiple extends boolean | undefined = false>({
+    size = "default",
+    ...props
+}: SelectPrimitive.Root.Props<Value, Multiple> & { size?: SelectSize }) {
+    return (
+        <SelectSizeContext value={size}>
+            <SelectPrimitive.Root {...props} />
+        </SelectSizeContext>
+    );
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
     return (
@@ -363,12 +379,9 @@ const selectTriggerVariants = cva(
     },
 );
 
-function SelectTrigger({
-    className,
-    size = "default",
-    children,
-    ...props
-}: SelectPrimitive.Trigger.Props & VariantProps<typeof selectTriggerVariants>) {
+function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigger.Props) {
+    const size = use(SelectSizeContext);
+
     return (
         <SelectPrimitive.Trigger
             data-slot="select-trigger"
@@ -405,6 +418,8 @@ function SelectContent({
         SelectPrimitive.Positioner.Props,
         "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
     >) {
+    const size = use(SelectSizeContext);
+
     return (
         <SelectPrimitive.Portal>
             <SelectPrimitive.Positioner
@@ -417,6 +432,7 @@ function SelectContent({
             >
                 <SelectPrimitive.Popup
                     data-slot="select-content"
+                    data-list-size={size}
                     className={cn(
                         "data-[side=bottom]:slide-in-from-top-0.5 data-[side=top]:slide-in-from-bottom-0.5 relative max-h-[min(var(--available-height),--spacing(64))] w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-150 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0",
                         className,
@@ -438,7 +454,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
     return (
         <SelectPrimitive.GroupLabel
             data-slot="select-label"
-            className={cn("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
+            className={cn(listLabelClassName, className)}
             {...props}
         />
     );
@@ -448,10 +464,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
     return (
         <SelectPrimitive.Item
             data-slot="select-item"
-            className={cn(
-                "relative flex w-full cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-foreground/40",
-                className,
-            )}
+            className={cn(listItemClassName, "text-foreground data-selected:bg-accent", className)}
             {...props}
         >
             <SelectPrimitive.ItemText className="flex min-w-0 flex-1 items-center gap-2 truncate [&_span]:font-normal [&_span]:text-muted-foreground">
@@ -460,7 +473,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
             <SelectPrimitive.ItemIndicator
                 render={<span data-slot="select-item-indicator" className="ms-auto flex" />}
             >
-                <Check className="size-4 stroke-[2.25px] text-primary" />
+                <Check className="stroke-[2.25px] text-primary" />
             </SelectPrimitive.ItemIndicator>
         </SelectPrimitive.Item>
     );

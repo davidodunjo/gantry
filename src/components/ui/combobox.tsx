@@ -1,10 +1,24 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { Check, ChevronDown, SearchLg, XClose } from "@untitledui/icons";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import { type ComponentPropsWithRef, useRef } from "react";
+import { type ComponentPropsWithRef, createContext, use, useRef } from "react";
+import { listItemClassName, listLabelClassName } from "@/components/ui/list-item";
 
-const Combobox = ComboboxPrimitive.Root;
+type ComboboxSize = "default" | "md" | "lg";
+
+const ComboboxSizeContext = createContext<ComboboxSize>("default");
+
+function Combobox<Value, Multiple extends boolean | undefined = false>({
+    size = "default",
+    ...props
+}: ComboboxPrimitive.Root.Props<Value, Multiple> & { size?: ComboboxSize }) {
+    return (
+        <ComboboxSizeContext value={size}>
+            <ComboboxPrimitive.Root {...props} />
+        </ComboboxSizeContext>
+    );
+}
 
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
     return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />;
@@ -64,13 +78,10 @@ function ComboboxInput({
     disabled = false,
     showTrigger = true,
     showClear = false,
-    size = "default",
     ...props
-}: Omit<ComboboxPrimitive.Input.Props, "size"> &
-    VariantProps<typeof comboboxInputVariants> & {
-        showTrigger?: boolean;
-        showClear?: boolean;
-    }) {
+}: ComboboxPrimitive.Input.Props & { showTrigger?: boolean; showClear?: boolean }) {
+    const size = use(ComboboxSizeContext);
+
     return (
         <ComboboxPrimitive.InputGroup
             data-slot="combobox-input"
@@ -103,6 +114,8 @@ function ComboboxContent({
         ComboboxPrimitive.Positioner.Props,
         "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
     >) {
+    const size = use(ComboboxSizeContext);
+
     return (
         <ComboboxPrimitive.Portal>
             <ComboboxPrimitive.Positioner
@@ -115,6 +128,7 @@ function ComboboxContent({
             >
                 <ComboboxPrimitive.Popup
                     data-slot="combobox-content"
+                    data-list-size={size}
                     className={cn(
                         "group/combobox-content data-[side=bottom]:slide-in-from-top-0.5 data-[side=top]:slide-in-from-bottom-0.5 relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-150 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0",
                         className,
@@ -144,7 +158,8 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
         <ComboboxPrimitive.Item
             data-slot="combobox-item"
             className={cn(
-                "relative flex w-full shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_span]:font-normal [&_span]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+                listItemClassName,
+                "shrink-0 text-foreground data-selected:bg-accent [&_span]:font-normal [&_span]:text-muted-foreground",
                 className,
             )}
             {...props}
@@ -153,7 +168,7 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
             <ComboboxPrimitive.ItemIndicator
                 render={<span data-slot="combobox-item-indicator" className="ms-auto flex" />}
             >
-                <Check className="size-4 stroke-[2.25px] text-primary" />
+                <Check className="stroke-[2.25px] text-primary" />
             </ComboboxPrimitive.ItemIndicator>
         </ComboboxPrimitive.Item>
     );
@@ -173,7 +188,7 @@ function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Pro
     return (
         <ComboboxPrimitive.GroupLabel
             data-slot="combobox-label"
-            className={cn("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
+            className={cn(listLabelClassName, className)}
             {...props}
         />
     );
