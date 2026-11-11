@@ -8,52 +8,782 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root";
-import { Route as IndexRouteImport } from "./routes/index";
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as DocsRouteRouteImport } from './routes/_docs/route'
+import { Route as DocsInstallationRouteRouteImport } from './routes/_docs/installation/route'
+import { Route as DocsComponentsAlertDialogRouteImport } from './routes/_docs/components.alert-dialog'
+import { Route as DocsComponentsAvatarRouteImport } from './routes/_docs/components.avatar'
+import { Route as DocsComponentsBadgeRouteImport } from './routes/_docs/components.badge'
+import { Route as DocsComponentsBadgeGroupRouteImport } from './routes/_docs/components.badge-group'
+import { Route as DocsComponentsButtonRouteImport } from './routes/_docs/components.button'
+import { Route as DocsComponentsButtonGroupRouteImport } from './routes/_docs/components.button-group'
+import { Route as DocsComponentsCalendarRouteImport } from './routes/_docs/components.calendar'
+import { Route as DocsComponentsCardRouteImport } from './routes/_docs/components.card'
+import { Route as DocsComponentsCheckboxRouteImport } from './routes/_docs/components.checkbox'
+import { Route as DocsComponentsComboboxRouteImport } from './routes/_docs/components.combobox'
+import { Route as DocsComponentsDialogRouteImport } from './routes/_docs/components.dialog'
+import { Route as DocsComponentsDropdownMenuRouteImport } from './routes/_docs/components.dropdown-menu'
+import { Route as DocsComponentsEmptyRouteImport } from './routes/_docs/components.empty'
+import { Route as DocsComponentsInputRouteImport } from './routes/_docs/components.input'
+import { Route as DocsComponentsLabelRouteImport } from './routes/_docs/components.label'
+import { Route as DocsComponentsPaginationRouteImport } from './routes/_docs/components.pagination'
+import { Route as DocsComponentsPopoverRouteImport } from './routes/_docs/components.popover'
+import { Route as DocsComponentsProgressRouteImport } from './routes/_docs/components.progress'
+import { Route as DocsComponentsRadioGroupRouteImport } from './routes/_docs/components.radio-group'
+import { Route as DocsComponentsSelectRouteImport } from './routes/_docs/components.select'
+import { Route as DocsComponentsSeparatorRouteImport } from './routes/_docs/components.separator'
+import { Route as DocsComponentsSheetRouteImport } from './routes/_docs/components.sheet'
+import { Route as DocsComponentsSkeletonRouteImport } from './routes/_docs/components.skeleton'
+import { Route as DocsComponentsSliderRouteImport } from './routes/_docs/components.slider'
+import { Route as DocsComponentsSpinnerRouteImport } from './routes/_docs/components.spinner'
+import { Route as DocsComponentsSwitchRouteImport } from './routes/_docs/components.switch'
+import { Route as DocsComponentsTableRouteImport } from './routes/_docs/components.table'
+import { Route as DocsComponentsTabsRouteImport } from './routes/_docs/components.tabs'
+import { Route as DocsComponentsTextareaRouteImport } from './routes/_docs/components.textarea'
+import { Route as DocsComponentsToggleRouteImport } from './routes/_docs/components.toggle'
+import { Route as DocsComponentsToggleGroupRouteImport } from './routes/_docs/components.toggle-group'
+import { Route as DocsComponentsTooltipRouteImport } from './routes/_docs/components.tooltip'
 
 const IndexRoute = IndexRouteImport.update({
-    id: "/",
-    path: "/",
-    getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRouteRoute = DocsRouteRouteImport.update({
+  id: '/_docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsInstallationRouteRoute = DocsInstallationRouteRouteImport.update({
+  id: '/installation',
+  path: '/installation',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsAlertDialogRoute =
+  DocsComponentsAlertDialogRouteImport.update({
+    id: '/components/alert-dialog',
+    path: '/components/alert-dialog',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsAvatarRoute = DocsComponentsAvatarRouteImport.update({
+  id: '/components/avatar',
+  path: '/components/avatar',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsBadgeRoute = DocsComponentsBadgeRouteImport.update({
+  id: '/components/badge',
+  path: '/components/badge',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsBadgeGroupRoute =
+  DocsComponentsBadgeGroupRouteImport.update({
+    id: '/components/badge-group',
+    path: '/components/badge-group',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsButtonRoute = DocsComponentsButtonRouteImport.update({
+  id: '/components/button',
+  path: '/components/button',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsButtonGroupRoute =
+  DocsComponentsButtonGroupRouteImport.update({
+    id: '/components/button-group',
+    path: '/components/button-group',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsCalendarRoute = DocsComponentsCalendarRouteImport.update({
+  id: '/components/calendar',
+  path: '/components/calendar',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsCardRoute = DocsComponentsCardRouteImport.update({
+  id: '/components/card',
+  path: '/components/card',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsCheckboxRoute = DocsComponentsCheckboxRouteImport.update({
+  id: '/components/checkbox',
+  path: '/components/checkbox',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsComboboxRoute = DocsComponentsComboboxRouteImport.update({
+  id: '/components/combobox',
+  path: '/components/combobox',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsDialogRoute = DocsComponentsDialogRouteImport.update({
+  id: '/components/dialog',
+  path: '/components/dialog',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsDropdownMenuRoute =
+  DocsComponentsDropdownMenuRouteImport.update({
+    id: '/components/dropdown-menu',
+    path: '/components/dropdown-menu',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsEmptyRoute = DocsComponentsEmptyRouteImport.update({
+  id: '/components/empty',
+  path: '/components/empty',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsInputRoute = DocsComponentsInputRouteImport.update({
+  id: '/components/input',
+  path: '/components/input',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsLabelRoute = DocsComponentsLabelRouteImport.update({
+  id: '/components/label',
+  path: '/components/label',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsPaginationRoute =
+  DocsComponentsPaginationRouteImport.update({
+    id: '/components/pagination',
+    path: '/components/pagination',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsPopoverRoute = DocsComponentsPopoverRouteImport.update({
+  id: '/components/popover',
+  path: '/components/popover',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsProgressRoute = DocsComponentsProgressRouteImport.update({
+  id: '/components/progress',
+  path: '/components/progress',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsRadioGroupRoute =
+  DocsComponentsRadioGroupRouteImport.update({
+    id: '/components/radio-group',
+    path: '/components/radio-group',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsSelectRoute = DocsComponentsSelectRouteImport.update({
+  id: '/components/select',
+  path: '/components/select',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsSeparatorRoute = DocsComponentsSeparatorRouteImport.update({
+  id: '/components/separator',
+  path: '/components/separator',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsSheetRoute = DocsComponentsSheetRouteImport.update({
+  id: '/components/sheet',
+  path: '/components/sheet',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsSkeletonRoute = DocsComponentsSkeletonRouteImport.update({
+  id: '/components/skeleton',
+  path: '/components/skeleton',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsSliderRoute = DocsComponentsSliderRouteImport.update({
+  id: '/components/slider',
+  path: '/components/slider',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsSpinnerRoute = DocsComponentsSpinnerRouteImport.update({
+  id: '/components/spinner',
+  path: '/components/spinner',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsSwitchRoute = DocsComponentsSwitchRouteImport.update({
+  id: '/components/switch',
+  path: '/components/switch',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsTableRoute = DocsComponentsTableRouteImport.update({
+  id: '/components/table',
+  path: '/components/table',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsTabsRoute = DocsComponentsTabsRouteImport.update({
+  id: '/components/tabs',
+  path: '/components/tabs',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsTextareaRoute = DocsComponentsTextareaRouteImport.update({
+  id: '/components/textarea',
+  path: '/components/textarea',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsToggleRoute = DocsComponentsToggleRouteImport.update({
+  id: '/components/toggle',
+  path: '/components/toggle',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsToggleGroupRoute =
+  DocsComponentsToggleGroupRouteImport.update({
+    id: '/components/toggle-group',
+    path: '/components/toggle-group',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
+const DocsComponentsTooltipRoute = DocsComponentsTooltipRouteImport.update({
+  id: '/components/tooltip',
+  path: '/components/tooltip',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-    "/": typeof IndexRoute;
+  '/': typeof IndexRoute
+  '/installation': typeof DocsInstallationRouteRoute
+  '/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
+  '/components/avatar': typeof DocsComponentsAvatarRoute
+  '/components/badge': typeof DocsComponentsBadgeRoute
+  '/components/badge-group': typeof DocsComponentsBadgeGroupRoute
+  '/components/button': typeof DocsComponentsButtonRoute
+  '/components/button-group': typeof DocsComponentsButtonGroupRoute
+  '/components/calendar': typeof DocsComponentsCalendarRoute
+  '/components/card': typeof DocsComponentsCardRoute
+  '/components/checkbox': typeof DocsComponentsCheckboxRoute
+  '/components/combobox': typeof DocsComponentsComboboxRoute
+  '/components/dialog': typeof DocsComponentsDialogRoute
+  '/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
+  '/components/empty': typeof DocsComponentsEmptyRoute
+  '/components/input': typeof DocsComponentsInputRoute
+  '/components/label': typeof DocsComponentsLabelRoute
+  '/components/pagination': typeof DocsComponentsPaginationRoute
+  '/components/popover': typeof DocsComponentsPopoverRoute
+  '/components/progress': typeof DocsComponentsProgressRoute
+  '/components/radio-group': typeof DocsComponentsRadioGroupRoute
+  '/components/select': typeof DocsComponentsSelectRoute
+  '/components/separator': typeof DocsComponentsSeparatorRoute
+  '/components/sheet': typeof DocsComponentsSheetRoute
+  '/components/skeleton': typeof DocsComponentsSkeletonRoute
+  '/components/slider': typeof DocsComponentsSliderRoute
+  '/components/spinner': typeof DocsComponentsSpinnerRoute
+  '/components/switch': typeof DocsComponentsSwitchRoute
+  '/components/table': typeof DocsComponentsTableRoute
+  '/components/tabs': typeof DocsComponentsTabsRoute
+  '/components/textarea': typeof DocsComponentsTextareaRoute
+  '/components/toggle': typeof DocsComponentsToggleRoute
+  '/components/toggle-group': typeof DocsComponentsToggleGroupRoute
+  '/components/tooltip': typeof DocsComponentsTooltipRoute
 }
 export interface FileRoutesByTo {
-    "/": typeof IndexRoute;
+  '/': typeof IndexRoute
+  '/installation': typeof DocsInstallationRouteRoute
+  '/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
+  '/components/avatar': typeof DocsComponentsAvatarRoute
+  '/components/badge': typeof DocsComponentsBadgeRoute
+  '/components/badge-group': typeof DocsComponentsBadgeGroupRoute
+  '/components/button': typeof DocsComponentsButtonRoute
+  '/components/button-group': typeof DocsComponentsButtonGroupRoute
+  '/components/calendar': typeof DocsComponentsCalendarRoute
+  '/components/card': typeof DocsComponentsCardRoute
+  '/components/checkbox': typeof DocsComponentsCheckboxRoute
+  '/components/combobox': typeof DocsComponentsComboboxRoute
+  '/components/dialog': typeof DocsComponentsDialogRoute
+  '/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
+  '/components/empty': typeof DocsComponentsEmptyRoute
+  '/components/input': typeof DocsComponentsInputRoute
+  '/components/label': typeof DocsComponentsLabelRoute
+  '/components/pagination': typeof DocsComponentsPaginationRoute
+  '/components/popover': typeof DocsComponentsPopoverRoute
+  '/components/progress': typeof DocsComponentsProgressRoute
+  '/components/radio-group': typeof DocsComponentsRadioGroupRoute
+  '/components/select': typeof DocsComponentsSelectRoute
+  '/components/separator': typeof DocsComponentsSeparatorRoute
+  '/components/sheet': typeof DocsComponentsSheetRoute
+  '/components/skeleton': typeof DocsComponentsSkeletonRoute
+  '/components/slider': typeof DocsComponentsSliderRoute
+  '/components/spinner': typeof DocsComponentsSpinnerRoute
+  '/components/switch': typeof DocsComponentsSwitchRoute
+  '/components/table': typeof DocsComponentsTableRoute
+  '/components/tabs': typeof DocsComponentsTabsRoute
+  '/components/textarea': typeof DocsComponentsTextareaRoute
+  '/components/toggle': typeof DocsComponentsToggleRoute
+  '/components/toggle-group': typeof DocsComponentsToggleGroupRoute
+  '/components/tooltip': typeof DocsComponentsTooltipRoute
 }
 export interface FileRoutesById {
-    __root__: typeof rootRouteImport;
-    "/": typeof IndexRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/_docs': typeof DocsRouteRouteWithChildren
+  '/_docs/installation': typeof DocsInstallationRouteRoute
+  '/_docs/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
+  '/_docs/components/avatar': typeof DocsComponentsAvatarRoute
+  '/_docs/components/badge': typeof DocsComponentsBadgeRoute
+  '/_docs/components/badge-group': typeof DocsComponentsBadgeGroupRoute
+  '/_docs/components/button': typeof DocsComponentsButtonRoute
+  '/_docs/components/button-group': typeof DocsComponentsButtonGroupRoute
+  '/_docs/components/calendar': typeof DocsComponentsCalendarRoute
+  '/_docs/components/card': typeof DocsComponentsCardRoute
+  '/_docs/components/checkbox': typeof DocsComponentsCheckboxRoute
+  '/_docs/components/combobox': typeof DocsComponentsComboboxRoute
+  '/_docs/components/dialog': typeof DocsComponentsDialogRoute
+  '/_docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
+  '/_docs/components/empty': typeof DocsComponentsEmptyRoute
+  '/_docs/components/input': typeof DocsComponentsInputRoute
+  '/_docs/components/label': typeof DocsComponentsLabelRoute
+  '/_docs/components/pagination': typeof DocsComponentsPaginationRoute
+  '/_docs/components/popover': typeof DocsComponentsPopoverRoute
+  '/_docs/components/progress': typeof DocsComponentsProgressRoute
+  '/_docs/components/radio-group': typeof DocsComponentsRadioGroupRoute
+  '/_docs/components/select': typeof DocsComponentsSelectRoute
+  '/_docs/components/separator': typeof DocsComponentsSeparatorRoute
+  '/_docs/components/sheet': typeof DocsComponentsSheetRoute
+  '/_docs/components/skeleton': typeof DocsComponentsSkeletonRoute
+  '/_docs/components/slider': typeof DocsComponentsSliderRoute
+  '/_docs/components/spinner': typeof DocsComponentsSpinnerRoute
+  '/_docs/components/switch': typeof DocsComponentsSwitchRoute
+  '/_docs/components/table': typeof DocsComponentsTableRoute
+  '/_docs/components/tabs': typeof DocsComponentsTabsRoute
+  '/_docs/components/textarea': typeof DocsComponentsTextareaRoute
+  '/_docs/components/toggle': typeof DocsComponentsToggleRoute
+  '/_docs/components/toggle-group': typeof DocsComponentsToggleGroupRoute
+  '/_docs/components/tooltip': typeof DocsComponentsTooltipRoute
 }
 export interface FileRouteTypes {
-    fileRoutesByFullPath: FileRoutesByFullPath;
-    fullPaths: "/";
-    fileRoutesByTo: FileRoutesByTo;
-    to: "/";
-    id: "__root__" | "/";
-    fileRoutesById: FileRoutesById;
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths:
+    | '/'
+    | '/installation'
+    | '/components/alert-dialog'
+    | '/components/avatar'
+    | '/components/badge'
+    | '/components/badge-group'
+    | '/components/button'
+    | '/components/button-group'
+    | '/components/calendar'
+    | '/components/card'
+    | '/components/checkbox'
+    | '/components/combobox'
+    | '/components/dialog'
+    | '/components/dropdown-menu'
+    | '/components/empty'
+    | '/components/input'
+    | '/components/label'
+    | '/components/pagination'
+    | '/components/popover'
+    | '/components/progress'
+    | '/components/radio-group'
+    | '/components/select'
+    | '/components/separator'
+    | '/components/sheet'
+    | '/components/skeleton'
+    | '/components/slider'
+    | '/components/spinner'
+    | '/components/switch'
+    | '/components/table'
+    | '/components/tabs'
+    | '/components/textarea'
+    | '/components/toggle'
+    | '/components/toggle-group'
+    | '/components/tooltip'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/installation'
+    | '/components/alert-dialog'
+    | '/components/avatar'
+    | '/components/badge'
+    | '/components/badge-group'
+    | '/components/button'
+    | '/components/button-group'
+    | '/components/calendar'
+    | '/components/card'
+    | '/components/checkbox'
+    | '/components/combobox'
+    | '/components/dialog'
+    | '/components/dropdown-menu'
+    | '/components/empty'
+    | '/components/input'
+    | '/components/label'
+    | '/components/pagination'
+    | '/components/popover'
+    | '/components/progress'
+    | '/components/radio-group'
+    | '/components/select'
+    | '/components/separator'
+    | '/components/sheet'
+    | '/components/skeleton'
+    | '/components/slider'
+    | '/components/spinner'
+    | '/components/switch'
+    | '/components/table'
+    | '/components/tabs'
+    | '/components/textarea'
+    | '/components/toggle'
+    | '/components/toggle-group'
+    | '/components/tooltip'
+  id:
+    | '__root__'
+    | '/'
+    | '/_docs'
+    | '/_docs/installation'
+    | '/_docs/components/alert-dialog'
+    | '/_docs/components/avatar'
+    | '/_docs/components/badge'
+    | '/_docs/components/badge-group'
+    | '/_docs/components/button'
+    | '/_docs/components/button-group'
+    | '/_docs/components/calendar'
+    | '/_docs/components/card'
+    | '/_docs/components/checkbox'
+    | '/_docs/components/combobox'
+    | '/_docs/components/dialog'
+    | '/_docs/components/dropdown-menu'
+    | '/_docs/components/empty'
+    | '/_docs/components/input'
+    | '/_docs/components/label'
+    | '/_docs/components/pagination'
+    | '/_docs/components/popover'
+    | '/_docs/components/progress'
+    | '/_docs/components/radio-group'
+    | '/_docs/components/select'
+    | '/_docs/components/separator'
+    | '/_docs/components/sheet'
+    | '/_docs/components/skeleton'
+    | '/_docs/components/slider'
+    | '/_docs/components/spinner'
+    | '/_docs/components/switch'
+    | '/_docs/components/table'
+    | '/_docs/components/tabs'
+    | '/_docs/components/textarea'
+    | '/_docs/components/toggle'
+    | '/_docs/components/toggle-group'
+    | '/_docs/components/tooltip'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-    IndexRoute: typeof IndexRoute;
+  IndexRoute: typeof IndexRoute
+  DocsRouteRoute: typeof DocsRouteRouteWithChildren
 }
 
-declare module "@tanstack/react-router" {
-    interface FileRoutesByPath {
-        "/": {
-            id: "/";
-            path: "/";
-            fullPath: "/";
-            preLoaderRoute: typeof IndexRouteImport;
-            parentRoute: typeof rootRouteImport;
-        };
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
+    '/_docs': {
+      id: '/_docs'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof DocsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_docs/installation': {
+      id: '/_docs/installation'
+      path: '/installation'
+      fullPath: '/installation'
+      preLoaderRoute: typeof DocsInstallationRouteRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/alert-dialog': {
+      id: '/_docs/components/alert-dialog'
+      path: '/components/alert-dialog'
+      fullPath: '/components/alert-dialog'
+      preLoaderRoute: typeof DocsComponentsAlertDialogRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/avatar': {
+      id: '/_docs/components/avatar'
+      path: '/components/avatar'
+      fullPath: '/components/avatar'
+      preLoaderRoute: typeof DocsComponentsAvatarRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/badge': {
+      id: '/_docs/components/badge'
+      path: '/components/badge'
+      fullPath: '/components/badge'
+      preLoaderRoute: typeof DocsComponentsBadgeRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/badge-group': {
+      id: '/_docs/components/badge-group'
+      path: '/components/badge-group'
+      fullPath: '/components/badge-group'
+      preLoaderRoute: typeof DocsComponentsBadgeGroupRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/button': {
+      id: '/_docs/components/button'
+      path: '/components/button'
+      fullPath: '/components/button'
+      preLoaderRoute: typeof DocsComponentsButtonRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/button-group': {
+      id: '/_docs/components/button-group'
+      path: '/components/button-group'
+      fullPath: '/components/button-group'
+      preLoaderRoute: typeof DocsComponentsButtonGroupRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/calendar': {
+      id: '/_docs/components/calendar'
+      path: '/components/calendar'
+      fullPath: '/components/calendar'
+      preLoaderRoute: typeof DocsComponentsCalendarRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/card': {
+      id: '/_docs/components/card'
+      path: '/components/card'
+      fullPath: '/components/card'
+      preLoaderRoute: typeof DocsComponentsCardRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/checkbox': {
+      id: '/_docs/components/checkbox'
+      path: '/components/checkbox'
+      fullPath: '/components/checkbox'
+      preLoaderRoute: typeof DocsComponentsCheckboxRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/combobox': {
+      id: '/_docs/components/combobox'
+      path: '/components/combobox'
+      fullPath: '/components/combobox'
+      preLoaderRoute: typeof DocsComponentsComboboxRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/dialog': {
+      id: '/_docs/components/dialog'
+      path: '/components/dialog'
+      fullPath: '/components/dialog'
+      preLoaderRoute: typeof DocsComponentsDialogRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/dropdown-menu': {
+      id: '/_docs/components/dropdown-menu'
+      path: '/components/dropdown-menu'
+      fullPath: '/components/dropdown-menu'
+      preLoaderRoute: typeof DocsComponentsDropdownMenuRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/empty': {
+      id: '/_docs/components/empty'
+      path: '/components/empty'
+      fullPath: '/components/empty'
+      preLoaderRoute: typeof DocsComponentsEmptyRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/input': {
+      id: '/_docs/components/input'
+      path: '/components/input'
+      fullPath: '/components/input'
+      preLoaderRoute: typeof DocsComponentsInputRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/label': {
+      id: '/_docs/components/label'
+      path: '/components/label'
+      fullPath: '/components/label'
+      preLoaderRoute: typeof DocsComponentsLabelRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/pagination': {
+      id: '/_docs/components/pagination'
+      path: '/components/pagination'
+      fullPath: '/components/pagination'
+      preLoaderRoute: typeof DocsComponentsPaginationRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/popover': {
+      id: '/_docs/components/popover'
+      path: '/components/popover'
+      fullPath: '/components/popover'
+      preLoaderRoute: typeof DocsComponentsPopoverRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/progress': {
+      id: '/_docs/components/progress'
+      path: '/components/progress'
+      fullPath: '/components/progress'
+      preLoaderRoute: typeof DocsComponentsProgressRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/radio-group': {
+      id: '/_docs/components/radio-group'
+      path: '/components/radio-group'
+      fullPath: '/components/radio-group'
+      preLoaderRoute: typeof DocsComponentsRadioGroupRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/select': {
+      id: '/_docs/components/select'
+      path: '/components/select'
+      fullPath: '/components/select'
+      preLoaderRoute: typeof DocsComponentsSelectRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/separator': {
+      id: '/_docs/components/separator'
+      path: '/components/separator'
+      fullPath: '/components/separator'
+      preLoaderRoute: typeof DocsComponentsSeparatorRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/sheet': {
+      id: '/_docs/components/sheet'
+      path: '/components/sheet'
+      fullPath: '/components/sheet'
+      preLoaderRoute: typeof DocsComponentsSheetRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/skeleton': {
+      id: '/_docs/components/skeleton'
+      path: '/components/skeleton'
+      fullPath: '/components/skeleton'
+      preLoaderRoute: typeof DocsComponentsSkeletonRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/slider': {
+      id: '/_docs/components/slider'
+      path: '/components/slider'
+      fullPath: '/components/slider'
+      preLoaderRoute: typeof DocsComponentsSliderRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/spinner': {
+      id: '/_docs/components/spinner'
+      path: '/components/spinner'
+      fullPath: '/components/spinner'
+      preLoaderRoute: typeof DocsComponentsSpinnerRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/switch': {
+      id: '/_docs/components/switch'
+      path: '/components/switch'
+      fullPath: '/components/switch'
+      preLoaderRoute: typeof DocsComponentsSwitchRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/table': {
+      id: '/_docs/components/table'
+      path: '/components/table'
+      fullPath: '/components/table'
+      preLoaderRoute: typeof DocsComponentsTableRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/tabs': {
+      id: '/_docs/components/tabs'
+      path: '/components/tabs'
+      fullPath: '/components/tabs'
+      preLoaderRoute: typeof DocsComponentsTabsRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/textarea': {
+      id: '/_docs/components/textarea'
+      path: '/components/textarea'
+      fullPath: '/components/textarea'
+      preLoaderRoute: typeof DocsComponentsTextareaRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/toggle': {
+      id: '/_docs/components/toggle'
+      path: '/components/toggle'
+      fullPath: '/components/toggle'
+      preLoaderRoute: typeof DocsComponentsToggleRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/toggle-group': {
+      id: '/_docs/components/toggle-group'
+      path: '/components/toggle-group'
+      fullPath: '/components/toggle-group'
+      preLoaderRoute: typeof DocsComponentsToggleGroupRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/tooltip': {
+      id: '/_docs/components/tooltip'
+      path: '/components/tooltip'
+      fullPath: '/components/tooltip'
+      preLoaderRoute: typeof DocsComponentsTooltipRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+  }
 }
+
+interface DocsRouteRouteChildren {
+  DocsInstallationRouteRoute: typeof DocsInstallationRouteRoute
+  DocsComponentsAlertDialogRoute: typeof DocsComponentsAlertDialogRoute
+  DocsComponentsAvatarRoute: typeof DocsComponentsAvatarRoute
+  DocsComponentsBadgeRoute: typeof DocsComponentsBadgeRoute
+  DocsComponentsBadgeGroupRoute: typeof DocsComponentsBadgeGroupRoute
+  DocsComponentsButtonRoute: typeof DocsComponentsButtonRoute
+  DocsComponentsButtonGroupRoute: typeof DocsComponentsButtonGroupRoute
+  DocsComponentsCalendarRoute: typeof DocsComponentsCalendarRoute
+  DocsComponentsCardRoute: typeof DocsComponentsCardRoute
+  DocsComponentsCheckboxRoute: typeof DocsComponentsCheckboxRoute
+  DocsComponentsComboboxRoute: typeof DocsComponentsComboboxRoute
+  DocsComponentsDialogRoute: typeof DocsComponentsDialogRoute
+  DocsComponentsDropdownMenuRoute: typeof DocsComponentsDropdownMenuRoute
+  DocsComponentsEmptyRoute: typeof DocsComponentsEmptyRoute
+  DocsComponentsInputRoute: typeof DocsComponentsInputRoute
+  DocsComponentsLabelRoute: typeof DocsComponentsLabelRoute
+  DocsComponentsPaginationRoute: typeof DocsComponentsPaginationRoute
+  DocsComponentsPopoverRoute: typeof DocsComponentsPopoverRoute
+  DocsComponentsProgressRoute: typeof DocsComponentsProgressRoute
+  DocsComponentsRadioGroupRoute: typeof DocsComponentsRadioGroupRoute
+  DocsComponentsSelectRoute: typeof DocsComponentsSelectRoute
+  DocsComponentsSeparatorRoute: typeof DocsComponentsSeparatorRoute
+  DocsComponentsSheetRoute: typeof DocsComponentsSheetRoute
+  DocsComponentsSkeletonRoute: typeof DocsComponentsSkeletonRoute
+  DocsComponentsSliderRoute: typeof DocsComponentsSliderRoute
+  DocsComponentsSpinnerRoute: typeof DocsComponentsSpinnerRoute
+  DocsComponentsSwitchRoute: typeof DocsComponentsSwitchRoute
+  DocsComponentsTableRoute: typeof DocsComponentsTableRoute
+  DocsComponentsTabsRoute: typeof DocsComponentsTabsRoute
+  DocsComponentsTextareaRoute: typeof DocsComponentsTextareaRoute
+  DocsComponentsToggleRoute: typeof DocsComponentsToggleRoute
+  DocsComponentsToggleGroupRoute: typeof DocsComponentsToggleGroupRoute
+  DocsComponentsTooltipRoute: typeof DocsComponentsTooltipRoute
+}
+
+const DocsRouteRouteChildren: DocsRouteRouteChildren = {
+  DocsInstallationRouteRoute: DocsInstallationRouteRoute,
+  DocsComponentsAlertDialogRoute: DocsComponentsAlertDialogRoute,
+  DocsComponentsAvatarRoute: DocsComponentsAvatarRoute,
+  DocsComponentsBadgeRoute: DocsComponentsBadgeRoute,
+  DocsComponentsBadgeGroupRoute: DocsComponentsBadgeGroupRoute,
+  DocsComponentsButtonRoute: DocsComponentsButtonRoute,
+  DocsComponentsButtonGroupRoute: DocsComponentsButtonGroupRoute,
+  DocsComponentsCalendarRoute: DocsComponentsCalendarRoute,
+  DocsComponentsCardRoute: DocsComponentsCardRoute,
+  DocsComponentsCheckboxRoute: DocsComponentsCheckboxRoute,
+  DocsComponentsComboboxRoute: DocsComponentsComboboxRoute,
+  DocsComponentsDialogRoute: DocsComponentsDialogRoute,
+  DocsComponentsDropdownMenuRoute: DocsComponentsDropdownMenuRoute,
+  DocsComponentsEmptyRoute: DocsComponentsEmptyRoute,
+  DocsComponentsInputRoute: DocsComponentsInputRoute,
+  DocsComponentsLabelRoute: DocsComponentsLabelRoute,
+  DocsComponentsPaginationRoute: DocsComponentsPaginationRoute,
+  DocsComponentsPopoverRoute: DocsComponentsPopoverRoute,
+  DocsComponentsProgressRoute: DocsComponentsProgressRoute,
+  DocsComponentsRadioGroupRoute: DocsComponentsRadioGroupRoute,
+  DocsComponentsSelectRoute: DocsComponentsSelectRoute,
+  DocsComponentsSeparatorRoute: DocsComponentsSeparatorRoute,
+  DocsComponentsSheetRoute: DocsComponentsSheetRoute,
+  DocsComponentsSkeletonRoute: DocsComponentsSkeletonRoute,
+  DocsComponentsSliderRoute: DocsComponentsSliderRoute,
+  DocsComponentsSpinnerRoute: DocsComponentsSpinnerRoute,
+  DocsComponentsSwitchRoute: DocsComponentsSwitchRoute,
+  DocsComponentsTableRoute: DocsComponentsTableRoute,
+  DocsComponentsTabsRoute: DocsComponentsTabsRoute,
+  DocsComponentsTextareaRoute: DocsComponentsTextareaRoute,
+  DocsComponentsToggleRoute: DocsComponentsToggleRoute,
+  DocsComponentsToggleGroupRoute: DocsComponentsToggleGroupRoute,
+  DocsComponentsTooltipRoute: DocsComponentsTooltipRoute,
+}
+
+const DocsRouteRouteWithChildren = DocsRouteRoute._addFileChildren(
+  DocsRouteRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
-    IndexRoute: IndexRoute,
-};
+  IndexRoute: IndexRoute,
+  DocsRouteRoute: DocsRouteRouteWithChildren,
+}
 export const routeTree = rootRouteImport
-    ._addFileChildren(rootRouteChildren)
-    ._addFileTypes<FileRouteTypes>();
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
