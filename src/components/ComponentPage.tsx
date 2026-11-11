@@ -4,7 +4,7 @@ import CommandBlock from "@/components/command-block/CommandBlock";
 import { revealContainerVariants, revealItemVariants } from "@/lib/revealMotion";
 
 // David hid the In context sections for now. Set this to true to bring them back.
-const areExamplesVisible = true;
+const areExamplesVisible = false;
 
 type ComponentPageProps = {
     name: string;
