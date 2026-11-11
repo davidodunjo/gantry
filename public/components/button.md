@@ -234,13 +234,13 @@ The `link` variant removes height and padding at every size.
 
 The solid variants, `default` and `destructive`, stack five layers. From top to bottom:
 
-| Layer     | Value                                                                   | Purpose                        |
-| --------- | ----------------------------------------------------------------------- | ------------------------------ |
-| Label     | `font-medium`                                                           | Text and icons.                |
-| Highlight | `::before`, inset 1px, 7px radius, `border-white/12`, `mask-b-from-0%`  | Light top edge that fades out. |
-| Edge      | `inset 0 0 0 1px rgb(0 0 0 / 0.18)`, `inset 0 -2px 0 rgb(0 0 0 / 0.05)` | Pressed-in rim and lower lip.  |
-| Surface   | `bg-primary` or `bg-destructive`                                        | Fill.                          |
-| Shadow    | `0 1px 2px rgb(0 0 0 / 0.05)`                                           | Lift off the page.             |
+| Layer     | Value                                                                  | Purpose                             |
+| --------- | ---------------------------------------------------------------------- | ----------------------------------- |
+| Label     | `font-medium`                                                          | Text and icons.                     |
+| Highlight | `::before`, inset 1px, 7px radius, `border-white/12`, `mask-b-from-0%` | Light top edge that fades out.      |
+| Edge      | `inset 0 -2px 0 rgb(0 0 0 / 0.05)`                                     | Lower lip; `ring-input` is the rim. |
+| Surface   | `bg-primary` or `bg-destructive`                                       | Fill.                               |
+| Shadow    | `0 1px 2px rgb(0 0 0 / 0.05)`                                          | Lift off the page.                  |
 
 `outline` has the Edge and Shadow layers plus a 1px `ring-input`, with no Highlight. `secondary`, `ghost` and `link` are flat.
 
@@ -280,9 +280,7 @@ Button reads these CSS variables. The values are Gantry's theme.
     --color-ring: var(--ring);
     --color-destructive: var(--destructive);
     --radius-lg: var(--radius);
-    --shadow-skeuomorphic:
-        inset 0 0 0 1px rgb(0 0 0 / 0.18), inset 0 -2px 0 rgb(0 0 0 / 0.05),
-        0 1px 2px rgb(0 0 0 / 0.05);
+    --shadow-skeuomorphic: inset 0 -2px 0 rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
 :root {

@@ -36,20 +36,20 @@ function InstallationPage() {
                 shadcn components with the Untitled UI look.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="mt-10">
-                <CommandBlock componentNames={installableComponentNames} />
-            </motion.div>
-
-            <motion.p variants={itemVariants} className="mt-4 text-sm">
-                Once it is published, run it in a project{" "}
+            <motion.p variants={itemVariants} className="mt-1">
+                Use it in a project set up with{" "}
                 <a
                     href="https://ui.shadcn.com/docs/installation"
                     className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-current"
                 >
-                    set up with shadcn
+                    shadcn
                 </a>
                 .
             </motion.p>
+
+            <motion.div variants={itemVariants} className="mt-8">
+                <CommandBlock componentNames={installableComponentNames} />
+            </motion.div>
         </motion.article>
     );
 }

@@ -17,9 +17,12 @@ const popupSelector = [
     "menubar",
     "drawer-popup",
     "navigation-menu-popup",
+    "toast",
 ]
     .map((name) =>
-        name.endsWith("-popup") ? `[data-slot="${name}"]` : `[data-slot="${name}-content"]`,
+        name.endsWith("-popup") || name === "toast"
+            ? `[data-slot="${name}"]`
+            : `[data-slot="${name}-content"]`,
     )
     .join(",");
 
@@ -83,7 +86,7 @@ async function clickControls(problems) {
         .map((group) => group.getAttribute("aria-label"))
         .filter(
             (name) =>
-                !["View", "Package manager"].includes(name) &&
+                name !== "View" &&
                 document.querySelector(`[aria-label="${name}"] > div > button[aria-pressed]`),
         );
 
@@ -126,8 +129,11 @@ async function clickControls(problems) {
             }
 
             document.querySelector('[aria-label="View"] button:last-child').click();
-            await waitUntil(() => document.querySelector("main pre")?.textContent.trim(), 800);
-            const code = document.querySelector("main pre");
+            await waitUntil(
+                () => document.querySelector("main pre:not([data-slot])")?.textContent.trim(),
+                800,
+            );
+            const code = document.querySelector("main pre:not([data-slot])");
             if (!code?.textContent.trim()) problems.push(`empty code at ${optionName}`);
             if (code && code.getBoundingClientRect().right > innerWidth + 1)
                 problems.push(`code past viewport at ${optionName}`);
