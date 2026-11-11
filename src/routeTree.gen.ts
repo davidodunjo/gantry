@@ -25,6 +25,7 @@ import { Route as DocsComponentsButtonGroupRouteImport } from './routes/_docs/co
 import { Route as DocsComponentsCalendarRouteImport } from './routes/_docs/components.calendar'
 import { Route as DocsComponentsCardRouteImport } from './routes/_docs/components.card'
 import { Route as DocsComponentsCheckboxRouteImport } from './routes/_docs/components.checkbox'
+import { Route as DocsComponentsCodeBlockRouteImport } from './routes/_docs/components.code-block'
 import { Route as DocsComponentsCollapsibleRouteImport } from './routes/_docs/components.collapsible'
 import { Route as DocsComponentsComboboxRouteImport } from './routes/_docs/components.combobox'
 import { Route as DocsComponentsContextMenuRouteImport } from './routes/_docs/components.context-menu'
@@ -142,6 +143,11 @@ const DocsComponentsCardRoute = DocsComponentsCardRouteImport.update({
 const DocsComponentsCheckboxRoute = DocsComponentsCheckboxRouteImport.update({
   id: '/components/checkbox',
   path: '/components/checkbox',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsCodeBlockRoute = DocsComponentsCodeBlockRouteImport.update({
+  id: '/components/code-block',
+  path: '/components/code-block',
   getParentRoute: () => DocsRouteRoute,
 } as any)
 const DocsComponentsCollapsibleRoute =
@@ -341,6 +347,7 @@ export interface FileRoutesByFullPath {
   '/components/calendar': typeof DocsComponentsCalendarRoute
   '/components/card': typeof DocsComponentsCardRoute
   '/components/checkbox': typeof DocsComponentsCheckboxRoute
+  '/components/code-block': typeof DocsComponentsCodeBlockRoute
   '/components/collapsible': typeof DocsComponentsCollapsibleRoute
   '/components/combobox': typeof DocsComponentsComboboxRoute
   '/components/context-menu': typeof DocsComponentsContextMenuRoute
@@ -392,6 +399,7 @@ export interface FileRoutesByTo {
   '/components/calendar': typeof DocsComponentsCalendarRoute
   '/components/card': typeof DocsComponentsCardRoute
   '/components/checkbox': typeof DocsComponentsCheckboxRoute
+  '/components/code-block': typeof DocsComponentsCodeBlockRoute
   '/components/collapsible': typeof DocsComponentsCollapsibleRoute
   '/components/combobox': typeof DocsComponentsComboboxRoute
   '/components/context-menu': typeof DocsComponentsContextMenuRoute
@@ -445,6 +453,7 @@ export interface FileRoutesById {
   '/_docs/components/calendar': typeof DocsComponentsCalendarRoute
   '/_docs/components/card': typeof DocsComponentsCardRoute
   '/_docs/components/checkbox': typeof DocsComponentsCheckboxRoute
+  '/_docs/components/code-block': typeof DocsComponentsCodeBlockRoute
   '/_docs/components/collapsible': typeof DocsComponentsCollapsibleRoute
   '/_docs/components/combobox': typeof DocsComponentsComboboxRoute
   '/_docs/components/context-menu': typeof DocsComponentsContextMenuRoute
@@ -498,6 +507,7 @@ export interface FileRouteTypes {
     | '/components/calendar'
     | '/components/card'
     | '/components/checkbox'
+    | '/components/code-block'
     | '/components/collapsible'
     | '/components/combobox'
     | '/components/context-menu'
@@ -549,6 +559,7 @@ export interface FileRouteTypes {
     | '/components/calendar'
     | '/components/card'
     | '/components/checkbox'
+    | '/components/code-block'
     | '/components/collapsible'
     | '/components/combobox'
     | '/components/context-menu'
@@ -601,6 +612,7 @@ export interface FileRouteTypes {
     | '/_docs/components/calendar'
     | '/_docs/components/card'
     | '/_docs/components/checkbox'
+    | '/_docs/components/code-block'
     | '/_docs/components/collapsible'
     | '/_docs/components/combobox'
     | '/_docs/components/context-menu'
@@ -754,6 +766,13 @@ declare module '@tanstack/react-router' {
       path: '/components/checkbox'
       fullPath: '/components/checkbox'
       preLoaderRoute: typeof DocsComponentsCheckboxRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/code-block': {
+      id: '/_docs/components/code-block'
+      path: '/components/code-block'
+      fullPath: '/components/code-block'
+      preLoaderRoute: typeof DocsComponentsCodeBlockRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/collapsible': {
@@ -1012,6 +1031,7 @@ interface DocsRouteRouteChildren {
   DocsComponentsCalendarRoute: typeof DocsComponentsCalendarRoute
   DocsComponentsCardRoute: typeof DocsComponentsCardRoute
   DocsComponentsCheckboxRoute: typeof DocsComponentsCheckboxRoute
+  DocsComponentsCodeBlockRoute: typeof DocsComponentsCodeBlockRoute
   DocsComponentsCollapsibleRoute: typeof DocsComponentsCollapsibleRoute
   DocsComponentsComboboxRoute: typeof DocsComponentsComboboxRoute
   DocsComponentsContextMenuRoute: typeof DocsComponentsContextMenuRoute
@@ -1063,6 +1083,7 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsComponentsCalendarRoute: DocsComponentsCalendarRoute,
   DocsComponentsCardRoute: DocsComponentsCardRoute,
   DocsComponentsCheckboxRoute: DocsComponentsCheckboxRoute,
+  DocsComponentsCodeBlockRoute: DocsComponentsCodeBlockRoute,
   DocsComponentsCollapsibleRoute: DocsComponentsCollapsibleRoute,
   DocsComponentsComboboxRoute: DocsComponentsComboboxRoute,
   DocsComponentsContextMenuRoute: DocsComponentsContextMenuRoute,

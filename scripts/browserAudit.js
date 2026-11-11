@@ -126,8 +126,8 @@ async function clickControls(problems) {
             }
 
             document.querySelector('[aria-label="View"] button:last-child').click();
-            await waitUntil(() => document.querySelector("main pre")?.textContent.trim(), 800);
-            const code = document.querySelector("main pre");
+            await waitUntil(() => document.querySelector("main pre:not([data-slot])")?.textContent.trim(), 800);
+            const code = document.querySelector("main pre:not([data-slot])");
             if (!code?.textContent.trim()) problems.push(`empty code at ${optionName}`);
             if (code && code.getBoundingClientRect().right > innerWidth + 1)
                 problems.push(`code past viewport at ${optionName}`);
