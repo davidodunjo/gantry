@@ -222,7 +222,7 @@ Select has no variants.
 | `md`      | 40px   | 16px | 12px           | 16px    |
 | `lg`      | 44px   | 16px | 14px           | 20px    |
 
-Items are 36px with 14px text at every size.
+Items are 28px with 14px text at every size, as shadcn's.
 
 ## Anatomy
 
@@ -232,7 +232,7 @@ Items are 36px with 14px text at every size.
 | Value      | `font-medium text-foreground`, placeholder `text-muted-foreground`       | Selected label.          |
 | Chevron    | `text-foreground/40`, turns 180° while open                              | Open affordance.         |
 | Popup      | `rounded-lg`, `bg-popover`, `ring-1 ring-border`, `shadow-lg`, 256px max | The list.                |
-| Item       | `p-2 pe-2.5`, `rounded-md`, `text-sm font-medium`                        | One option.              |
+| Item       | `px-1.5 py-1`, `rounded-md`, `text-sm font-medium`                       | One option.              |
 | Supporting | `<span>`, `font-normal text-muted-foreground`                            | Second line of detail.   |
 | Check      | 16px, `stroke-[2.25px]`, `text-primary`                                  | Marks the selected item. |
 
@@ -303,7 +303,7 @@ Select reads these CSS variables. The values are Gantry's theme.
 | Sizes      | `sm`, `default`                   | `default`, `md`, `lg`, matching Input                  |
 | Open state | None on the field                 | 2px ring and a turning chevron                         |
 | Check      | Absolute at the end, `pr-8` items | In the flow at the end, from Untitled                  |
-| Items      | 28px, regular weight              | 36px, `font-medium`, supporting `<span>` text          |
+| Items      | 28px, regular weight              | 28px, `font-medium`, supporting `<span>` text          |
 | Animation  | Zoom and 8px slide, 100ms         | Fade and 2px slide, 150ms in, 100ms out, from Untitled |
 | Icons      | Lucide                            | `@untitledui/icons`                                    |
 
@@ -424,7 +424,7 @@ function SelectContent({
                     {...props}
                 >
                     <SelectScrollUpButton />
-                    <SelectPrimitive.List className="flex flex-col gap-0.5 px-1.5 py-[5px]">
+                    <SelectPrimitive.List className="flex flex-col p-1">
                         {children}
                     </SelectPrimitive.List>
                     <SelectScrollDownButton />
@@ -438,7 +438,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
     return (
         <SelectPrimitive.GroupLabel
             data-slot="select-label"
-            className={cn("px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground", className)}
+            className={cn("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
             {...props}
         />
     );
@@ -449,7 +449,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
         <SelectPrimitive.Item
             data-slot="select-item"
             className={cn(
-                "relative flex w-full cursor-pointer items-center gap-2 rounded-md p-2 pe-2.5 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-foreground/40",
+                "relative flex w-full cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-foreground/40",
                 className,
             )}
             {...props}
@@ -470,7 +470,7 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
     return (
         <SelectPrimitive.Separator
             data-slot="select-separator"
-            className={cn("pointer-events-none -mx-1.5 my-1 h-px bg-border", className)}
+            className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
             {...props}
         />
     );

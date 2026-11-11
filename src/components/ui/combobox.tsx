@@ -131,7 +131,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
         <ComboboxPrimitive.List
             data-slot="combobox-list"
             className={cn(
-                "flex max-h-[min(--spacing(64),var(--available-height))] scroll-py-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-1.5 py-[5px] data-empty:p-0",
+                "flex max-h-[min(--spacing(64),var(--available-height))] scroll-py-1 flex-col overflow-y-auto overscroll-contain p-1 data-empty:p-0",
                 className,
             )}
             {...props}
@@ -144,7 +144,7 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
         <ComboboxPrimitive.Item
             data-slot="combobox-item"
             className={cn(
-                "relative flex w-full shrink-0 cursor-pointer items-center gap-2 rounded-md p-2 pe-2.5 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_span]:font-normal [&_span]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+                "relative flex w-full shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_span]:font-normal [&_span]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
                 className,
             )}
             {...props}
@@ -163,7 +163,7 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
     return (
         <ComboboxPrimitive.Group
             data-slot="combobox-group"
-            className={cn("flex flex-col gap-0.5", className)}
+            className={cn("flex flex-col", className)}
             {...props}
         />
     );
@@ -173,7 +173,7 @@ function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Pro
     return (
         <ComboboxPrimitive.GroupLabel
             data-slot="combobox-label"
-            className={cn("px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground", className)}
+            className={cn("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
             {...props}
         />
     );
@@ -200,7 +200,7 @@ function ComboboxSeparator({ className, ...props }: ComboboxPrimitive.Separator.
     return (
         <ComboboxPrimitive.Separator
             data-slot="combobox-separator"
-            className={cn("-mx-1.5 my-1 h-px shrink-0 bg-border", className)}
+            className={cn("-mx-1 my-1 h-px shrink-0 bg-border", className)}
             {...props}
         />
     );

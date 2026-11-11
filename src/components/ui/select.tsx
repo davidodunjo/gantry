@@ -103,7 +103,7 @@ function SelectContent({
                     {...props}
                 >
                     <SelectScrollUpButton />
-                    <SelectPrimitive.List className="flex flex-col gap-0.5 px-1.5 py-[5px]">
+                    <SelectPrimitive.List className="flex flex-col p-1">
                         {children}
                     </SelectPrimitive.List>
                     <SelectScrollDownButton />
@@ -117,7 +117,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
     return (
         <SelectPrimitive.GroupLabel
             data-slot="select-label"
-            className={cn("px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground", className)}
+            className={cn("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
             {...props}
         />
     );
@@ -128,7 +128,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
         <SelectPrimitive.Item
             data-slot="select-item"
             className={cn(
-                "relative flex w-full cursor-pointer items-center gap-2 rounded-md p-2 pe-2.5 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-foreground/40",
+                "relative flex w-full cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-foreground outline-none select-none data-highlighted:bg-accent data-selected:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-foreground/40",
                 className,
             )}
             {...props}
@@ -149,7 +149,7 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
     return (
         <SelectPrimitive.Separator
             data-slot="select-separator"
-            className={cn("pointer-events-none -mx-1.5 my-1 h-px bg-border", className)}
+            className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
             {...props}
         />
     );
