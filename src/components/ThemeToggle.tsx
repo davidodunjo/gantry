@@ -12,11 +12,7 @@ function ThemeToggle() {
     const { theme: activeTheme, setTheme } = useTheme();
 
     return (
-        <div
-            role="group"
-            aria-label="Theme"
-            className="fixed top-3 right-4 z-40 flex rounded-full bg-accent p-0.5 lg:top-4"
-        >
+        <div role="group" aria-label="Theme" className="flex rounded-full bg-accent p-0.5">
             {themeOptions.map(({ theme, label, Icon }) => (
                 <button
                     key={theme}
