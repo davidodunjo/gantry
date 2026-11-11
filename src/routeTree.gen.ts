@@ -16,10 +16,12 @@ import { Route as DocsComponentsAccordionRouteImport } from './routes/_docs/comp
 import { Route as DocsComponentsAlertRouteImport } from './routes/_docs/components.alert'
 import { Route as DocsComponentsAlertDialogRouteImport } from './routes/_docs/components.alert-dialog'
 import { Route as DocsComponentsAspectRatioRouteImport } from './routes/_docs/components.aspect-ratio'
+import { Route as DocsComponentsAttachmentRouteImport } from './routes/_docs/components.attachment'
 import { Route as DocsComponentsAvatarRouteImport } from './routes/_docs/components.avatar'
 import { Route as DocsComponentsBadgeRouteImport } from './routes/_docs/components.badge'
 import { Route as DocsComponentsBadgeGroupRouteImport } from './routes/_docs/components.badge-group'
 import { Route as DocsComponentsBreadcrumbRouteImport } from './routes/_docs/components.breadcrumb'
+import { Route as DocsComponentsBubbleRouteImport } from './routes/_docs/components.bubble'
 import { Route as DocsComponentsButtonRouteImport } from './routes/_docs/components.button'
 import { Route as DocsComponentsButtonGroupRouteImport } from './routes/_docs/components.button-group'
 import { Route as DocsComponentsCalendarRouteImport } from './routes/_docs/components.calendar'
@@ -43,6 +45,7 @@ import { Route as DocsComponentsKbdRouteImport } from './routes/_docs/components
 import { Route as DocsComponentsLabelRouteImport } from './routes/_docs/components.label'
 import { Route as DocsComponentsMarkerRouteImport } from './routes/_docs/components.marker'
 import { Route as DocsComponentsMenubarRouteImport } from './routes/_docs/components.menubar'
+import { Route as DocsComponentsMessageRouteImport } from './routes/_docs/components.message'
 import { Route as DocsComponentsNativeSelectRouteImport } from './routes/_docs/components.native-select'
 import { Route as DocsComponentsNavigationMenuRouteImport } from './routes/_docs/components.navigation-menu'
 import { Route as DocsComponentsPaginationRouteImport } from './routes/_docs/components.pagination'
@@ -53,6 +56,7 @@ import { Route as DocsComponentsScrollAreaRouteImport } from './routes/_docs/com
 import { Route as DocsComponentsSelectRouteImport } from './routes/_docs/components.select'
 import { Route as DocsComponentsSeparatorRouteImport } from './routes/_docs/components.separator'
 import { Route as DocsComponentsSheetRouteImport } from './routes/_docs/components.sheet'
+import { Route as DocsComponentsSidebarRouteImport } from './routes/_docs/components.sidebar'
 import { Route as DocsComponentsSkeletonRouteImport } from './routes/_docs/components.skeleton'
 import { Route as DocsComponentsSliderRouteImport } from './routes/_docs/components.slider'
 import { Route as DocsComponentsSpinnerRouteImport } from './routes/_docs/components.spinner'
@@ -64,6 +68,7 @@ import { Route as DocsComponentsToastRouteImport } from './routes/_docs/componen
 import { Route as DocsComponentsToggleRouteImport } from './routes/_docs/components.toggle'
 import { Route as DocsComponentsToggleGroupRouteImport } from './routes/_docs/components.toggle-group'
 import { Route as DocsComponentsTooltipRouteImport } from './routes/_docs/components.tooltip'
+import { Route as DocsComponentsTraceRouteImport } from './routes/_docs/components.trace'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -101,6 +106,12 @@ const DocsComponentsAspectRatioRoute =
     path: '/components/aspect-ratio',
     getParentRoute: () => DocsRouteRoute,
   } as any)
+const DocsComponentsAttachmentRoute =
+  DocsComponentsAttachmentRouteImport.update({
+    id: '/components/attachment',
+    path: '/components/attachment',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
 const DocsComponentsAvatarRoute = DocsComponentsAvatarRouteImport.update({
   id: '/components/avatar',
   path: '/components/avatar',
@@ -123,6 +134,11 @@ const DocsComponentsBreadcrumbRoute =
     path: '/components/breadcrumb',
     getParentRoute: () => DocsRouteRoute,
   } as any)
+const DocsComponentsBubbleRoute = DocsComponentsBubbleRouteImport.update({
+  id: '/components/bubble',
+  path: '/components/bubble',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const DocsComponentsButtonRoute = DocsComponentsButtonRouteImport.update({
   id: '/components/button',
   path: '/components/button',
@@ -243,6 +259,11 @@ const DocsComponentsMenubarRoute = DocsComponentsMenubarRouteImport.update({
   path: '/components/menubar',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsMessageRoute = DocsComponentsMessageRouteImport.update({
+  id: '/components/message',
+  path: '/components/message',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const DocsComponentsNativeSelectRoute =
   DocsComponentsNativeSelectRouteImport.update({
     id: '/components/native-select',
@@ -296,6 +317,11 @@ const DocsComponentsSeparatorRoute = DocsComponentsSeparatorRouteImport.update({
 const DocsComponentsSheetRoute = DocsComponentsSheetRouteImport.update({
   id: '/components/sheet',
   path: '/components/sheet',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsSidebarRoute = DocsComponentsSidebarRouteImport.update({
+  id: '/components/sidebar',
+  path: '/components/sidebar',
   getParentRoute: () => DocsRouteRoute,
 } as any)
 const DocsComponentsSkeletonRoute = DocsComponentsSkeletonRouteImport.update({
@@ -354,6 +380,11 @@ const DocsComponentsTooltipRoute = DocsComponentsTooltipRouteImport.update({
   path: '/components/tooltip',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsTraceRoute = DocsComponentsTraceRouteImport.update({
+  id: '/components/trace',
+  path: '/components/trace',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -362,10 +393,12 @@ export interface FileRoutesByFullPath {
   '/components/alert': typeof DocsComponentsAlertRoute
   '/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
   '/components/aspect-ratio': typeof DocsComponentsAspectRatioRoute
+  '/components/attachment': typeof DocsComponentsAttachmentRoute
   '/components/avatar': typeof DocsComponentsAvatarRoute
   '/components/badge': typeof DocsComponentsBadgeRoute
   '/components/badge-group': typeof DocsComponentsBadgeGroupRoute
   '/components/breadcrumb': typeof DocsComponentsBreadcrumbRoute
+  '/components/bubble': typeof DocsComponentsBubbleRoute
   '/components/button': typeof DocsComponentsButtonRoute
   '/components/button-group': typeof DocsComponentsButtonGroupRoute
   '/components/calendar': typeof DocsComponentsCalendarRoute
@@ -389,6 +422,7 @@ export interface FileRoutesByFullPath {
   '/components/label': typeof DocsComponentsLabelRoute
   '/components/marker': typeof DocsComponentsMarkerRoute
   '/components/menubar': typeof DocsComponentsMenubarRoute
+  '/components/message': typeof DocsComponentsMessageRoute
   '/components/native-select': typeof DocsComponentsNativeSelectRoute
   '/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
   '/components/pagination': typeof DocsComponentsPaginationRoute
@@ -399,6 +433,7 @@ export interface FileRoutesByFullPath {
   '/components/select': typeof DocsComponentsSelectRoute
   '/components/separator': typeof DocsComponentsSeparatorRoute
   '/components/sheet': typeof DocsComponentsSheetRoute
+  '/components/sidebar': typeof DocsComponentsSidebarRoute
   '/components/skeleton': typeof DocsComponentsSkeletonRoute
   '/components/slider': typeof DocsComponentsSliderRoute
   '/components/spinner': typeof DocsComponentsSpinnerRoute
@@ -410,6 +445,7 @@ export interface FileRoutesByFullPath {
   '/components/toggle': typeof DocsComponentsToggleRoute
   '/components/toggle-group': typeof DocsComponentsToggleGroupRoute
   '/components/tooltip': typeof DocsComponentsTooltipRoute
+  '/components/trace': typeof DocsComponentsTraceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -418,10 +454,12 @@ export interface FileRoutesByTo {
   '/components/alert': typeof DocsComponentsAlertRoute
   '/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
   '/components/aspect-ratio': typeof DocsComponentsAspectRatioRoute
+  '/components/attachment': typeof DocsComponentsAttachmentRoute
   '/components/avatar': typeof DocsComponentsAvatarRoute
   '/components/badge': typeof DocsComponentsBadgeRoute
   '/components/badge-group': typeof DocsComponentsBadgeGroupRoute
   '/components/breadcrumb': typeof DocsComponentsBreadcrumbRoute
+  '/components/bubble': typeof DocsComponentsBubbleRoute
   '/components/button': typeof DocsComponentsButtonRoute
   '/components/button-group': typeof DocsComponentsButtonGroupRoute
   '/components/calendar': typeof DocsComponentsCalendarRoute
@@ -445,6 +483,7 @@ export interface FileRoutesByTo {
   '/components/label': typeof DocsComponentsLabelRoute
   '/components/marker': typeof DocsComponentsMarkerRoute
   '/components/menubar': typeof DocsComponentsMenubarRoute
+  '/components/message': typeof DocsComponentsMessageRoute
   '/components/native-select': typeof DocsComponentsNativeSelectRoute
   '/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
   '/components/pagination': typeof DocsComponentsPaginationRoute
@@ -455,6 +494,7 @@ export interface FileRoutesByTo {
   '/components/select': typeof DocsComponentsSelectRoute
   '/components/separator': typeof DocsComponentsSeparatorRoute
   '/components/sheet': typeof DocsComponentsSheetRoute
+  '/components/sidebar': typeof DocsComponentsSidebarRoute
   '/components/skeleton': typeof DocsComponentsSkeletonRoute
   '/components/slider': typeof DocsComponentsSliderRoute
   '/components/spinner': typeof DocsComponentsSpinnerRoute
@@ -466,6 +506,7 @@ export interface FileRoutesByTo {
   '/components/toggle': typeof DocsComponentsToggleRoute
   '/components/toggle-group': typeof DocsComponentsToggleGroupRoute
   '/components/tooltip': typeof DocsComponentsTooltipRoute
+  '/components/trace': typeof DocsComponentsTraceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -476,10 +517,12 @@ export interface FileRoutesById {
   '/_docs/components/alert': typeof DocsComponentsAlertRoute
   '/_docs/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
   '/_docs/components/aspect-ratio': typeof DocsComponentsAspectRatioRoute
+  '/_docs/components/attachment': typeof DocsComponentsAttachmentRoute
   '/_docs/components/avatar': typeof DocsComponentsAvatarRoute
   '/_docs/components/badge': typeof DocsComponentsBadgeRoute
   '/_docs/components/badge-group': typeof DocsComponentsBadgeGroupRoute
   '/_docs/components/breadcrumb': typeof DocsComponentsBreadcrumbRoute
+  '/_docs/components/bubble': typeof DocsComponentsBubbleRoute
   '/_docs/components/button': typeof DocsComponentsButtonRoute
   '/_docs/components/button-group': typeof DocsComponentsButtonGroupRoute
   '/_docs/components/calendar': typeof DocsComponentsCalendarRoute
@@ -503,6 +546,7 @@ export interface FileRoutesById {
   '/_docs/components/label': typeof DocsComponentsLabelRoute
   '/_docs/components/marker': typeof DocsComponentsMarkerRoute
   '/_docs/components/menubar': typeof DocsComponentsMenubarRoute
+  '/_docs/components/message': typeof DocsComponentsMessageRoute
   '/_docs/components/native-select': typeof DocsComponentsNativeSelectRoute
   '/_docs/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
   '/_docs/components/pagination': typeof DocsComponentsPaginationRoute
@@ -513,6 +557,7 @@ export interface FileRoutesById {
   '/_docs/components/select': typeof DocsComponentsSelectRoute
   '/_docs/components/separator': typeof DocsComponentsSeparatorRoute
   '/_docs/components/sheet': typeof DocsComponentsSheetRoute
+  '/_docs/components/sidebar': typeof DocsComponentsSidebarRoute
   '/_docs/components/skeleton': typeof DocsComponentsSkeletonRoute
   '/_docs/components/slider': typeof DocsComponentsSliderRoute
   '/_docs/components/spinner': typeof DocsComponentsSpinnerRoute
@@ -524,6 +569,7 @@ export interface FileRoutesById {
   '/_docs/components/toggle': typeof DocsComponentsToggleRoute
   '/_docs/components/toggle-group': typeof DocsComponentsToggleGroupRoute
   '/_docs/components/tooltip': typeof DocsComponentsTooltipRoute
+  '/_docs/components/trace': typeof DocsComponentsTraceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -534,10 +580,12 @@ export interface FileRouteTypes {
     | '/components/alert'
     | '/components/alert-dialog'
     | '/components/aspect-ratio'
+    | '/components/attachment'
     | '/components/avatar'
     | '/components/badge'
     | '/components/badge-group'
     | '/components/breadcrumb'
+    | '/components/bubble'
     | '/components/button'
     | '/components/button-group'
     | '/components/calendar'
@@ -561,6 +609,7 @@ export interface FileRouteTypes {
     | '/components/label'
     | '/components/marker'
     | '/components/menubar'
+    | '/components/message'
     | '/components/native-select'
     | '/components/navigation-menu'
     | '/components/pagination'
@@ -571,6 +620,7 @@ export interface FileRouteTypes {
     | '/components/select'
     | '/components/separator'
     | '/components/sheet'
+    | '/components/sidebar'
     | '/components/skeleton'
     | '/components/slider'
     | '/components/spinner'
@@ -582,6 +632,7 @@ export interface FileRouteTypes {
     | '/components/toggle'
     | '/components/toggle-group'
     | '/components/tooltip'
+    | '/components/trace'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -590,10 +641,12 @@ export interface FileRouteTypes {
     | '/components/alert'
     | '/components/alert-dialog'
     | '/components/aspect-ratio'
+    | '/components/attachment'
     | '/components/avatar'
     | '/components/badge'
     | '/components/badge-group'
     | '/components/breadcrumb'
+    | '/components/bubble'
     | '/components/button'
     | '/components/button-group'
     | '/components/calendar'
@@ -617,6 +670,7 @@ export interface FileRouteTypes {
     | '/components/label'
     | '/components/marker'
     | '/components/menubar'
+    | '/components/message'
     | '/components/native-select'
     | '/components/navigation-menu'
     | '/components/pagination'
@@ -627,6 +681,7 @@ export interface FileRouteTypes {
     | '/components/select'
     | '/components/separator'
     | '/components/sheet'
+    | '/components/sidebar'
     | '/components/skeleton'
     | '/components/slider'
     | '/components/spinner'
@@ -638,6 +693,7 @@ export interface FileRouteTypes {
     | '/components/toggle'
     | '/components/toggle-group'
     | '/components/tooltip'
+    | '/components/trace'
   id:
     | '__root__'
     | '/'
@@ -647,10 +703,12 @@ export interface FileRouteTypes {
     | '/_docs/components/alert'
     | '/_docs/components/alert-dialog'
     | '/_docs/components/aspect-ratio'
+    | '/_docs/components/attachment'
     | '/_docs/components/avatar'
     | '/_docs/components/badge'
     | '/_docs/components/badge-group'
     | '/_docs/components/breadcrumb'
+    | '/_docs/components/bubble'
     | '/_docs/components/button'
     | '/_docs/components/button-group'
     | '/_docs/components/calendar'
@@ -674,6 +732,7 @@ export interface FileRouteTypes {
     | '/_docs/components/label'
     | '/_docs/components/marker'
     | '/_docs/components/menubar'
+    | '/_docs/components/message'
     | '/_docs/components/native-select'
     | '/_docs/components/navigation-menu'
     | '/_docs/components/pagination'
@@ -684,6 +743,7 @@ export interface FileRouteTypes {
     | '/_docs/components/select'
     | '/_docs/components/separator'
     | '/_docs/components/sheet'
+    | '/_docs/components/sidebar'
     | '/_docs/components/skeleton'
     | '/_docs/components/slider'
     | '/_docs/components/spinner'
@@ -695,6 +755,7 @@ export interface FileRouteTypes {
     | '/_docs/components/toggle'
     | '/_docs/components/toggle-group'
     | '/_docs/components/tooltip'
+    | '/_docs/components/trace'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -753,6 +814,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsAspectRatioRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/attachment': {
+      id: '/_docs/components/attachment'
+      path: '/components/attachment'
+      fullPath: '/components/attachment'
+      preLoaderRoute: typeof DocsComponentsAttachmentRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/avatar': {
       id: '/_docs/components/avatar'
       path: '/components/avatar'
@@ -779,6 +847,13 @@ declare module '@tanstack/react-router' {
       path: '/components/breadcrumb'
       fullPath: '/components/breadcrumb'
       preLoaderRoute: typeof DocsComponentsBreadcrumbRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/bubble': {
+      id: '/_docs/components/bubble'
+      path: '/components/bubble'
+      fullPath: '/components/bubble'
+      preLoaderRoute: typeof DocsComponentsBubbleRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/button': {
@@ -942,6 +1017,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsMenubarRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/message': {
+      id: '/_docs/components/message'
+      path: '/components/message'
+      fullPath: '/components/message'
+      preLoaderRoute: typeof DocsComponentsMessageRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/native-select': {
       id: '/_docs/components/native-select'
       path: '/components/native-select'
@@ -1010,6 +1092,13 @@ declare module '@tanstack/react-router' {
       path: '/components/sheet'
       fullPath: '/components/sheet'
       preLoaderRoute: typeof DocsComponentsSheetRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/sidebar': {
+      id: '/_docs/components/sidebar'
+      path: '/components/sidebar'
+      fullPath: '/components/sidebar'
+      preLoaderRoute: typeof DocsComponentsSidebarRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/skeleton': {
@@ -1089,6 +1178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsTooltipRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/trace': {
+      id: '/_docs/components/trace'
+      path: '/components/trace'
+      fullPath: '/components/trace'
+      preLoaderRoute: typeof DocsComponentsTraceRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
   }
 }
 
@@ -1098,10 +1194,12 @@ interface DocsRouteRouteChildren {
   DocsComponentsAlertRoute: typeof DocsComponentsAlertRoute
   DocsComponentsAlertDialogRoute: typeof DocsComponentsAlertDialogRoute
   DocsComponentsAspectRatioRoute: typeof DocsComponentsAspectRatioRoute
+  DocsComponentsAttachmentRoute: typeof DocsComponentsAttachmentRoute
   DocsComponentsAvatarRoute: typeof DocsComponentsAvatarRoute
   DocsComponentsBadgeRoute: typeof DocsComponentsBadgeRoute
   DocsComponentsBadgeGroupRoute: typeof DocsComponentsBadgeGroupRoute
   DocsComponentsBreadcrumbRoute: typeof DocsComponentsBreadcrumbRoute
+  DocsComponentsBubbleRoute: typeof DocsComponentsBubbleRoute
   DocsComponentsButtonRoute: typeof DocsComponentsButtonRoute
   DocsComponentsButtonGroupRoute: typeof DocsComponentsButtonGroupRoute
   DocsComponentsCalendarRoute: typeof DocsComponentsCalendarRoute
@@ -1125,6 +1223,7 @@ interface DocsRouteRouteChildren {
   DocsComponentsLabelRoute: typeof DocsComponentsLabelRoute
   DocsComponentsMarkerRoute: typeof DocsComponentsMarkerRoute
   DocsComponentsMenubarRoute: typeof DocsComponentsMenubarRoute
+  DocsComponentsMessageRoute: typeof DocsComponentsMessageRoute
   DocsComponentsNativeSelectRoute: typeof DocsComponentsNativeSelectRoute
   DocsComponentsNavigationMenuRoute: typeof DocsComponentsNavigationMenuRoute
   DocsComponentsPaginationRoute: typeof DocsComponentsPaginationRoute
@@ -1135,6 +1234,7 @@ interface DocsRouteRouteChildren {
   DocsComponentsSelectRoute: typeof DocsComponentsSelectRoute
   DocsComponentsSeparatorRoute: typeof DocsComponentsSeparatorRoute
   DocsComponentsSheetRoute: typeof DocsComponentsSheetRoute
+  DocsComponentsSidebarRoute: typeof DocsComponentsSidebarRoute
   DocsComponentsSkeletonRoute: typeof DocsComponentsSkeletonRoute
   DocsComponentsSliderRoute: typeof DocsComponentsSliderRoute
   DocsComponentsSpinnerRoute: typeof DocsComponentsSpinnerRoute
@@ -1146,6 +1246,7 @@ interface DocsRouteRouteChildren {
   DocsComponentsToggleRoute: typeof DocsComponentsToggleRoute
   DocsComponentsToggleGroupRoute: typeof DocsComponentsToggleGroupRoute
   DocsComponentsTooltipRoute: typeof DocsComponentsTooltipRoute
+  DocsComponentsTraceRoute: typeof DocsComponentsTraceRoute
 }
 
 const DocsRouteRouteChildren: DocsRouteRouteChildren = {
@@ -1154,10 +1255,12 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsComponentsAlertRoute: DocsComponentsAlertRoute,
   DocsComponentsAlertDialogRoute: DocsComponentsAlertDialogRoute,
   DocsComponentsAspectRatioRoute: DocsComponentsAspectRatioRoute,
+  DocsComponentsAttachmentRoute: DocsComponentsAttachmentRoute,
   DocsComponentsAvatarRoute: DocsComponentsAvatarRoute,
   DocsComponentsBadgeRoute: DocsComponentsBadgeRoute,
   DocsComponentsBadgeGroupRoute: DocsComponentsBadgeGroupRoute,
   DocsComponentsBreadcrumbRoute: DocsComponentsBreadcrumbRoute,
+  DocsComponentsBubbleRoute: DocsComponentsBubbleRoute,
   DocsComponentsButtonRoute: DocsComponentsButtonRoute,
   DocsComponentsButtonGroupRoute: DocsComponentsButtonGroupRoute,
   DocsComponentsCalendarRoute: DocsComponentsCalendarRoute,
@@ -1181,6 +1284,7 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsComponentsLabelRoute: DocsComponentsLabelRoute,
   DocsComponentsMarkerRoute: DocsComponentsMarkerRoute,
   DocsComponentsMenubarRoute: DocsComponentsMenubarRoute,
+  DocsComponentsMessageRoute: DocsComponentsMessageRoute,
   DocsComponentsNativeSelectRoute: DocsComponentsNativeSelectRoute,
   DocsComponentsNavigationMenuRoute: DocsComponentsNavigationMenuRoute,
   DocsComponentsPaginationRoute: DocsComponentsPaginationRoute,
@@ -1191,6 +1295,7 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsComponentsSelectRoute: DocsComponentsSelectRoute,
   DocsComponentsSeparatorRoute: DocsComponentsSeparatorRoute,
   DocsComponentsSheetRoute: DocsComponentsSheetRoute,
+  DocsComponentsSidebarRoute: DocsComponentsSidebarRoute,
   DocsComponentsSkeletonRoute: DocsComponentsSkeletonRoute,
   DocsComponentsSliderRoute: DocsComponentsSliderRoute,
   DocsComponentsSpinnerRoute: DocsComponentsSpinnerRoute,
@@ -1202,6 +1307,7 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsComponentsToggleRoute: DocsComponentsToggleRoute,
   DocsComponentsToggleGroupRoute: DocsComponentsToggleGroupRoute,
   DocsComponentsTooltipRoute: DocsComponentsTooltipRoute,
+  DocsComponentsTraceRoute: DocsComponentsTraceRoute,
 }
 
 const DocsRouteRouteWithChildren = DocsRouteRoute._addFileChildren(
