@@ -4,15 +4,19 @@ Gantry puts the Untitled UI look on shadcn components: shadcn's API and part nam
 
 ## Where it stands
 
-Forty-seven components exist in `src/components/ui`: Accordion, Alert, Alert Dialog, Aspect Ratio, Avatar, Badge, Badge Group, Breadcrumb, Button, Button Group, Calendar, Card, Checkbox, Collapsible, Combobox, Context Menu, Dialog, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Kbd, Label, Menubar, Native Select, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toggle, Toggle Group and Tooltip. Each has an interactive playground for people at `src/routes/_docs/components.<name>.tsx` and a full spec for LLMs at `public/components/<name>.md`, served at `/components/<name>.md`. `/` redirects to `/installation`, a deliberately minimal page.
+Fifty-two components exist in `src/components/ui`: Accordion, Alert, Alert Dialog, Aspect Ratio, Avatar, Badge, Badge Group, Breadcrumb, Button, Button Group, Calendar, Card, Checkbox, Code Block, Collapsible, Combobox, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Item, Kbd, Label, Marker, Menubar, Native Select, Navigation Menu, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group and Tooltip. Each has an interactive playground for people at `src/routes/_docs/components.<name>.tsx` and a full spec for LLMs at `public/components/<name>.md`, served at `/components/<name>.md`. `/` redirects to `/installation`, a deliberately minimal page.
 
-Everything through batch 5 is committed and pushed on `feat/component-library`. The showcase redesign, batch 6 (Accordion, Alert, Breadcrumb, Collapsible, Hover Card), batch 7 (Aspect Ratio, Field, Input Group, Kbd, Native Select) and batch 8 (Context Menu, Drawer, Menubar, Navigation Menu, Scroll Area) are uncommitted for David to review. `DESIGN.md` is deleted in the working tree, and that deletion predates this work, so it is deliberately not committed. The `@gantry` registry is not published, so the install commands do not work yet, and the install block says so. `components.json` still says `"iconLibrary": "lucide"`.
+Everything through batch 8 is on `feat/component-library`. Batch 9 (Code Block, Direction, Item, Marker, Toast) was built in a cloud session, which cannot leave work uncommitted, so it is committed and pushed on `claude/next-session-brief-xlzjrr` for David to review and merge. `DESIGN.md` is deleted in David's local working tree, and that deletion predates this work, so it is deliberately not committed. The `@gantry` registry is not published, so the install commands do not work yet, and the install block says so. `components.json` still says `"iconLibrary": "lucide"`.
+
+`<Toaster />` is mounted once in `__root.tsx`, beside the `Outlet`, so `toast.add` works from any page.
 
 ## Next
 
-Review and commit the uncommitted work when David is happy with it. `briefs/next-session.md` is the prompt to start the next session, and the next batch is briefed in `briefs/next-components.md`. Components ship five at a time. Eighteen shadcn components remain, chat-only ones included, so four batches: Attachment, Bubble, Carousel, Chart, Code Block, Command, Direction, Input OTP, Item, Marker, Message, Message Scroller, Questionnaire, Resizable, Sidebar, Sonner, Toast and Trace.
+Review and merge batch 9 when David is happy with it. `briefs/next-session.md` is the prompt to start the next session, and the next batch is briefed in `briefs/next-components.md`. Components ship five at a time. Thirteen shadcn components remain, chat-only ones included, so three batches: Attachment, Bubble, Carousel, Chart, Command, Input OTP, Message, Message Scroller, Questionnaire, Resizable, Sidebar, Sonner and Trace.
 
-`scripts/browserAudit.js` is the regression check. Run `(await import("/scripts/browserAudit.js?v=1")).auditPages({ start: 0, count: 12, popups: true })` in the browser at 375px and 1280px, twelve pages at a time because in-page scripts stop at 45 seconds.
+Eight of those need a dependency, and David must approve each: Carousel needs `embla-carousel-react`, Chart `recharts`, Command `cmdk`, Input OTP `input-otp`, Resizable `react-resizable-panels`, Sonner `sonner` and `next-themes`, and Message Scroller and Questionnaire `@shadcn/react`. Base UI already has an OTP Field that could replace `input-otp`, and Gantry's Toast already does Sonner's job, so ask whether Sonner is still wanted.
+
+`scripts/browserAudit.js` is the regression check. Run `(await import("/scripts/browserAudit.js?v=1")).auditPages({ start: 0, count: 12, popups: true })` in the browser at 375px and 1280px, twelve pages at a time because in-page scripts stop at 45 seconds. It now counts an open toast as an open popup, and reads the playground's code view as `main pre:not([data-slot])` so a Code Block's own `<pre>` is not mistaken for it.
 
 ## What David wants
 
@@ -29,22 +33,22 @@ Review and commit the uncommitted work when David is happy with it. `briefs/next
 
 ## Adding a component
 
-1. **API from shadcn.** Read `Codebase/ui/apps/v4/registry/bases/base/ui/<name>.tsx`. Keep its exports, part names and `data-slot` values. Its `cn-*` classes are defined in `apps/v4/registry/styles/style-nova.css`.
+1. **API from shadcn.** Read `Codebase/ui/apps/v4/registry/bases/base/ui/<name>.tsx`. In a cloud session, where `Codebase/` does not exist, sparse-clone `https://github.com/shadcn-ui/ui` with `apps/v4/registry/bases/base/ui` and `apps/v4/registry/styles`, and clone `https://github.com/untitleduico/react` for Untitled, outside the repo. Keep its exports, part names and `data-slot` values. Its `cn-*` classes are defined in `apps/v4/registry/styles/style-nova.css`.
 2. **Look from Untitled.** Read `Codebase/untitled-ui/src/components/base/<name>/`. Copy measurements, radii, rings, shadows, text weights and timing, not its props or React Aria primitives.
 3. **Translate the tokens.** Untitled and Gantry share class names with different meanings:
 
-| Untitled                                    | Gantry                                 |
-| ------------------------------------------- | -------------------------------------- |
-| `bg-primary` (page surface)                 | `bg-card`                              |
-| `bg-brand-solid`, any `brand` fill          | `bg-primary`                           |
-| `bg-secondary`, hover surfaces              | `bg-accent` or `bg-secondary`          |
-| `ring-primary`                              | `ring-input`                           |
-| `ring-secondary`, `border-secondary`        | `ring-border`                          |
-| `text-secondary`                            | `text-foreground/80`                   |
-| `text-tertiary`, `text-placeholder`         | `text-muted-foreground`                |
-| `fg-quaternary` icons                       | `text-foreground/40`, `/55` on hover   |
-| `error` colors                              | `destructive`                          |
-| `utility-*` hues, `warning`, `success`      | Dropped. The theme is monochrome.      |
+| Untitled                               | Gantry                               |
+| -------------------------------------- | ------------------------------------ |
+| `bg-primary` (page surface)            | `bg-card`                            |
+| `bg-brand-solid`, any `brand` fill     | `bg-primary`                         |
+| `bg-secondary`, hover surfaces         | `bg-accent` or `bg-secondary`        |
+| `ring-primary`                         | `ring-input`                         |
+| `ring-secondary`, `border-secondary`   | `ring-border`                        |
+| `text-secondary`                       | `text-foreground/80`                 |
+| `text-tertiary`, `text-placeholder`    | `text-muted-foreground`              |
+| `fg-quaternary` icons                  | `text-foreground/40`, `/55` on hover |
+| `error` colors                         | `destructive`                        |
+| `utility-*` hues, `warning`, `success` | Dropped. The theme is monochrome.    |
 
 4. **Write `src/components/ui/<name>.tsx`.** Use named function components, 4 spaces, and `export { X, xVariants }` on the last line. `cva` when there are variants, Badge as the model. Conventions:
     - Sizes come from Untitled, renamed so Untitled's smallest size is `default`, then `md`, `lg`, `xl`, `2xl` and `3xl`. Keep Untitled's full range, as Avatar does. `sm` never exists.
@@ -82,7 +86,7 @@ Review and commit the uncommitted work when David is happy with it. `briefs/next
 - The stage shrinks with the column. Wide demos use `w-full`, and fixed widths use `w-80 max-w-full`, so nothing overflows at 375px.
 - A Motion shade that slides between siblings needs a `LayoutGroup` with a `useId` id per instance, as Toggle Group and Pagination do, or two instances on one page share it.
 - Popups in a hidden Browser pane paint late. Read state from the DOM before trusting a screenshot, and wait a second after opening a menu before sending keys.
-- CSS is kept in three places, on purpose. Hover, focus and ring changes stay `duration-100 ease-linear`, because they are state feedback rather than a changing value. Popups such as Hover Card use `data-open` CSS animations because Base UI waits for CSS to finish before unmounting, and it cannot see Motion's. Sheet, Drawer and Navigation Menu are the third: Base UI drives their swipe, size and position through CSS variables, so they use CSS transitions.
+- CSS is kept in three places, on purpose. Hover, focus and ring changes stay `duration-100 ease-linear`, because they are state feedback rather than a changing value. Popups such as Hover Card use `data-open` CSS animations because Base UI waits for CSS to finish before unmounting, and it cannot see Motion's. Sheet, Drawer, Navigation Menu and Toast are the third: Base UI drives their swipe, size and position through CSS variables, so they use CSS transitions.
 - The first visit to each page with a new Base UI import reloads the tab while Vite re-optimizes. A script cut off by a reload is not a failure, so run it again until it finishes.
 - Base UI Checkbox, Switch and Radio put `id` on their hidden input, and the visible part is the `role` element. Read `aria-checked` there, while `FieldLabel htmlFor` still works.
 - A native `<select>` menu is drawn by the browser, so automation cannot open it. Set the value and dispatch `change` to test one.
@@ -94,3 +98,9 @@ Review and commit the uncommitted work when David is happy with it. `briefs/next
 - `toggleVariants` lives in `toggle.tsx`. Toggle Group imports it, so a change there restyles both.
 - Alert Dialog's media rings are a 240px `before:` circle, so its card is `overflow-hidden`. With `overflow-y-auto` the rings add a scrollbar.
 - In the Browser pane, exit animations and colour transitions can take over a second to settle. Wait about 1.5s before reading a closed popup or a computed colour.
+- `ComponentPlayground` passes text before the first tag through unchanged, newlines included. Toast uses this to show its `showToast` handler above the `<Button>`. Keep that text free of `<`, keep its lines under 60 characters, and pass `tall` when the code runs past the stage.
+- Hover, focus and ring changes take 100ms. Wait at least that long before reading a computed `box-shadow` or `outline`, or you will read the old value.
+- Base UI shows three toasts at once. A fourth stays in the DOM with `data-limited`, invisible and unclickable, so automation that picks "the last toast" may grab it. Select `[data-slot="toast"]:not([data-limited])`.
+- Base UI writes the toast stack's index, offsets and swipe distance to CSS variables, and waits for CSS transitions before removing a toast. Motion cannot drive them, so Toast uses CSS transitions, as Sheet and Drawer do.
+- `DirectionProvider` only changes Base UI behaviour, such as arrow keys and popup sides. Set `dir` on an element as well to flip layout.
+- TanStack Devtools' floating button sits over the bottom-right toast in dev. It is not part of the page.

@@ -59,7 +59,10 @@ function CodeBlockPage() {
     );
 
     return (
-        <ComponentPage name="Code Block" description="Shows code in a frame that scrolls and copies.">
+        <ComponentPage
+            name="Code Block"
+            description="Shows code in a frame that scrolls and copies."
+        >
             <ComponentPlayground
                 code={`<CodeBlock${rootProps} className="w-lg max-w-full">${headerCode}<CodeBlockContent${contentProps}>{code}</CodeBlockContent></CodeBlock>`}
                 controls={
@@ -109,10 +112,7 @@ function CodeBlockPage() {
                     ) : (
                         actions
                     )}
-                    <CodeBlockContent
-                        lineNumbers={lineNumbers === "on"}
-                        wrap={wrap === "on"}
-                    >
+                    <CodeBlockContent lineNumbers={lineNumbers === "on"} wrap={wrap === "on"}>
                         {code}
                     </CodeBlockContent>
                 </CodeBlock>

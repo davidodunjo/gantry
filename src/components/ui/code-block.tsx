@@ -6,7 +6,7 @@ import { type ComponentProps, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const codeBlockVariants = cva(
-    "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-card text-[13px] shadow-xs ring-1 transition-[box-shadow] duration-100 ease-linear ring-inset data-[size=md]:text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring",
+    "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-card text-[13px] shadow-xs ring-1 transition-[box-shadow] duration-100 ease-linear ring-inset has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring data-[size=md]:text-sm",
     {
         variants: {
             variant: {
@@ -25,8 +25,7 @@ function CodeBlock({
     variant = "default",
     size = "default",
     ...props
-}: ComponentProps<"div"> &
-    VariantProps<typeof codeBlockVariants> & { size?: "default" | "md" }) {
+}: ComponentProps<"div"> & VariantProps<typeof codeBlockVariants> & { size?: "default" | "md" }) {
     return (
         <div
             data-slot="code-block"
@@ -69,7 +68,7 @@ function CodeBlockActions({ className, ...props }: ComponentProps<"div">) {
         <div
             data-slot="code-block-actions"
             className={cn(
-                "ms-auto -my-1.5 -me-2 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:duration-100 [[data-slot=code-block]>&]:ease-linear [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-card [[data-slot=code-block]>&]:*:[button]:shadow-xs [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-border [[data-slot=code-block]>&]:*:[button]:ring-inset [[data-slot=code-block]>&]:*:[button]:hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)]",
+                "-my-1.5 ms-auto -me-2 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:duration-100 [[data-slot=code-block]>&]:ease-linear [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-card [[data-slot=code-block]>&]:*:[button]:shadow-xs [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-border [[data-slot=code-block]>&]:*:[button]:ring-inset [[data-slot=code-block]>&]:*:[button]:hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)]",
                 className,
             )}
             {...props}
@@ -153,7 +152,7 @@ function CodeBlockContent({
             tabIndex={0}
             style={{ counterReset: `line ${startLine - 1}`, ...style }}
             className={cn(
-                "no-scrollbar min-h-0 min-w-0 scroll-fade-x overflow-auto px-4 py-3.5 text-start font-mono leading-5 outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=md]/code-block:px-5 group-data-[size=md]/code-block:py-4 group-data-[size=md]/code-block:leading-6 data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap group-data-[size=md]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-2.5",
+                "no-scrollbar min-h-0 min-w-0 scroll-fade-x overflow-auto px-4 py-3.5 text-start font-mono leading-5 outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=md]/code-block:px-5 group-data-[size=md]/code-block:py-4 group-data-[size=md]/code-block:leading-6 group-data-[size=md]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-2.5 data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
                 className,
             )}
             {...props}
@@ -174,7 +173,7 @@ function CodeBlockContent({
 }
 
 const codeBlockLineVariants = cva(
-    "relative -mx-4 block min-h-lh px-4 group-data-[size=md]/code-block:-mx-5 group-data-[size=md]/code-block:px-5 after:absolute after:start-1.5 after:top-0 after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-4 in-data-numbered:[counter-increment:line] in-data-numbered:before:min-w-5 in-data-numbered:before:text-end in-data-numbered:before:text-foreground/40 in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_''] group-data-[size=md]/code-block:after:start-2",
+    "relative -mx-4 block min-h-lh px-4 group-data-[size=md]/code-block:-mx-5 group-data-[size=md]/code-block:px-5 after:absolute after:start-1.5 after:top-0 after:select-none group-data-[size=md]/code-block:after:start-2 in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-4 in-data-numbered:[counter-increment:line] in-data-numbered:before:min-w-5 in-data-numbered:before:text-end in-data-numbered:before:text-foreground/40 in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
     {
         variants: {
             variant: {

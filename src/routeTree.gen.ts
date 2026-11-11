@@ -30,6 +30,7 @@ import { Route as DocsComponentsCollapsibleRouteImport } from './routes/_docs/co
 import { Route as DocsComponentsComboboxRouteImport } from './routes/_docs/components.combobox'
 import { Route as DocsComponentsContextMenuRouteImport } from './routes/_docs/components.context-menu'
 import { Route as DocsComponentsDialogRouteImport } from './routes/_docs/components.dialog'
+import { Route as DocsComponentsDirectionRouteImport } from './routes/_docs/components.direction'
 import { Route as DocsComponentsDrawerRouteImport } from './routes/_docs/components.drawer'
 import { Route as DocsComponentsDropdownMenuRouteImport } from './routes/_docs/components.dropdown-menu'
 import { Route as DocsComponentsEmptyRouteImport } from './routes/_docs/components.empty'
@@ -37,8 +38,10 @@ import { Route as DocsComponentsFieldRouteImport } from './routes/_docs/componen
 import { Route as DocsComponentsHoverCardRouteImport } from './routes/_docs/components.hover-card'
 import { Route as DocsComponentsInputRouteImport } from './routes/_docs/components.input'
 import { Route as DocsComponentsInputGroupRouteImport } from './routes/_docs/components.input-group'
+import { Route as DocsComponentsItemRouteImport } from './routes/_docs/components.item'
 import { Route as DocsComponentsKbdRouteImport } from './routes/_docs/components.kbd'
 import { Route as DocsComponentsLabelRouteImport } from './routes/_docs/components.label'
+import { Route as DocsComponentsMarkerRouteImport } from './routes/_docs/components.marker'
 import { Route as DocsComponentsMenubarRouteImport } from './routes/_docs/components.menubar'
 import { Route as DocsComponentsNativeSelectRouteImport } from './routes/_docs/components.native-select'
 import { Route as DocsComponentsNavigationMenuRouteImport } from './routes/_docs/components.navigation-menu'
@@ -57,6 +60,7 @@ import { Route as DocsComponentsSwitchRouteImport } from './routes/_docs/compone
 import { Route as DocsComponentsTableRouteImport } from './routes/_docs/components.table'
 import { Route as DocsComponentsTabsRouteImport } from './routes/_docs/components.tabs'
 import { Route as DocsComponentsTextareaRouteImport } from './routes/_docs/components.textarea'
+import { Route as DocsComponentsToastRouteImport } from './routes/_docs/components.toast'
 import { Route as DocsComponentsToggleRouteImport } from './routes/_docs/components.toggle'
 import { Route as DocsComponentsToggleGroupRouteImport } from './routes/_docs/components.toggle-group'
 import { Route as DocsComponentsTooltipRouteImport } from './routes/_docs/components.tooltip'
@@ -172,6 +176,11 @@ const DocsComponentsDialogRoute = DocsComponentsDialogRouteImport.update({
   path: '/components/dialog',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsDirectionRoute = DocsComponentsDirectionRouteImport.update({
+  id: '/components/direction',
+  path: '/components/direction',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const DocsComponentsDrawerRoute = DocsComponentsDrawerRouteImport.update({
   id: '/components/drawer',
   path: '/components/drawer',
@@ -209,6 +218,11 @@ const DocsComponentsInputGroupRoute =
     path: '/components/input-group',
     getParentRoute: () => DocsRouteRoute,
   } as any)
+const DocsComponentsItemRoute = DocsComponentsItemRouteImport.update({
+  id: '/components/item',
+  path: '/components/item',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const DocsComponentsKbdRoute = DocsComponentsKbdRouteImport.update({
   id: '/components/kbd',
   path: '/components/kbd',
@@ -217,6 +231,11 @@ const DocsComponentsKbdRoute = DocsComponentsKbdRouteImport.update({
 const DocsComponentsLabelRoute = DocsComponentsLabelRouteImport.update({
   id: '/components/label',
   path: '/components/label',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsMarkerRoute = DocsComponentsMarkerRouteImport.update({
+  id: '/components/marker',
+  path: '/components/marker',
   getParentRoute: () => DocsRouteRoute,
 } as any)
 const DocsComponentsMenubarRoute = DocsComponentsMenubarRouteImport.update({
@@ -314,6 +333,11 @@ const DocsComponentsTextareaRoute = DocsComponentsTextareaRouteImport.update({
   path: '/components/textarea',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsToastRoute = DocsComponentsToastRouteImport.update({
+  id: '/components/toast',
+  path: '/components/toast',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const DocsComponentsToggleRoute = DocsComponentsToggleRouteImport.update({
   id: '/components/toggle',
   path: '/components/toggle',
@@ -352,6 +376,7 @@ export interface FileRoutesByFullPath {
   '/components/combobox': typeof DocsComponentsComboboxRoute
   '/components/context-menu': typeof DocsComponentsContextMenuRoute
   '/components/dialog': typeof DocsComponentsDialogRoute
+  '/components/direction': typeof DocsComponentsDirectionRoute
   '/components/drawer': typeof DocsComponentsDrawerRoute
   '/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/components/empty': typeof DocsComponentsEmptyRoute
@@ -359,8 +384,10 @@ export interface FileRoutesByFullPath {
   '/components/hover-card': typeof DocsComponentsHoverCardRoute
   '/components/input': typeof DocsComponentsInputRoute
   '/components/input-group': typeof DocsComponentsInputGroupRoute
+  '/components/item': typeof DocsComponentsItemRoute
   '/components/kbd': typeof DocsComponentsKbdRoute
   '/components/label': typeof DocsComponentsLabelRoute
+  '/components/marker': typeof DocsComponentsMarkerRoute
   '/components/menubar': typeof DocsComponentsMenubarRoute
   '/components/native-select': typeof DocsComponentsNativeSelectRoute
   '/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
@@ -379,6 +406,7 @@ export interface FileRoutesByFullPath {
   '/components/table': typeof DocsComponentsTableRoute
   '/components/tabs': typeof DocsComponentsTabsRoute
   '/components/textarea': typeof DocsComponentsTextareaRoute
+  '/components/toast': typeof DocsComponentsToastRoute
   '/components/toggle': typeof DocsComponentsToggleRoute
   '/components/toggle-group': typeof DocsComponentsToggleGroupRoute
   '/components/tooltip': typeof DocsComponentsTooltipRoute
@@ -404,6 +432,7 @@ export interface FileRoutesByTo {
   '/components/combobox': typeof DocsComponentsComboboxRoute
   '/components/context-menu': typeof DocsComponentsContextMenuRoute
   '/components/dialog': typeof DocsComponentsDialogRoute
+  '/components/direction': typeof DocsComponentsDirectionRoute
   '/components/drawer': typeof DocsComponentsDrawerRoute
   '/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/components/empty': typeof DocsComponentsEmptyRoute
@@ -411,8 +440,10 @@ export interface FileRoutesByTo {
   '/components/hover-card': typeof DocsComponentsHoverCardRoute
   '/components/input': typeof DocsComponentsInputRoute
   '/components/input-group': typeof DocsComponentsInputGroupRoute
+  '/components/item': typeof DocsComponentsItemRoute
   '/components/kbd': typeof DocsComponentsKbdRoute
   '/components/label': typeof DocsComponentsLabelRoute
+  '/components/marker': typeof DocsComponentsMarkerRoute
   '/components/menubar': typeof DocsComponentsMenubarRoute
   '/components/native-select': typeof DocsComponentsNativeSelectRoute
   '/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
@@ -431,6 +462,7 @@ export interface FileRoutesByTo {
   '/components/table': typeof DocsComponentsTableRoute
   '/components/tabs': typeof DocsComponentsTabsRoute
   '/components/textarea': typeof DocsComponentsTextareaRoute
+  '/components/toast': typeof DocsComponentsToastRoute
   '/components/toggle': typeof DocsComponentsToggleRoute
   '/components/toggle-group': typeof DocsComponentsToggleGroupRoute
   '/components/tooltip': typeof DocsComponentsTooltipRoute
@@ -458,6 +490,7 @@ export interface FileRoutesById {
   '/_docs/components/combobox': typeof DocsComponentsComboboxRoute
   '/_docs/components/context-menu': typeof DocsComponentsContextMenuRoute
   '/_docs/components/dialog': typeof DocsComponentsDialogRoute
+  '/_docs/components/direction': typeof DocsComponentsDirectionRoute
   '/_docs/components/drawer': typeof DocsComponentsDrawerRoute
   '/_docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/_docs/components/empty': typeof DocsComponentsEmptyRoute
@@ -465,8 +498,10 @@ export interface FileRoutesById {
   '/_docs/components/hover-card': typeof DocsComponentsHoverCardRoute
   '/_docs/components/input': typeof DocsComponentsInputRoute
   '/_docs/components/input-group': typeof DocsComponentsInputGroupRoute
+  '/_docs/components/item': typeof DocsComponentsItemRoute
   '/_docs/components/kbd': typeof DocsComponentsKbdRoute
   '/_docs/components/label': typeof DocsComponentsLabelRoute
+  '/_docs/components/marker': typeof DocsComponentsMarkerRoute
   '/_docs/components/menubar': typeof DocsComponentsMenubarRoute
   '/_docs/components/native-select': typeof DocsComponentsNativeSelectRoute
   '/_docs/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
@@ -485,6 +520,7 @@ export interface FileRoutesById {
   '/_docs/components/table': typeof DocsComponentsTableRoute
   '/_docs/components/tabs': typeof DocsComponentsTabsRoute
   '/_docs/components/textarea': typeof DocsComponentsTextareaRoute
+  '/_docs/components/toast': typeof DocsComponentsToastRoute
   '/_docs/components/toggle': typeof DocsComponentsToggleRoute
   '/_docs/components/toggle-group': typeof DocsComponentsToggleGroupRoute
   '/_docs/components/tooltip': typeof DocsComponentsTooltipRoute
@@ -512,6 +548,7 @@ export interface FileRouteTypes {
     | '/components/combobox'
     | '/components/context-menu'
     | '/components/dialog'
+    | '/components/direction'
     | '/components/drawer'
     | '/components/dropdown-menu'
     | '/components/empty'
@@ -519,8 +556,10 @@ export interface FileRouteTypes {
     | '/components/hover-card'
     | '/components/input'
     | '/components/input-group'
+    | '/components/item'
     | '/components/kbd'
     | '/components/label'
+    | '/components/marker'
     | '/components/menubar'
     | '/components/native-select'
     | '/components/navigation-menu'
@@ -539,6 +578,7 @@ export interface FileRouteTypes {
     | '/components/table'
     | '/components/tabs'
     | '/components/textarea'
+    | '/components/toast'
     | '/components/toggle'
     | '/components/toggle-group'
     | '/components/tooltip'
@@ -564,6 +604,7 @@ export interface FileRouteTypes {
     | '/components/combobox'
     | '/components/context-menu'
     | '/components/dialog'
+    | '/components/direction'
     | '/components/drawer'
     | '/components/dropdown-menu'
     | '/components/empty'
@@ -571,8 +612,10 @@ export interface FileRouteTypes {
     | '/components/hover-card'
     | '/components/input'
     | '/components/input-group'
+    | '/components/item'
     | '/components/kbd'
     | '/components/label'
+    | '/components/marker'
     | '/components/menubar'
     | '/components/native-select'
     | '/components/navigation-menu'
@@ -591,6 +634,7 @@ export interface FileRouteTypes {
     | '/components/table'
     | '/components/tabs'
     | '/components/textarea'
+    | '/components/toast'
     | '/components/toggle'
     | '/components/toggle-group'
     | '/components/tooltip'
@@ -617,6 +661,7 @@ export interface FileRouteTypes {
     | '/_docs/components/combobox'
     | '/_docs/components/context-menu'
     | '/_docs/components/dialog'
+    | '/_docs/components/direction'
     | '/_docs/components/drawer'
     | '/_docs/components/dropdown-menu'
     | '/_docs/components/empty'
@@ -624,8 +669,10 @@ export interface FileRouteTypes {
     | '/_docs/components/hover-card'
     | '/_docs/components/input'
     | '/_docs/components/input-group'
+    | '/_docs/components/item'
     | '/_docs/components/kbd'
     | '/_docs/components/label'
+    | '/_docs/components/marker'
     | '/_docs/components/menubar'
     | '/_docs/components/native-select'
     | '/_docs/components/navigation-menu'
@@ -644,6 +691,7 @@ export interface FileRouteTypes {
     | '/_docs/components/table'
     | '/_docs/components/tabs'
     | '/_docs/components/textarea'
+    | '/_docs/components/toast'
     | '/_docs/components/toggle'
     | '/_docs/components/toggle-group'
     | '/_docs/components/tooltip'
@@ -803,6 +851,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsDialogRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/direction': {
+      id: '/_docs/components/direction'
+      path: '/components/direction'
+      fullPath: '/components/direction'
+      preLoaderRoute: typeof DocsComponentsDirectionRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/drawer': {
       id: '/_docs/components/drawer'
       path: '/components/drawer'
@@ -852,6 +907,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsInputGroupRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/item': {
+      id: '/_docs/components/item'
+      path: '/components/item'
+      fullPath: '/components/item'
+      preLoaderRoute: typeof DocsComponentsItemRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/kbd': {
       id: '/_docs/components/kbd'
       path: '/components/kbd'
@@ -864,6 +926,13 @@ declare module '@tanstack/react-router' {
       path: '/components/label'
       fullPath: '/components/label'
       preLoaderRoute: typeof DocsComponentsLabelRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/marker': {
+      id: '/_docs/components/marker'
+      path: '/components/marker'
+      fullPath: '/components/marker'
+      preLoaderRoute: typeof DocsComponentsMarkerRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/menubar': {
@@ -992,6 +1061,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsTextareaRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/toast': {
+      id: '/_docs/components/toast'
+      path: '/components/toast'
+      fullPath: '/components/toast'
+      preLoaderRoute: typeof DocsComponentsToastRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/toggle': {
       id: '/_docs/components/toggle'
       path: '/components/toggle'
@@ -1036,6 +1112,7 @@ interface DocsRouteRouteChildren {
   DocsComponentsComboboxRoute: typeof DocsComponentsComboboxRoute
   DocsComponentsContextMenuRoute: typeof DocsComponentsContextMenuRoute
   DocsComponentsDialogRoute: typeof DocsComponentsDialogRoute
+  DocsComponentsDirectionRoute: typeof DocsComponentsDirectionRoute
   DocsComponentsDrawerRoute: typeof DocsComponentsDrawerRoute
   DocsComponentsDropdownMenuRoute: typeof DocsComponentsDropdownMenuRoute
   DocsComponentsEmptyRoute: typeof DocsComponentsEmptyRoute
@@ -1043,8 +1120,10 @@ interface DocsRouteRouteChildren {
   DocsComponentsHoverCardRoute: typeof DocsComponentsHoverCardRoute
   DocsComponentsInputRoute: typeof DocsComponentsInputRoute
   DocsComponentsInputGroupRoute: typeof DocsComponentsInputGroupRoute
+  DocsComponentsItemRoute: typeof DocsComponentsItemRoute
   DocsComponentsKbdRoute: typeof DocsComponentsKbdRoute
   DocsComponentsLabelRoute: typeof DocsComponentsLabelRoute
+  DocsComponentsMarkerRoute: typeof DocsComponentsMarkerRoute
   DocsComponentsMenubarRoute: typeof DocsComponentsMenubarRoute
   DocsComponentsNativeSelectRoute: typeof DocsComponentsNativeSelectRoute
   DocsComponentsNavigationMenuRoute: typeof DocsComponentsNavigationMenuRoute
@@ -1063,6 +1142,7 @@ interface DocsRouteRouteChildren {
   DocsComponentsTableRoute: typeof DocsComponentsTableRoute
   DocsComponentsTabsRoute: typeof DocsComponentsTabsRoute
   DocsComponentsTextareaRoute: typeof DocsComponentsTextareaRoute
+  DocsComponentsToastRoute: typeof DocsComponentsToastRoute
   DocsComponentsToggleRoute: typeof DocsComponentsToggleRoute
   DocsComponentsToggleGroupRoute: typeof DocsComponentsToggleGroupRoute
   DocsComponentsTooltipRoute: typeof DocsComponentsTooltipRoute
@@ -1088,6 +1168,7 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsComponentsComboboxRoute: DocsComponentsComboboxRoute,
   DocsComponentsContextMenuRoute: DocsComponentsContextMenuRoute,
   DocsComponentsDialogRoute: DocsComponentsDialogRoute,
+  DocsComponentsDirectionRoute: DocsComponentsDirectionRoute,
   DocsComponentsDrawerRoute: DocsComponentsDrawerRoute,
   DocsComponentsDropdownMenuRoute: DocsComponentsDropdownMenuRoute,
   DocsComponentsEmptyRoute: DocsComponentsEmptyRoute,
@@ -1095,8 +1176,10 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsComponentsHoverCardRoute: DocsComponentsHoverCardRoute,
   DocsComponentsInputRoute: DocsComponentsInputRoute,
   DocsComponentsInputGroupRoute: DocsComponentsInputGroupRoute,
+  DocsComponentsItemRoute: DocsComponentsItemRoute,
   DocsComponentsKbdRoute: DocsComponentsKbdRoute,
   DocsComponentsLabelRoute: DocsComponentsLabelRoute,
+  DocsComponentsMarkerRoute: DocsComponentsMarkerRoute,
   DocsComponentsMenubarRoute: DocsComponentsMenubarRoute,
   DocsComponentsNativeSelectRoute: DocsComponentsNativeSelectRoute,
   DocsComponentsNavigationMenuRoute: DocsComponentsNavigationMenuRoute,
@@ -1115,6 +1198,7 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsComponentsTableRoute: DocsComponentsTableRoute,
   DocsComponentsTabsRoute: DocsComponentsTabsRoute,
   DocsComponentsTextareaRoute: DocsComponentsTextareaRoute,
+  DocsComponentsToastRoute: DocsComponentsToastRoute,
   DocsComponentsToggleRoute: DocsComponentsToggleRoute,
   DocsComponentsToggleGroupRoute: DocsComponentsToggleGroupRoute,
   DocsComponentsTooltipRoute: DocsComponentsTooltipRoute,

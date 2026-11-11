@@ -17,9 +17,12 @@ const popupSelector = [
     "menubar",
     "drawer-popup",
     "navigation-menu-popup",
+    "toast",
 ]
     .map((name) =>
-        name.endsWith("-popup") ? `[data-slot="${name}"]` : `[data-slot="${name}-content"]`,
+        name.endsWith("-popup") || name === "toast"
+            ? `[data-slot="${name}"]`
+            : `[data-slot="${name}-content"]`,
     )
     .join(",");
 
@@ -126,7 +129,10 @@ async function clickControls(problems) {
             }
 
             document.querySelector('[aria-label="View"] button:last-child').click();
-            await waitUntil(() => document.querySelector("main pre:not([data-slot])")?.textContent.trim(), 800);
+            await waitUntil(
+                () => document.querySelector("main pre:not([data-slot])")?.textContent.trim(),
+                800,
+            );
             const code = document.querySelector("main pre:not([data-slot])");
             if (!code?.textContent.trim()) problems.push(`empty code at ${optionName}`);
             if (code && code.getBoundingClientRect().right > innerWidth + 1)
