@@ -6,12 +6,15 @@ function CommandBlockName({ name }: CommandBlockNameProps) {
     const shouldReduceMotion = useReducedMotion();
 
     return (
-        <span className="relative inline-block">
+        <motion.span
+            className="relative inline-block h-lh align-top"
+            initial={false}
+            animate={{ width: `${name.length}ch` }}
+            transition={
+                shouldReduceMotion ? { duration: 0 } : { type: "spring", bounce: 0, duration: 0.5 }
+            }
+        >
             <span className="sr-only">{name}</span>
-
-            <span aria-hidden="true" className="invisible">
-                {name}
-            </span>
 
             <AnimatePresence mode="wait">
                 <motion.span
@@ -42,7 +45,7 @@ function CommandBlockName({ name }: CommandBlockNameProps) {
                     ))}
                 </motion.span>
             </AnimatePresence>
-        </span>
+        </motion.span>
     );
 }
 

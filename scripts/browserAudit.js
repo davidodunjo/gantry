@@ -86,7 +86,7 @@ async function clickControls(problems) {
         .map((group) => group.getAttribute("aria-label"))
         .filter(
             (name) =>
-                !["View", "Package manager"].includes(name) &&
+                name !== "View" &&
                 document.querySelector(`[aria-label="${name}"] > div > button[aria-pressed]`),
         );
 
