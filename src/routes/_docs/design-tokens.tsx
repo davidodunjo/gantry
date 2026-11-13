@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "motion/react";
 import ColorSwatch from "@/components/design-tokens/ColorSwatch";
 import MotionSample from "@/components/design-tokens/MotionSample";
 import TokenSection from "@/components/design-tokens/TokenSection";
 import useCssVariables from "@/components/design-tokens/useCssVariables";
-import { revealContainerVariants, revealItemVariants } from "@/lib/revealMotion";
+import FoundationPage from "@/components/FoundationPage";
 
 const colors = [
     {
@@ -183,26 +182,10 @@ function DesignTokensPage() {
     const baseRadius = Number.parseFloat(values.radius ?? "") * 16;
 
     return (
-        <motion.article
-            variants={revealContainerVariants}
-            initial="hidden"
-            animate="visible"
-            className="pt-4 pb-24 text-[15px] leading-normal text-muted-foreground lg:pt-[6vh]"
+        <FoundationPage
+            title="Design tokens"
+            description="The values every component is built from. Colors are read live from the theme, so switch to dark mode to see them change."
         >
-            <motion.p variants={revealItemVariants} className="text-sm">
-                Foundations
-            </motion.p>
-            <motion.h1
-                variants={revealItemVariants}
-                className="mt-3 text-[34px] leading-[1.08] tracking-[-0.03em] text-foreground sm:text-[40px]"
-            >
-                Design tokens
-            </motion.h1>
-            <motion.p variants={revealItemVariants} className="mt-4 sm:mt-5">
-                The values every component is built from. Colors are read live from the theme, so
-                switch to dark mode to see them change.
-            </motion.p>
-
             <TokenSection
                 id="color"
                 title="Color"
@@ -357,6 +340,6 @@ function DesignTokensPage() {
                     ))}
                 </div>
             </TokenSection>
-        </motion.article>
+        </FoundationPage>
     );
 }

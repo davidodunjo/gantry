@@ -13,6 +13,7 @@ const searchGroups = [
         value: "Pages",
         items: [
             { name: "Installation", link: linkOptions({ to: "/installation" }) },
+            { name: "Principles", link: linkOptions({ to: "/principles" }) },
             { name: "Design tokens", link: linkOptions({ to: "/design-tokens" }) },
         ],
     },
