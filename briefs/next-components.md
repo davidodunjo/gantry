@@ -1,19 +1,18 @@
-Continue Gantry. Read `handover.md` first and follow its "Adding a component" steps exactly.
+Continue Gantry. Read `handover.md` first.
 
-Eight shadcn components remain: Carousel, Chart, Command, Input OTP, Message Scroller, Questionnaire, Resizable and Sonner. Every one needs a new dependency, so before writing code, ask David which to build and get his approval for each package:
+Every shadcn component is built except Sonner, which David skipped because Toast does its job. What is left:
 
-- Carousel: `embla-carousel-react`.
-- Chart: `recharts`.
-- Command: `cmdk`. Check first whether Base UI's Combobox or Autocomplete covers it.
-- Input OTP: `input-otp`. Base UI's OTP Field may replace it.
-- Resizable: `react-resizable-panels`.
-- Sonner: `sonner` and `next-themes`. Gantry's Toast already does this job, so ask whether Sonner is still wanted.
-- Message Scroller and Questionnaire: `@shadcn/react`.
+1. **Merge.** Batches 11 and 12 sit on `claude/final-components`. Ask David before merging into `main`, because every push to `main` deploys to production.
 
-Build at most five in this batch, from the ones David approves. Read `src/components/ui/item.tsx`, `src/routes/_docs/components.item.tsx` and `public/components/item.md` as the model. Each page has the playground and the install block, and nothing else.
+2. **Installation page.** David said it does not feel right yet. Three directions were mocked and shown to him:
+    - **Steps:** three numbered steps, set up shadcn, add a component with the install block, then the import line.
+    - **Specimen:** the current page plus a card of real Gantry components below the install block (a person row with Avatar and Badge, a Switch row, a four-digit Input OTP, Cancel and Save buttons), then "64 components. Start with Button."
+    - **Centred:** the heading, one sentence with the component count and the install block centred in the column, with outline Badges linking to popular components below.
+      Ask which one he wants, or which parts to combine, before building. Whatever is built, give the install block a fixed width so it stops resizing as the component name cycles. Keep his uncommitted edits to `src/routes/_docs/installation/route.tsx` (`mt-6` on the install block).
 
-Verify every interactive part the way the handover says, hit-test every clickable part with `document.elementFromPoint`, and run `scripts/browserAudit.js` on the new pages at 375px and 1280px in light and dark.
+3. **Checks this session did not run.**
+    - The full-site regression audit. Only the seven new pages were audited. Run `scripts/browserAudit.js` over every page at 375px and 1280px, twelve pages at a time.
+    - Motion by eye in a focused window: Carousel's indicator pill, the Message Scroller jump button rising in, the Resizable grip growing, and Chart's entrance. The Browser pane was hidden, so these were checked from the DOM, not seen moving.
+    - Input OTP at `xl` and larger on a phone. Six slots shrink to fit, but become slightly taller than wide. Decide whether the type should shrink with them.
 
-Never use `font-semibold`. Animate value changes with Motion where it fits. Where shadcn and Untitled differ subtly, pick the more premium result. If any Untitled source conflicts with the handover's conventions, the handover wins.
-
-Don't commit. Update `handover.md` when the batch is done, and write the following batch's brief over this file.
+Don't commit unless David asks. Update `handover.md` when done.

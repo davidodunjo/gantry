@@ -59,7 +59,8 @@ function findUnclickableElements() {
         if (element.closest("[aria-hidden='true']")) continue;
         if (
             element.getClientRects().length === 0 ||
-            getComputedStyle(element).visibility === "hidden"
+            getComputedStyle(element).visibility === "hidden" ||
+            getComputedStyle(element).pointerEvents === "none"
         )
             continue;
 
