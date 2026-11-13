@@ -1,6 +1,6 @@
 Continue Gantry. Read `handover.md` first.
 
-Every shadcn component is built except Sonner, which David skipped because Toast does its job. What is left:
+Every shadcn component is built except Sonner, which David skipped because Toast does its job. Gantry is growing into a full design system. A sample Design tokens page exists at `/design-tokens`; David is reviewing it. Next pages, in order: principles, accessibility standards, theming and dark mode, guidelines, patterns, iconography, governance. Other open work:
 
 1. **Installation page.** David said it does not feel right yet. Three directions were mocked and shown to him:
     - **Steps:** three numbered steps, set up shadcn, add a component with the install block, then the import line.
