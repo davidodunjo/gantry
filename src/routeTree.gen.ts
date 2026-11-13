@@ -50,11 +50,13 @@ import { Route as DocsComponentsLabelRouteImport } from './routes/_docs/componen
 import { Route as DocsComponentsMarkerRouteImport } from './routes/_docs/components.marker'
 import { Route as DocsComponentsMenubarRouteImport } from './routes/_docs/components.menubar'
 import { Route as DocsComponentsMessageRouteImport } from './routes/_docs/components.message'
+import { Route as DocsComponentsMessageScrollerRouteImport } from './routes/_docs/components.message-scroller'
 import { Route as DocsComponentsNativeSelectRouteImport } from './routes/_docs/components.native-select'
 import { Route as DocsComponentsNavigationMenuRouteImport } from './routes/_docs/components.navigation-menu'
 import { Route as DocsComponentsPaginationRouteImport } from './routes/_docs/components.pagination'
 import { Route as DocsComponentsPopoverRouteImport } from './routes/_docs/components.popover'
 import { Route as DocsComponentsProgressRouteImport } from './routes/_docs/components.progress'
+import { Route as DocsComponentsQuestionnaireRouteImport } from './routes/_docs/components.questionnaire'
 import { Route as DocsComponentsRadioGroupRouteImport } from './routes/_docs/components.radio-group'
 import { Route as DocsComponentsResizableRouteImport } from './routes/_docs/components.resizable'
 import { Route as DocsComponentsScrollAreaRouteImport } from './routes/_docs/components.scroll-area'
@@ -289,6 +291,12 @@ const DocsComponentsMessageRoute = DocsComponentsMessageRouteImport.update({
   path: '/components/message',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsMessageScrollerRoute =
+  DocsComponentsMessageScrollerRouteImport.update({
+    id: '/components/message-scroller',
+    path: '/components/message-scroller',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
 const DocsComponentsNativeSelectRoute =
   DocsComponentsNativeSelectRouteImport.update({
     id: '/components/native-select',
@@ -317,6 +325,12 @@ const DocsComponentsProgressRoute = DocsComponentsProgressRouteImport.update({
   path: '/components/progress',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsComponentsQuestionnaireRoute =
+  DocsComponentsQuestionnaireRouteImport.update({
+    id: '/components/questionnaire',
+    path: '/components/questionnaire',
+    getParentRoute: () => DocsRouteRoute,
+  } as any)
 const DocsComponentsRadioGroupRoute =
   DocsComponentsRadioGroupRouteImport.update({
     id: '/components/radio-group',
@@ -457,11 +471,13 @@ export interface FileRoutesByFullPath {
   '/components/marker': typeof DocsComponentsMarkerRoute
   '/components/menubar': typeof DocsComponentsMenubarRoute
   '/components/message': typeof DocsComponentsMessageRoute
+  '/components/message-scroller': typeof DocsComponentsMessageScrollerRoute
   '/components/native-select': typeof DocsComponentsNativeSelectRoute
   '/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
   '/components/pagination': typeof DocsComponentsPaginationRoute
   '/components/popover': typeof DocsComponentsPopoverRoute
   '/components/progress': typeof DocsComponentsProgressRoute
+  '/components/questionnaire': typeof DocsComponentsQuestionnaireRoute
   '/components/radio-group': typeof DocsComponentsRadioGroupRoute
   '/components/resizable': typeof DocsComponentsResizableRoute
   '/components/scroll-area': typeof DocsComponentsScrollAreaRoute
@@ -523,11 +539,13 @@ export interface FileRoutesByTo {
   '/components/marker': typeof DocsComponentsMarkerRoute
   '/components/menubar': typeof DocsComponentsMenubarRoute
   '/components/message': typeof DocsComponentsMessageRoute
+  '/components/message-scroller': typeof DocsComponentsMessageScrollerRoute
   '/components/native-select': typeof DocsComponentsNativeSelectRoute
   '/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
   '/components/pagination': typeof DocsComponentsPaginationRoute
   '/components/popover': typeof DocsComponentsPopoverRoute
   '/components/progress': typeof DocsComponentsProgressRoute
+  '/components/questionnaire': typeof DocsComponentsQuestionnaireRoute
   '/components/radio-group': typeof DocsComponentsRadioGroupRoute
   '/components/resizable': typeof DocsComponentsResizableRoute
   '/components/scroll-area': typeof DocsComponentsScrollAreaRoute
@@ -591,11 +609,13 @@ export interface FileRoutesById {
   '/_docs/components/marker': typeof DocsComponentsMarkerRoute
   '/_docs/components/menubar': typeof DocsComponentsMenubarRoute
   '/_docs/components/message': typeof DocsComponentsMessageRoute
+  '/_docs/components/message-scroller': typeof DocsComponentsMessageScrollerRoute
   '/_docs/components/native-select': typeof DocsComponentsNativeSelectRoute
   '/_docs/components/navigation-menu': typeof DocsComponentsNavigationMenuRoute
   '/_docs/components/pagination': typeof DocsComponentsPaginationRoute
   '/_docs/components/popover': typeof DocsComponentsPopoverRoute
   '/_docs/components/progress': typeof DocsComponentsProgressRoute
+  '/_docs/components/questionnaire': typeof DocsComponentsQuestionnaireRoute
   '/_docs/components/radio-group': typeof DocsComponentsRadioGroupRoute
   '/_docs/components/resizable': typeof DocsComponentsResizableRoute
   '/_docs/components/scroll-area': typeof DocsComponentsScrollAreaRoute
@@ -659,11 +679,13 @@ export interface FileRouteTypes {
     | '/components/marker'
     | '/components/menubar'
     | '/components/message'
+    | '/components/message-scroller'
     | '/components/native-select'
     | '/components/navigation-menu'
     | '/components/pagination'
     | '/components/popover'
     | '/components/progress'
+    | '/components/questionnaire'
     | '/components/radio-group'
     | '/components/resizable'
     | '/components/scroll-area'
@@ -725,11 +747,13 @@ export interface FileRouteTypes {
     | '/components/marker'
     | '/components/menubar'
     | '/components/message'
+    | '/components/message-scroller'
     | '/components/native-select'
     | '/components/navigation-menu'
     | '/components/pagination'
     | '/components/popover'
     | '/components/progress'
+    | '/components/questionnaire'
     | '/components/radio-group'
     | '/components/resizable'
     | '/components/scroll-area'
@@ -792,11 +816,13 @@ export interface FileRouteTypes {
     | '/_docs/components/marker'
     | '/_docs/components/menubar'
     | '/_docs/components/message'
+    | '/_docs/components/message-scroller'
     | '/_docs/components/native-select'
     | '/_docs/components/navigation-menu'
     | '/_docs/components/pagination'
     | '/_docs/components/popover'
     | '/_docs/components/progress'
+    | '/_docs/components/questionnaire'
     | '/_docs/components/radio-group'
     | '/_docs/components/resizable'
     | '/_docs/components/scroll-area'
@@ -1112,6 +1138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsMessageRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/_docs/components/message-scroller': {
+      id: '/_docs/components/message-scroller'
+      path: '/components/message-scroller'
+      fullPath: '/components/message-scroller'
+      preLoaderRoute: typeof DocsComponentsMessageScrollerRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/_docs/components/native-select': {
       id: '/_docs/components/native-select'
       path: '/components/native-select'
@@ -1145,6 +1178,13 @@ declare module '@tanstack/react-router' {
       path: '/components/progress'
       fullPath: '/components/progress'
       preLoaderRoute: typeof DocsComponentsProgressRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/_docs/components/questionnaire': {
+      id: '/_docs/components/questionnaire'
+      path: '/components/questionnaire'
+      fullPath: '/components/questionnaire'
+      preLoaderRoute: typeof DocsComponentsQuestionnaireRouteImport
       parentRoute: typeof DocsRouteRoute
     }
     '/_docs/components/radio-group': {
@@ -1323,11 +1363,13 @@ interface DocsRouteRouteChildren {
   DocsComponentsMarkerRoute: typeof DocsComponentsMarkerRoute
   DocsComponentsMenubarRoute: typeof DocsComponentsMenubarRoute
   DocsComponentsMessageRoute: typeof DocsComponentsMessageRoute
+  DocsComponentsMessageScrollerRoute: typeof DocsComponentsMessageScrollerRoute
   DocsComponentsNativeSelectRoute: typeof DocsComponentsNativeSelectRoute
   DocsComponentsNavigationMenuRoute: typeof DocsComponentsNavigationMenuRoute
   DocsComponentsPaginationRoute: typeof DocsComponentsPaginationRoute
   DocsComponentsPopoverRoute: typeof DocsComponentsPopoverRoute
   DocsComponentsProgressRoute: typeof DocsComponentsProgressRoute
+  DocsComponentsQuestionnaireRoute: typeof DocsComponentsQuestionnaireRoute
   DocsComponentsRadioGroupRoute: typeof DocsComponentsRadioGroupRoute
   DocsComponentsResizableRoute: typeof DocsComponentsResizableRoute
   DocsComponentsScrollAreaRoute: typeof DocsComponentsScrollAreaRoute
@@ -1389,11 +1431,13 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsComponentsMarkerRoute: DocsComponentsMarkerRoute,
   DocsComponentsMenubarRoute: DocsComponentsMenubarRoute,
   DocsComponentsMessageRoute: DocsComponentsMessageRoute,
+  DocsComponentsMessageScrollerRoute: DocsComponentsMessageScrollerRoute,
   DocsComponentsNativeSelectRoute: DocsComponentsNativeSelectRoute,
   DocsComponentsNavigationMenuRoute: DocsComponentsNavigationMenuRoute,
   DocsComponentsPaginationRoute: DocsComponentsPaginationRoute,
   DocsComponentsPopoverRoute: DocsComponentsPopoverRoute,
   DocsComponentsProgressRoute: DocsComponentsProgressRoute,
+  DocsComponentsQuestionnaireRoute: DocsComponentsQuestionnaireRoute,
   DocsComponentsRadioGroupRoute: DocsComponentsRadioGroupRoute,
   DocsComponentsResizableRoute: DocsComponentsResizableRoute,
   DocsComponentsScrollAreaRoute: DocsComponentsScrollAreaRoute,
