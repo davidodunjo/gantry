@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DocsRouteRouteImport } from './routes/_docs/route'
+import { Route as DocsDesignTokensRouteImport } from './routes/_docs/design-tokens'
 import { Route as DocsInstallationRouteRouteImport } from './routes/_docs/installation/route'
 import { Route as DocsComponentsAccordionRouteImport } from './routes/_docs/components.accordion'
 import { Route as DocsComponentsAlertRouteImport } from './routes/_docs/components.alert'
@@ -85,6 +86,11 @@ const IndexRoute = IndexRouteImport.update({
 const DocsRouteRoute = DocsRouteRouteImport.update({
   id: '/_docs',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DocsDesignTokensRoute = DocsDesignTokensRouteImport.update({
+  id: '/design-tokens',
+  path: '/design-tokens',
+  getParentRoute: () => DocsRouteRoute,
 } as any)
 const DocsInstallationRouteRoute = DocsInstallationRouteRouteImport.update({
   id: '/installation',
@@ -433,6 +439,7 @@ const DocsComponentsTraceRoute = DocsComponentsTraceRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/installation': typeof DocsInstallationRouteRoute
+  '/design-tokens': typeof DocsDesignTokensRoute
   '/components/accordion': typeof DocsComponentsAccordionRoute
   '/components/alert': typeof DocsComponentsAlertRoute
   '/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
@@ -501,6 +508,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/installation': typeof DocsInstallationRouteRoute
+  '/design-tokens': typeof DocsDesignTokensRoute
   '/components/accordion': typeof DocsComponentsAccordionRoute
   '/components/alert': typeof DocsComponentsAlertRoute
   '/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
@@ -571,6 +579,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_docs': typeof DocsRouteRouteWithChildren
   '/_docs/installation': typeof DocsInstallationRouteRoute
+  '/_docs/design-tokens': typeof DocsDesignTokensRoute
   '/_docs/components/accordion': typeof DocsComponentsAccordionRoute
   '/_docs/components/alert': typeof DocsComponentsAlertRoute
   '/_docs/components/alert-dialog': typeof DocsComponentsAlertDialogRoute
@@ -641,6 +650,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/installation'
+    | '/design-tokens'
     | '/components/accordion'
     | '/components/alert'
     | '/components/alert-dialog'
@@ -709,6 +719,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/installation'
+    | '/design-tokens'
     | '/components/accordion'
     | '/components/alert'
     | '/components/alert-dialog'
@@ -778,6 +789,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_docs'
     | '/_docs/installation'
+    | '/_docs/design-tokens'
     | '/_docs/components/accordion'
     | '/_docs/components/alert'
     | '/_docs/components/alert-dialog'
@@ -864,6 +876,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof DocsRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_docs/design-tokens': {
+      id: '/_docs/design-tokens'
+      path: '/design-tokens'
+      fullPath: '/design-tokens'
+      preLoaderRoute: typeof DocsDesignTokensRouteImport
+      parentRoute: typeof DocsRouteRoute
     }
     '/_docs/installation': {
       id: '/_docs/installation'
@@ -1325,6 +1344,7 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteRouteChildren {
   DocsInstallationRouteRoute: typeof DocsInstallationRouteRoute
+  DocsDesignTokensRoute: typeof DocsDesignTokensRoute
   DocsComponentsAccordionRoute: typeof DocsComponentsAccordionRoute
   DocsComponentsAlertRoute: typeof DocsComponentsAlertRoute
   DocsComponentsAlertDialogRoute: typeof DocsComponentsAlertDialogRoute
@@ -1393,6 +1413,7 @@ interface DocsRouteRouteChildren {
 
 const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsInstallationRouteRoute: DocsInstallationRouteRoute,
+  DocsDesignTokensRoute: DocsDesignTokensRoute,
   DocsComponentsAccordionRoute: DocsComponentsAccordionRoute,
   DocsComponentsAlertRoute: DocsComponentsAlertRoute,
   DocsComponentsAlertDialogRoute: DocsComponentsAlertDialogRoute,

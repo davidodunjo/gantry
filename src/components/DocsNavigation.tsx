@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { ChevronRight } from "@untitledui/icons";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { componentLinks } from "@/configs/navigationConfig";
 
 const linkClassName =
@@ -12,24 +14,32 @@ function DocsNavigation({ onNavigate }: DocsNavigationProps) {
             <Link to="/installation" className={linkClassName} onClick={onNavigate}>
                 Installation
             </Link>
+            <Link to="/design-tokens" className={linkClassName} onClick={onNavigate}>
+                Design tokens
+            </Link>
 
-            <p className="mt-6 mb-1.5 text-sm tracking-[-0.01em] text-muted-foreground/70">
-                Components
-            </p>
+            <Collapsible defaultOpen className="mt-6">
+                <CollapsibleTrigger className="group/section mb-1.5 flex cursor-pointer items-center gap-0.5 rounded-sm text-sm tracking-[-0.01em] text-muted-foreground/70 transition-colors duration-100 ease-linear hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                    Components
+                    <ChevronRight className="size-3.5 stroke-[2.25px] opacity-0 transition-[opacity,rotate] duration-150 ease-out group-hover/section:opacity-100 group-focus-visible/section:opacity-100 pointer-coarse:opacity-100 group-data-panel-open/section:rotate-90" />
+                </CollapsibleTrigger>
 
-            <ul>
-                {componentLinks.map((componentLink) => (
-                    <li key={componentLink.name}>
-                        <Link
-                            {...componentLink.link}
-                            className={linkClassName}
-                            onClick={onNavigate}
-                        >
-                            {componentLink.name}
-                        </Link>
-                    </li>
-                ))}
-            </ul>
+                <CollapsibleContent>
+                    <ul>
+                        {componentLinks.map((componentLink) => (
+                            <li key={componentLink.name}>
+                                <Link
+                                    {...componentLink.link}
+                                    className={linkClassName}
+                                    onClick={onNavigate}
+                                >
+                                    {componentLink.name}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </CollapsibleContent>
+            </Collapsible>
         </nav>
     );
 }

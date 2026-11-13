@@ -11,7 +11,10 @@ import { componentLinks } from "@/configs/navigationConfig";
 const searchGroups = [
     {
         value: "Pages",
-        items: [{ name: "Installation", link: linkOptions({ to: "/installation" }) }],
+        items: [
+            { name: "Installation", link: linkOptions({ to: "/installation" }) },
+            { name: "Design tokens", link: linkOptions({ to: "/design-tokens" }) },
+        ],
     },
     { value: "Components", items: componentLinks },
 ];
