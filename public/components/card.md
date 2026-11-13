@@ -7,7 +7,7 @@ component: true
 
 # Card
 
-Groups related content and actions on a surface. Gantry's Card keeps shadcn's seven exports and shares Table's card surface: `bg-card`, a border ring and `shadow-xs`, with Untitled's roomier padding and a footer separated by a hairline.
+Groups related content and actions on a surface. Gantry's Card keeps shadcn's seven exports and shares the surface of Gantry's docs cards and install block: `bg-card`, a `ring-input` edge and the skeuomorphic shadow, a soft bottom bevel with a 1px drop, with Untitled's roomier padding and a footer separated by a hairline.
 
 ## Quick reference
 
@@ -127,13 +127,13 @@ Card has no variants.
 
 ## Anatomy
 
-| Part        | Value                                                        | Purpose         |
-| ----------- | ------------------------------------------------------------ | --------------- |
-| Root        | `rounded-xl bg-card shadow-xs ring-1 ring-border ring-inset` | The surface.    |
-| Title       | `font-medium text-foreground`                                | Names the card. |
-| Description | `text-sm text-muted-foreground`                              | Explains it.    |
-| Content     | `text-foreground/80`                                         | Body.           |
-| Footer      | `py-4`, 1px top hairline, `justify-end gap-3`                | Actions.        |
+| Part        | Value                                                                 | Purpose         |
+| ----------- | --------------------------------------------------------------------- | --------------- |
+| Root        | `rounded-xl bg-card shadow-skeuomorphic ring-1 ring-input ring-inset` | The surface.    |
+| Title       | `font-medium text-foreground`                                         | Names the card. |
+| Description | `text-sm text-muted-foreground`                                       | Explains it.    |
+| Content     | `text-foreground/80`                                                  | Body.           |
+| Footer      | `py-4`, 1px top hairline, `justify-end gap-3`                         | Actions.        |
 
 ## States
 
@@ -150,6 +150,8 @@ Card reads these CSS variables. The values are Gantry's theme.
     --color-foreground: var(--foreground);
     --color-muted-foreground: var(--muted-foreground);
     --color-border: var(--border);
+    --color-input: var(--input);
+    --shadow-skeuomorphic: inset 0 -2px 0 rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
 :root {
@@ -158,6 +160,7 @@ Card reads these CSS variables. The values are Gantry's theme.
     --card-foreground: var(--foreground);
     --muted-foreground: #171717b0;
     --border: #1717171f;
+    --input: color-mix(in srgb, var(--foreground) 18%, transparent);
 }
 
 .dark {
@@ -169,12 +172,12 @@ Card reads these CSS variables. The values are Gantry's theme.
 
 ## Differences from shadcn
 
-| Topic   | shadcn                           | Gantry                                        |
-| ------- | -------------------------------- | --------------------------------------------- |
-| Surface | `ring-foreground/10`, no shadow  | `ring-border`, `shadow-xs`, as Table          |
-| Sizes   | `sm` 12px, `default` 16px        | `default` 20px, `md` 24px                     |
-| Footer  | `bg-muted/50` band with a border | No band, a hairline and right-aligned actions |
-| Title   | `text-base`, `text-sm` at `sm`   | `text-base`, `text-lg` at `md`                |
+| Topic   | shadcn                           | Gantry                                                    |
+| ------- | -------------------------------- | --------------------------------------------------------- |
+| Surface | `ring-foreground/10`, no shadow  | `ring-input`, `shadow-skeuomorphic`, as the install block |
+| Sizes   | `sm` 12px, `default` 16px        | `default` 20px, `md` 24px                                 |
+| Footer  | `bg-muted/50` band with a border | No band, a hairline and right-aligned actions             |
+| Title   | `text-base`, `text-sm` at `sm`   | `text-base`, `text-lg` at `md`                            |
 
 ## Rules
 
@@ -200,7 +203,7 @@ function Card({
             data-slot="card"
             data-size={size}
             className={cn(
-                "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground shadow-xs ring-1 ring-border [--card-spacing:--spacing(5)] ring-inset has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=md]:[--card-spacing:--spacing(6)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+                "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground shadow-skeuomorphic ring-1 ring-input [--card-spacing:--spacing(5)] ring-inset has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=md]:[--card-spacing:--spacing(6)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
                 className,
             )}
             {...props}
