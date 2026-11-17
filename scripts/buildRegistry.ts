@@ -4,6 +4,7 @@
 
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { gantryRules } from "../registry/gantry-lint";
 
 const siteUrl = process.env.SITE_URL ?? "https://gantry.ronaodunjo.workers.dev";
 const registryUrl = `${siteUrl}/r`;
@@ -97,6 +98,54 @@ const colorNames = [
     "sidebar-ring",
 ];
 
+// The rules item puts Gantry's rules where agents read them: a Claude Code skill and a lint
+// script. The skill is generated here from gantryRules, so it matches llms.txt and the lint.
+const skillPath = "registry/gantry-skill.md";
+writeFileSync(
+    skillPath,
+    [
+        "---",
+        "name: gantry",
+        "description: Use when building UI with Gantry components (files in components/ui installed from gantry.ronaodunjo.workers.dev). Covers installing components, Gantry's rules and how to check them.",
+        "---",
+        "",
+        "# Gantry",
+        "",
+        `Gantry is shadcn's API with the Untitled UI look, on Base UI, Tailwind 4 and Motion. The index of every component and its spec is at ${siteUrl}/llms.txt.`,
+        "",
+        "## Install a component",
+        "",
+        "```bash",
+        `bunx shadcn@latest add ${registryUrl}/<name>.json`,
+        "```",
+        "",
+        "## Rules",
+        "",
+        ...gantryRules.map((rule) => `- ${rule.text}`),
+        "",
+        "## Check your work",
+        "",
+        "Run `bun scripts/gantry-lint.ts` after changing UI code and fix every line it prints. It skips `components/ui`, which holds Gantry's own files. Add `gantry-lint-ignore` in a comment on a line only when the break is deliberate.",
+        "",
+    ].join("\n"),
+);
+
+const rulesItem = {
+    name: "rules",
+    type: "registry:item",
+    title: "Gantry Rules",
+    description:
+        "Gantry's rules as a Claude Code skill, and a lint script that checks app code against them.",
+    files: [
+        {
+            path: "registry/gantry-lint.ts",
+            type: "registry:file",
+            target: "~/scripts/gantry-lint.ts",
+        },
+        { path: skillPath, type: "registry:file", target: "~/.claude/skills/gantry/SKILL.md" },
+    ],
+};
+
 const themeItem = {
     name: "theme",
     type: "registry:theme",
@@ -104,6 +153,7 @@ const themeItem = {
     description:
         "Gantry's monochrome tokens, Inter Tight, shadow and animations. Every Gantry component needs it. Obel Mono loads from the site's /fonts/obel-mono/obel-mono.css.",
     dependencies: ["tw-animate-css", "@fontsource-variable/inter-tight"],
+    registryDependencies: [`${registryUrl}/rules.json`],
     cssVars: {
         theme: {
             "font-heading": "var(--font-sans)",
@@ -229,7 +279,7 @@ const registry = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "gantry",
     homepage: "https://gantry.ronaodunjo.workers.dev",
-    items: [themeItem, ...componentItems],
+    items: [themeItem, rulesItem, ...componentItems],
 };
 
 writeFileSync("registry.json", `${JSON.stringify(registry, null, 4)}\n`);

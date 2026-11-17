@@ -3,6 +3,7 @@
 
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { gantryRules } from "../registry/gantry-lint";
 
 const siteUrl = "https://gantry.ronaodunjo.workers.dev";
 const specDirectory = "public/components";
@@ -69,9 +70,9 @@ Add the registry to \`components.json\`:
 
 Add a component with \`bunx shadcn@latest add @gantry/<name>\`, or skip the setup with \`bunx shadcn@latest add ${siteUrl}/r/<name>.json\`.
 
-Every component installs the \`theme\` item, which carries Gantry's tokens, Inter Tight, the shadow and the animations.
+Every component installs the \`theme\` item, which carries Gantry's tokens, Inter Tight, the shadow and the animations. Installing overwrites any shadcn component of the same name, such as the \`button.tsx\` a new shadcn project starts with. Leave \`iconLibrary\` in \`components.json\` as it is: Gantry's components import \`@untitledui/icons\` themselves and install it.
 
-The first line of the CSS file must be this import, which loads Obel Mono, the only mono font:
+shadcn cannot add Obel Mono, the only mono font, so add it yourself. Put this import on the first line of the CSS file, above \`@import "tailwindcss"\`, or the browser ignores it:
 
 \`\`\`css
 @import url("${siteUrl}/fonts/obel-mono/obel-mono.css");
@@ -79,12 +80,9 @@ The first line of the CSS file must be this import, which loads Obel Mono, the o
 
 const rules = `## Rules
 
-- Icons come only from \`@untitledui/icons\`. Never use \`lucide-react\`.
-- Never use \`font-semibold\`. Use \`font-medium\`.
-- Sizes are \`default\`, \`md\`, \`lg\`, \`xl\`, \`2xl\` and \`3xl\`. \`sm\` does not exist.
-- Base UI, not Radix: use \`render\` instead of \`asChild\`, and \`data-checked\`, \`data-disabled\` and \`data-open\` instead of \`data-[state=...]\`.
-- Use theme tokens such as \`bg-card\`, \`text-muted-foreground\` and \`ring-input\`. Never hard-code colours. The theme is monochrome, so there are no success or warning colours.
-- Read a component's spec before using it.`;
+${gantryRules.map((rule) => `- ${rule.text}`).join("\n")}
+
+Run \`bun scripts/gantry-lint.ts\` to check app code against these rules. It comes with the \`rules\` item, which every component installs through \`theme\`, along with a Claude Code skill at \`.claude/skills/gantry/SKILL.md\`.`;
 
 const componentLines = specs
     .map((spec) => `- [${spec.title}](${siteUrl}/components/${spec.name}.md): ${spec.description}`)
@@ -98,12 +96,9 @@ const index = [
     `## Optional\n\n- [Full specs](${siteUrl}/llms-full.txt): every component spec in one file.`,
 ].join("\n\n");
 
-const full = [
-    `${title}\n\n${summary}`,
-    install,
-    rules,
-    ...specs.map((spec) => spec.body),
-].join("\n\n---\n\n");
+const full = [`${title}\n\n${summary}`, install, rules, ...specs.map((spec) => spec.body)].join(
+    "\n\n---\n\n",
+);
 
 writeFileSync("public/llms.txt", `${index}\n`);
 writeFileSync("public/llms-full.txt", `${full}\n`);
