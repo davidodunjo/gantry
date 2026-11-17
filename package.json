@@ -9,12 +9,13 @@
         "dev": "vite dev --port 3000",
         "generate-routes": "tsr generate",
         "docs:sync": "bun run scripts/syncComponentDocs.ts",
-        "build": "bun run registry:build && bun run llms:build && tsc --noEmit && vite build",
+        "build": "bun run docs:check && bun run registry:build && bun run llms:build && tsc --noEmit && vite build",
         "fmt": "oxfmt --write .",
         "typecheck": "tsc --noEmit",
         "clean": "rimraf -g node_modules dist .tanstack",
         "registry:build": "bun run scripts/buildRegistry.ts && shadcn build",
-        "llms:build": "bun run scripts/buildLlmsTxt.ts"
+        "llms:build": "bun run scripts/buildLlmsTxt.ts",
+        "docs:check": "bun run scripts/syncComponentDocs.ts --check"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",

@@ -4,6 +4,12 @@ const docsDirectory = "public/components";
 const sourceBlockPattern =
     /(## Source\r?\n\r?\n`(components\/ui\/[\w-]+\.tsx)`\r?\n\r?\n```tsx\r?\n)[\s\S]*?(\r?\n```)/;
 
+// With --check, nothing is written and the script fails if any spec is out of date.
+// The build runs it this way, so a spec cannot ship with stale source.
+const isCheck = process.argv.includes("--check");
+const staleDocPaths: string[] = [];
+const toLf = (text: string) => text.replace(/\r\n/g, "\n");
+
 const docFileNames = (await readdir(docsDirectory)).filter((fileName) => fileName.endsWith(".md"));
 
 for (const docFileName of docFileNames) {
@@ -21,8 +27,20 @@ for (const docFileName of docFileNames) {
             `${opening}${normalizedSource}${closing}`,
     );
 
-    if (syncedDoc === doc) continue;
+    if (toLf(syncedDoc) === toLf(doc)) continue;
+
+    if (isCheck) {
+        staleDocPaths.push(docPath);
+        continue;
+    }
 
     await writeFile(docPath, syncedDoc);
     console.log(`Synced ${docPath}`);
+}
+
+if (staleDocPaths.length > 0) {
+    console.error(
+        `These specs embed stale source. Run \`bun run docs:sync\`:\n${staleDocPaths.join("\n")}`,
+    );
+    process.exit(1);
 }
