@@ -8,6 +8,8 @@ const packageManagers = [
     { name: "bun", runner: "bunx" },
     { name: "npm", runner: "npx" },
 ] as const;
+// The full URL installs with no setup, unlike @gantry/<name>, which needs a components.json entry.
+const registryUrl = "https://gantry.ronaodunjo.workers.dev/r";
 const packageManagerStorageKey = "package-manager";
 const nameCycleMilliseconds = 2800;
 const runnerTransition = { type: "spring", bounce: 0.2, duration: 0.4 } as const;
@@ -82,13 +84,14 @@ function CommandBlock({ componentNames }: CommandBlockProps) {
 
             <code className="no-scrollbar min-w-0 scroll-fade-x overflow-x-auto px-2 font-mono text-[13px] whitespace-nowrap text-muted-foreground [direction:rtl]">
                 <span dir="ltr">
-                    shadcn@latest add <span className="text-foreground/50">@gantry/</span>
+                    shadcn@latest add <span className="text-foreground/50">{registryUrl}/</span>
                     <CommandBlockName name={componentName} />
+                    <span className="text-foreground/50">.json</span>
                 </span>
             </code>
 
             <CopyButton
-                text={`${activeManager.runner} shadcn@latest add @gantry/${componentName}`}
+                text={`${activeManager.runner} shadcn@latest add ${registryUrl}/${componentName}.json`}
                 className="size-9 shrink-0 rounded-full bg-primary hover:bg-primary/90 [&_svg]:text-primary-foreground hover:[&_svg]:text-primary-foreground"
             />
         </div>
