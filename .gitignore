@@ -15,3 +15,5 @@ todos.json
 # Built by bun run registry:build
 registry.json
 public/r
+public/llms.txt
+public/llms-full.txt
