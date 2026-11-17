@@ -1,0 +1,8 @@
+/* Obel Mono for projects that install Gantry from its registry. Import it on the first line of your CSS. */
+@font-face {
+    font-family: "Obel Mono";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("./ObelMono-VF.woff2") format("woff2");
+}

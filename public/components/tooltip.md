@@ -35,7 +35,23 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 bunx shadcn@latest add @gantry/tooltip
 ```
 
-The `@gantry` registry is not published yet, so this command does not work today. Use the manual steps.
+The `@gantry` name needs this entry in `components.json`, once per project:
+
+```json
+"registries": { "@gantry": "https://gantry.ronaodunjo.workers.dev/r/{name}.json" }
+```
+
+Without it, install from the URL:
+
+```bash
+bunx shadcn@latest add https://gantry.ronaodunjo.workers.dev/r/tooltip.json
+```
+
+The command also installs the `theme` item, which adds Gantry's tokens, Inter Tight and base styles to your CSS. For the mono font, Obel Mono, put this on the first line of that CSS file, above `@import "tailwindcss"`:
+
+```css
+@import url("https://gantry.ronaodunjo.workers.dev/fonts/obel-mono/obel-mono.css");
+```
 
 ### Manual
 
@@ -72,7 +88,7 @@ bun add @base-ui/react cn tw-animate-css
 
 ### Supporting line
 
-Put a second line in a `<p>`. It drops to `font-normal` at 70% opacity, and the padding grows to 12px, as Untitled's description does.
+Put a second line in a `<p>`. It drops to `font-normal` at 70% opacity, and the vertical padding grows to 10px.
 
 ```tsx
 <TooltipContent>
@@ -158,7 +174,7 @@ Tooltip has no variants.
 
 ## Sizes
 
-Tooltip has one size: 12px text, 12px side padding, 8px vertical padding and a 320px maximum width.
+Tooltip has one size: 12px text, 10px side padding, 6px vertical padding and a 320px maximum width.
 
 ## Anatomy
 
@@ -208,7 +224,7 @@ Tooltip reads these CSS variables. The values are Gantry's theme.
 | Offset  | 4px             | 6px, from Untitled       |
 | Arrow   | Always rendered | None, Untitled's default |
 | Radius  | `rounded-md`    | `rounded-lg`             |
-| Padding | `px-3 py-1.5`   | `px-3 py-2`              |
+| Padding | `px-3 py-1.5`   | `px-2.5 py-1.5`          |
 | Weight  | Regular         | `font-medium`            |
 | Shadow  | None            | `shadow-lg`              |
 | Slide   | 8px             | 2px                      |
@@ -262,7 +278,7 @@ function TooltipContent({
                 <TooltipPrimitive.Popup
                     data-slot="tooltip-content"
                     className={cn(
-                        "data-[side=bottom]:slide-in-from-top-0.5 data-[side=inline-end]:slide-in-from-left-0.5 data-[side=inline-start]:slide-in-from-right-0.5 data-[side=left]:slide-in-from-right-0.5 data-[side=right]:slide-in-from-left-0.5 data-[side=top]:slide-in-from-bottom-0.5 z-50 flex w-fit max-w-xs origin-(--transform-origin) flex-col items-start gap-1 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-lg duration-100 ease-linear has-[>p]:py-3 data-instant:duration-0 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 [&>p]:font-normal [&>p]:text-primary-foreground/70",
+                        "data-[side=bottom]:slide-in-from-top-0.5 data-[side=inline-end]:slide-in-from-left-0.5 data-[side=inline-start]:slide-in-from-right-0.5 data-[side=left]:slide-in-from-right-0.5 data-[side=right]:slide-in-from-left-0.5 data-[side=top]:slide-in-from-bottom-0.5 z-50 flex w-fit max-w-xs origin-(--transform-origin) flex-col items-start gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-xs font-medium text-primary-foreground shadow-lg duration-100 ease-linear has-[>p]:py-2.5 data-instant:duration-0 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 [&>p]:font-normal [&>p]:text-primary-foreground/70",
                         className,
                     )}
                     {...props}

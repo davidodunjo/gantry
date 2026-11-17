@@ -31,7 +31,23 @@ import { Checkbox, checkboxVariants } from "@/components/ui/checkbox";
 bunx shadcn@latest add @gantry/checkbox
 ```
 
-The `@gantry` registry is not published yet, so this command does not work today. Use the manual steps.
+The `@gantry` name needs this entry in `components.json`, once per project:
+
+```json
+"registries": { "@gantry": "https://gantry.ronaodunjo.workers.dev/r/{name}.json" }
+```
+
+Without it, install from the URL:
+
+```bash
+bunx shadcn@latest add https://gantry.ronaodunjo.workers.dev/r/checkbox.json
+```
+
+The command also installs the `theme` item, which adds Gantry's tokens, Inter Tight and base styles to your CSS. For the mono font, Obel Mono, put this on the first line of that CSS file, above `@import "tailwindcss"`:
+
+```css
+@import url("https://gantry.ronaodunjo.workers.dev/fonts/obel-mono/obel-mono.css");
+```
 
 ### Manual
 

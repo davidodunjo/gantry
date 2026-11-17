@@ -9,15 +9,15 @@
         "dev": "vite dev --port 3000",
         "generate-routes": "tsr generate",
         "docs:sync": "bun run scripts/syncComponentDocs.ts",
-        "build": "tsc --noEmit && vite build",
+        "build": "bun run registry:build && tsc --noEmit && vite build",
         "fmt": "oxfmt --write .",
         "typecheck": "tsc --noEmit",
-        "clean": "rimraf -g node_modules dist .tanstack"
+        "clean": "rimraf -g node_modules dist .tanstack",
+        "registry:build": "bun run scripts/buildRegistry.ts && shadcn build"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",
         "@fontsource-variable/inter-tight": "^5.3.0",
-        "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@shadcn/react": "^0.3.1",
         "@tailwindcss/vite": "^4.1.18",
         "@tanstack/react-devtools": "latest",
