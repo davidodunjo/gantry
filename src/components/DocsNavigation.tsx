@@ -14,12 +14,6 @@ function DocsNavigation({ onNavigate }: DocsNavigationProps) {
             <Link to="/installation" className={linkClassName} onClick={onNavigate}>
                 Installation
             </Link>
-            <Link to="/principles" className={linkClassName} onClick={onNavigate}>
-                Principles
-            </Link>
-            <Link to="/design-tokens" className={linkClassName} onClick={onNavigate}>
-                Design tokens
-            </Link>
 
             <Collapsible defaultOpen className="mt-6">
                 <CollapsibleTrigger className="group/section mb-1.5 flex cursor-pointer items-center gap-0.5 rounded-sm text-sm tracking-[-0.01em] text-muted-foreground/70 transition-colors duration-100 ease-linear hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
