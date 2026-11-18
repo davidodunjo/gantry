@@ -47,7 +47,7 @@ function InstallationPage() {
                 .
             </motion.p>
 
-            <motion.div variants={itemVariants} className="mt-8">
+            <motion.div variants={itemVariants} className="mt-6">
                 <CommandBlock componentNames={installableComponentNames} />
             </motion.div>
         </motion.article>
