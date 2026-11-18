@@ -1,0 +1,202 @@
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-heading-family);
+    --font-sans: var(--font-sans-family);
+    --font-mono: var(--font-mono-family);
+    --shadow-skeuomorphic: inset 0 -2px 0 rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.05);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-thumb: var(--thumb);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-destructive-solid: var(--destructive-solid);
+    --color-scrim: var(--scrim);
+    --color-row-hover: var(--row-hover);
+    --color-card-subtle: var(--card-subtle);
+    --color-card-hover: var(--card-hover);
+    --color-card-active: var(--card-active);
+    --color-card-tint: var(--card-tint);
+    --color-card-tint-hover: var(--card-tint-hover);
+    --color-secondary-hover: var(--secondary-hover);
+    --color-accent-hover: var(--accent-hover);
+    --color-wash-hover: var(--wash-hover);
+    --color-wash-strong: var(--wash-strong);
+    --ease-feedback: var(--motion-ease-feedback);
+    --ease-standard: var(--motion-ease-standard);
+    --ease-move: var(--motion-ease-move);
+    --ease-enter: var(--motion-ease-enter);
+    --ease-glide: var(--motion-ease-glide);
+    --ease-sheet: var(--motion-ease-sheet);
+    --ease-settle: var(--motion-ease-settle);
+    --ease-exit: var(--motion-ease-exit);
+    --ease-leave: var(--motion-ease-leave);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@theme {
+    --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+    --animate-calendar-in-left: calendar-in-left var(--motion-duration-slower)
+        var(--motion-ease-glide) forwards;
+    --animate-calendar-in-right: calendar-in-right var(--motion-duration-slower)
+        var(--motion-ease-glide) forwards;
+    --animate-calendar-out-left: calendar-out-left var(--motion-duration-slower)
+        var(--motion-ease-glide) forwards;
+    --animate-calendar-out-right: calendar-out-right var(--motion-duration-slower)
+        var(--motion-ease-glide) forwards;
+    --animate-calendar-fade-in: calendar-fade-in var(--motion-duration-slower)
+        var(--motion-ease-glide) forwards;
+    --animate-calendar-fade-out: calendar-fade-out var(--motion-duration-slower)
+        var(--motion-ease-glide) forwards;
+
+    @keyframes calendar-in-left {
+        from {
+            transform: translateX(-100%);
+        }
+    }
+
+    @keyframes calendar-in-right {
+        from {
+            transform: translateX(100%);
+        }
+    }
+
+    @keyframes calendar-out-left {
+        to {
+            transform: translateX(-100%);
+        }
+    }
+
+    @keyframes calendar-out-right {
+        to {
+            transform: translateX(100%);
+        }
+    }
+
+    @keyframes calendar-fade-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @keyframes calendar-fade-out {
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes shimmer {
+        from {
+            transform: translateX(-100%);
+        }
+        to {
+            transform: translateX(100%);
+        }
+    }
+}
+
+@utility duration-instant {
+    --tw-duration: var(--motion-duration-instant);
+    transition-duration: var(--motion-duration-instant);
+}
+
+@utility duration-feedback {
+    --tw-duration: var(--motion-duration-feedback);
+    transition-duration: var(--motion-duration-feedback);
+}
+
+@utility duration-quick {
+    --tw-duration: var(--motion-duration-quick);
+    transition-duration: var(--motion-duration-quick);
+}
+
+@utility duration-base {
+    --tw-duration: var(--motion-duration-base);
+    transition-duration: var(--motion-duration-base);
+}
+
+@utility duration-moderate {
+    --tw-duration: var(--motion-duration-moderate);
+    transition-duration: var(--motion-duration-moderate);
+}
+
+@utility duration-slow {
+    --tw-duration: var(--motion-duration-slow);
+    transition-duration: var(--motion-duration-slow);
+}
+
+@utility duration-slower {
+    --tw-duration: var(--motion-duration-slower);
+    transition-duration: var(--motion-duration-slower);
+}
+
+@utility duration-slowest {
+    --tw-duration: var(--motion-duration-slowest);
+    transition-duration: var(--motion-duration-slowest);
+}
+
+@utility scale-press {
+    --tw-scale-x: var(--press-scale);
+    --tw-scale-y: var(--press-scale);
+    --tw-scale-z: var(--press-scale);
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    ::selection {
+        background: color-mix(in srgb, var(--foreground) 18%, var(--background));
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased;
+        font-weight: var(--font-weight-body);
+        letter-spacing: var(--tracking-body);
+    }
+
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+
+    html {
+        @apply font-sans;
+    }
+}
