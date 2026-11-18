@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter-tight";
+@import "./design/tokens.css";
 
 @font-face {
     font-family: "Obel Mono";
@@ -64,6 +65,28 @@ body {
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     --color-thumb: var(--thumb);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-destructive-solid: var(--destructive-solid);
+    --color-scrim: var(--scrim);
+    --color-row-hover: var(--row-hover);
+    --color-card-subtle: var(--card-subtle);
+    --color-card-hover: var(--card-hover);
+    --color-card-active: var(--card-active);
+    --color-card-tint: var(--card-tint);
+    --color-card-tint-hover: var(--card-tint-hover);
+    --color-secondary-hover: var(--secondary-hover);
+    --color-accent-hover: var(--accent-hover);
+    --color-wash-hover: var(--wash-hover);
+    --color-wash-strong: var(--wash-strong);
+    --ease-feedback: var(--motion-ease-feedback);
+    --ease-standard: var(--motion-ease-standard);
+    --ease-move: var(--motion-ease-move);
+    --ease-enter: var(--motion-ease-enter);
+    --ease-glide: var(--motion-ease-glide);
+    --ease-sheet: var(--motion-ease-sheet);
+    --ease-settle: var(--motion-ease-settle);
+    --ease-exit: var(--motion-ease-exit);
+    --ease-leave: var(--motion-ease-leave);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -75,12 +98,12 @@ body {
 
 @theme {
     --animate-shimmer: shimmer 1.6s ease-in-out infinite;
-    --animate-calendar-in-left: calendar-in-left 350ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    --animate-calendar-in-right: calendar-in-right 350ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    --animate-calendar-out-left: calendar-out-left 350ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    --animate-calendar-out-right: calendar-out-right 350ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    --animate-calendar-fade-in: calendar-fade-in 350ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    --animate-calendar-fade-out: calendar-fade-out 350ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    --animate-calendar-in-left: calendar-in-left var(--motion-duration-slower) var(--motion-ease-glide) forwards;
+    --animate-calendar-in-right: calendar-in-right var(--motion-duration-slower) var(--motion-ease-glide) forwards;
+    --animate-calendar-out-left: calendar-out-left var(--motion-duration-slower) var(--motion-ease-glide) forwards;
+    --animate-calendar-out-right: calendar-out-right var(--motion-duration-slower) var(--motion-ease-glide) forwards;
+    --animate-calendar-fade-in: calendar-fade-in var(--motion-duration-slower) var(--motion-ease-glide) forwards;
+    --animate-calendar-fade-out: calendar-fade-out var(--motion-duration-slower) var(--motion-ease-glide) forwards;
 
     @keyframes calendar-in-left {
         from {
@@ -128,57 +151,52 @@ body {
     }
 }
 
-:root {
-    color-scheme: light;
-    --background: #f5f5f5;
-    --foreground: #171717;
-    --card: #fbfbfb;
-    --muted-foreground: #171717b0;
-    --border: #1717171f;
-    --wash: #1717170d;
-    --thumb: #ffffff;
-    --destructive: oklch(0.577 0.245 27.325);
-    --card-foreground: var(--foreground);
-    --popover: var(--card);
-    --popover-foreground: var(--foreground);
-    --primary: var(--foreground);
-    --primary-foreground: var(--background);
-    --secondary: var(--wash);
-    --secondary-foreground: var(--foreground);
-    --muted: var(--wash);
-    --accent: var(--wash);
-    --accent-foreground: var(--foreground);
-    --input: color-mix(in srgb, var(--foreground) 18%, transparent);
-    --ring: var(--muted-foreground);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.5rem;
-    --scrollbar-track: color-mix(in srgb, var(--foreground) 12%, var(--background));
-    --scrollbar-thumb: color-mix(in srgb, var(--foreground) 38%, var(--background));
-    --scrollbar-thumb-hover: color-mix(in srgb, var(--foreground) 52%, var(--background));
-    --sidebar: var(--card);
-    --sidebar-foreground: var(--foreground);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: var(--accent);
-    --sidebar-accent-foreground: var(--accent-foreground);
-    --sidebar-border: var(--border);
-    --sidebar-ring: var(--ring);
+
+@utility duration-instant {
+    --tw-duration: var(--motion-duration-instant);
+    transition-duration: var(--motion-duration-instant);
 }
 
-.dark {
-    color-scheme: dark;
-    --background: #111111;
-    --foreground: #ececec;
-    --card: #1a1a1a;
-    --muted-foreground: #ecececa8;
-    --border: #ececec24;
-    --wash: #ececec12;
-    --thumb: #2f2f2f;
-    --destructive: oklch(0.704 0.191 22.216);
+@utility duration-feedback {
+    --tw-duration: var(--motion-duration-feedback);
+    transition-duration: var(--motion-duration-feedback);
+}
+
+@utility duration-quick {
+    --tw-duration: var(--motion-duration-quick);
+    transition-duration: var(--motion-duration-quick);
+}
+
+@utility duration-base {
+    --tw-duration: var(--motion-duration-base);
+    transition-duration: var(--motion-duration-base);
+}
+
+@utility duration-moderate {
+    --tw-duration: var(--motion-duration-moderate);
+    transition-duration: var(--motion-duration-moderate);
+}
+
+@utility duration-slow {
+    --tw-duration: var(--motion-duration-slow);
+    transition-duration: var(--motion-duration-slow);
+}
+
+@utility duration-slower {
+    --tw-duration: var(--motion-duration-slower);
+    transition-duration: var(--motion-duration-slower);
+}
+
+@utility duration-slowest {
+    --tw-duration: var(--motion-duration-slowest);
+    transition-duration: var(--motion-duration-slowest);
+}
+
+@utility scale-press {
+    --tw-scale-x: var(--press-scale);
+    --tw-scale-y: var(--press-scale);
+    --tw-scale-z: var(--press-scale);
+    scale: var(--tw-scale-x) var(--tw-scale-y);
 }
 
 @layer base {

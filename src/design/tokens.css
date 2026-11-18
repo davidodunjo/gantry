@@ -1,0 +1,90 @@
+:root {
+    color-scheme: light;
+    --background: #f5f5f5;
+    --foreground: #171717;
+    --card: #fbfbfb;
+    --muted-foreground: #171717b0;
+    --border: #1717171f;
+    --wash: #1717170d;
+    --thumb: #ffffff;
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: #ffffff;
+    --destructive-solid: var(--destructive);
+    --scrim: rgb(10 10 10 / 0.7);
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+    --secondary: var(--wash);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--wash);
+    --accent: var(--wash);
+    --accent-foreground: var(--foreground);
+    --input: color-mix(in srgb, var(--foreground) 18%, transparent);
+    --ring: var(--muted-foreground);
+    --row-hover: color-mix(in srgb, var(--card), var(--foreground) 2.5%);
+    --card-subtle: color-mix(in srgb, var(--card), var(--foreground) 3%);
+    --card-hover: color-mix(in srgb, var(--card), var(--foreground) 4%);
+    --card-active: color-mix(in srgb, var(--card), var(--foreground) 6%);
+    --card-tint: color-mix(in srgb, var(--card), var(--foreground) 8%);
+    --card-tint-hover: color-mix(in srgb, var(--card), var(--foreground) 12%);
+    --secondary-hover: color-mix(in srgb, var(--secondary), var(--foreground) 6%);
+    --accent-hover: color-mix(in srgb, var(--accent), var(--foreground) 6%);
+    --wash-hover: color-mix(in srgb, var(--foreground) 4%, transparent);
+    --wash-strong: color-mix(in srgb, var(--foreground) 6%, transparent);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.5rem;
+    --press-scale: 0.98;
+    --motion-duration-instant: 0ms;
+    --motion-duration-feedback: 100ms;
+    --motion-duration-quick: 150ms;
+    --motion-duration-base: 200ms;
+    --motion-duration-moderate: 250ms;
+    --motion-duration-slow: 300ms;
+    --motion-duration-slower: 350ms;
+    --motion-duration-slowest: 500ms;
+    --motion-ease-feedback: linear;
+    --motion-ease-standard: cubic-bezier(0, 0, 0.2, 1);
+    --motion-ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-ease-glide: cubic-bezier(0.25, 1, 0.5, 1);
+    --motion-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    --motion-ease-settle: cubic-bezier(0.45, 1.005, 0, 1.005);
+    --motion-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+    --motion-ease-leave: cubic-bezier(0.4, 0, 1, 1);
+    --scrollbar-track: color-mix(in srgb, var(--foreground) 12%, var(--background));
+    --scrollbar-thumb: color-mix(in srgb, var(--foreground) 38%, var(--background));
+    --scrollbar-thumb-hover: color-mix(in srgb, var(--foreground) 52%, var(--background));
+    --sidebar: var(--card);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+}
+
+.dark {
+    color-scheme: dark;
+    --background: #111111;
+    --foreground: #ececec;
+    --card: #1a1a1a;
+    --muted-foreground: #ecececa8;
+    --border: #ececec24;
+    --wash: #ececec12;
+    --thumb: #2f2f2f;
+    --destructive: oklch(0.704 0.191 22.216);
+    --destructive-solid: color-mix(in srgb, var(--destructive) 60%, var(--background));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --press-scale: 1;
+    }
+}
