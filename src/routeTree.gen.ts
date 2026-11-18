@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DocsRouteRouteImport } from './routes/_docs/route'
+import { Route as SamplesRouteImport } from './routes/samples'
 import { Route as DocsInstallationRouteRouteImport } from './routes/_docs/installation/route'
 import { Route as DocsComponentsAccordionRouteImport } from './routes/_docs/components.accordion'
 import { Route as DocsComponentsAlertRouteImport } from './routes/_docs/components.alert'
@@ -84,6 +85,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const DocsRouteRoute = DocsRouteRouteImport.update({
   id: '/_docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SamplesRoute = SamplesRouteImport.update({
+  id: '/samples',
+  path: '/samples',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsInstallationRouteRoute = DocsInstallationRouteRouteImport.update({
@@ -432,6 +438,7 @@ const DocsComponentsTraceRoute = DocsComponentsTraceRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/samples': typeof SamplesRoute
   '/installation': typeof DocsInstallationRouteRoute
   '/components/accordion': typeof DocsComponentsAccordionRoute
   '/components/alert': typeof DocsComponentsAlertRoute
@@ -500,6 +507,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/samples': typeof SamplesRoute
   '/installation': typeof DocsInstallationRouteRoute
   '/components/accordion': typeof DocsComponentsAccordionRoute
   '/components/alert': typeof DocsComponentsAlertRoute
@@ -570,6 +578,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_docs': typeof DocsRouteRouteWithChildren
+  '/samples': typeof SamplesRoute
   '/_docs/installation': typeof DocsInstallationRouteRoute
   '/_docs/components/accordion': typeof DocsComponentsAccordionRoute
   '/_docs/components/alert': typeof DocsComponentsAlertRoute
@@ -640,6 +649,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/samples'
     | '/installation'
     | '/components/accordion'
     | '/components/alert'
@@ -708,6 +718,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/samples'
     | '/installation'
     | '/components/accordion'
     | '/components/alert'
@@ -777,6 +788,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_docs'
+    | '/samples'
     | '/_docs/installation'
     | '/_docs/components/accordion'
     | '/_docs/components/alert'
@@ -847,6 +859,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DocsRouteRoute: typeof DocsRouteRouteWithChildren
+  SamplesRoute: typeof SamplesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -863,6 +876,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof DocsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/samples': {
+      id: '/samples'
+      path: '/samples'
+      fullPath: '/samples'
+      preLoaderRoute: typeof SamplesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_docs/installation': {
@@ -1466,6 +1486,7 @@ const DocsRouteRouteWithChildren = DocsRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DocsRouteRoute: DocsRouteRouteWithChildren,
+  SamplesRoute: SamplesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

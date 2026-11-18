@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { checkContrast } from "./gantry-contrast";
 import { lintFiles } from "./gantry-lint";
 
@@ -98,7 +98,10 @@ if (!args.includes("--no-types")) {
 }
 
 if (args.includes("--shots")) {
-    passed = run("Screenshots", "bun", ["scripts/gantry-shots.ts"]) && passed;
+    passed =
+        run("Screenshots", "bun", [
+            join(dirname(fileURLToPath(import.meta.url)), "gantry-shots.ts"),
+        ]) && passed;
 }
 
 if (!passed) {
