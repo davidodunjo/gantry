@@ -16,7 +16,7 @@
         "registry:build": "bun run scripts/buildRegistry.ts && shadcn build",
         "llms:build": "bun run scripts/buildLlmsTxt.ts",
         "docs:check": "bun run scripts/syncComponentDocs.ts --check",
-        "check": "bun registry/gantry-check.ts --components --skip-app",
+        "check": "bun registry/gantry-check.ts --components --skip-app && bun scripts/checkPresets.ts",
         "lint:design": "bun registry/gantry-lint.ts"
     },
     "dependencies": {

@@ -1,12 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Send01 } from "@untitledui/icons";
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DirectionBoard } from "@/components/ui/direction-board";
 import { Motion, MotionPresence } from "@/components/ui/motion";
 import { SampleBoard } from "@/components/ui/sample-board";
 import { playSound } from "@/components/ui/sound";
+import { Switch } from "@/components/ui/switch";
 import type { MotionPresetName } from "@/design/motion";
 import type { SoundName } from "@/design/sound";
+import densePro from "../../registry/presets/dense-pro/tokens.css?raw";
+import editorial from "../../registry/presets/editorial/tokens.css?raw";
+import playful from "../../registry/presets/playful/tokens.css?raw";
+import softModern from "../design/tokens.css?raw";
 
 export const Route = createFileRoute("/samples")({ component: SamplesPage });
 
@@ -40,6 +47,59 @@ function SoundSample({ sound }: { sound: SoundName }) {
     );
 }
 
+const directions = [
+    {
+        id: "soft-modern",
+        label: "A",
+        term: "Soft modern",
+        explain: "monochrome, raised cards, crisp 100ms feedback, light springs",
+        tokens: softModern,
+    },
+    {
+        id: "dense-pro",
+        label: "B",
+        term: "Dense pro tool",
+        explain: "cool neutrals, tight rows, 80ms feedback, no bounce",
+        tokens: densePro,
+    },
+    {
+        id: "editorial",
+        label: "C",
+        term: "Editorial",
+        explain: "warm paper, serif headings, flat, unhurried 600ms glides",
+        tokens: editorial,
+    },
+    {
+        id: "playful",
+        label: "D",
+        term: "Playful",
+        explain: "one violet accent, 12px radius, deep press, springy",
+        tokens: playful,
+    },
+];
+
+function DirectionSample() {
+    return (
+        <div className="flex w-full max-w-72 flex-col gap-4 rounded-xl bg-card p-5 shadow-skeuomorphic ring-1 ring-input ring-inset">
+            <div className="flex items-center justify-between gap-2">
+                <h3 className="font-heading text-lg text-foreground">Weekly sync</h3>
+                <Badge variant="secondary">Draft</Badge>
+            </div>
+            <p className="text-sm text-muted-foreground">
+                Three agents finished overnight. Review the diff before it ships.
+            </p>
+            <div className="flex items-center gap-2">
+                <Switch defaultChecked aria-label="Notify me" />
+                <span className="text-sm text-foreground/80">Notify me</span>
+            </div>
+            <div className="flex gap-2">
+                <Button>Review</Button>
+                <Button variant="outline">Later</Button>
+            </div>
+        </div>
+    );
+}
+
 function SamplesPage() {
     return (
         <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-4 py-12 md:px-8">
@@ -49,6 +109,7 @@ function SamplesPage() {
                     Pick, never describe. Each pick is written to src/design/picks.md.
                 </p>
             </header>
+            <DirectionBoard directions={directions} sample={<DirectionSample />} />
             <SampleBoard
                 id="message-entrance"
                 title="Message entrance"
