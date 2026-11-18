@@ -1,0 +1,100 @@
+# Conventions
+
+## What David wants
+
+- Component pages are a showcase for people, and agents read the `.md` spec for the technical side. Each page is the playground (one surface with a Preview and Code switch, then labelled segmented controls), then the install block. David has hidden the In context sections for now, and new components do not get one. The existing ones stay in the code, and `areExamplesVisible` in `ComponentPage.tsx` brings them back. Terminal cards offer bun and npm only. Controls use the sans font, and mono is only for code and commands. No API tables or anatomy panes, which belong in the markdown.
+- Icons come only from `@untitledui/icons`. Package manager is `bun`, never `npm` or `npx`.
+- The sidebar is Installation, then a collapsible Components section in alphabetical order. The section header shows a small chevron only on hover (always inside the mobile Sheet), right when closed and down when open, and its items stay flush left with no indent. No overview page.
+- Premium means polish and restraint, with Motion doing the work. Every example must earn its place, and captions stay short.
+- The whole site must work on phones, with no horizontal page scroll at 375px.
+- Untitled UI wins on looks. Before building, open the component's page on untitledui.com and match its hero example, not only the source file. Use the full Untitled size range, and show the component in context as Untitled does, such as Avatar beside a name and email.
+- Never use `font-semibold`. Where Untitled uses semibold, Gantry uses `font-medium`, and anything Untitled sets at medium under a semibold line drops to `font-normal`. Never copy a weight from Untitled.
+- Popups stay closed until the user hovers or clicks. Never add an open control to a playground. `TooltipProvider` wraps the whole app in `__root.tsx`, so playground code leaves it out.
+- When a subtle gap comes up between shadcn and Untitled, pick the more premium result. A changing value animates to its new state instead of snapping, as Progress does.
+- Commit only when asked. David runs the dev server on port 3000, so check that port before starting another.
+
+## Adding a component
+
+1. **API from shadcn.** Read `Codebase/ui/apps/v4/registry/bases/base/ui/<name>.tsx`. In a cloud session, where `Codebase/` does not exist, sparse-clone `https://github.com/shadcn-ui/ui` with `apps/v4/registry/bases/base/ui` and `apps/v4/registry/styles`, and clone `https://github.com/untitleduico/react` for Untitled, outside the repo. Keep its exports, part names and `data-slot` values. Its `cn-*` classes are defined in `apps/v4/registry/styles/style-nova.css`.
+2. **Look from Untitled.** Read `Codebase/untitled-ui/src/components/base/<name>/`. Copy measurements, radii, rings, shadows, text weights and timing, not its props or React Aria primitives.
+3. **Translate the tokens.** Untitled and Gantry share class names with different meanings:
+
+| Untitled                               | Gantry                               |
+| -------------------------------------- | ------------------------------------ |
+| `bg-primary` (page surface)            | `bg-card`                            |
+| `bg-brand-solid`, any `brand` fill     | `bg-primary`                         |
+| `bg-secondary`, hover surfaces         | `bg-accent` or `bg-secondary`        |
+| `ring-primary`                         | `ring-input`                         |
+| `ring-secondary`, `border-secondary`   | `ring-border`                        |
+| `text-secondary`                       | `text-foreground/80`                 |
+| `text-tertiary`, `text-placeholder`    | `text-muted-foreground`              |
+| `fg-quaternary` icons                  | `text-foreground/40`, `/55` on hover |
+| `error` colors                         | `destructive`                        |
+| `utility-*` hues, `warning`, `success` | Dropped. The theme is monochrome.    |
+
+4. **Write `src/components/ui/<name>.tsx`.** Use named function components, 4 spaces, and `export { X, xVariants }` on the last line. `cva` when there are variants, Badge as the model. Conventions:
+    - Sizes come from Untitled, renamed so Untitled's smallest size is `default`, then `md`, `lg`, `xl`, `2xl` and `3xl`. Keep Untitled's full range, as Avatar does. `sm` never exists.
+    - Base UI, not Radix: `render` instead of `asChild`, and `data-checked`, `data-unchecked`, `data-disabled` instead of `data-[state=...]`.
+    - Focus is `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring`. Fields use `focus-visible:ring-2 focus-visible:ring-ring` instead.
+    - Edges are `ring-1 ring-inset`, not borders. Transitions are `duration-feedback ease-feedback`. Components use tokens only: hover surfaces are `bg-card-hover`, `bg-card-active`, `bg-secondary-hover` or `bg-accent-hover`, scrims are `bg-scrim`, and Motion values come from `transitions` in `@/design/motion`. `bun run check` fails on `color-mix`, palette colours, numeric durations and raw easings in `src/components/ui`.
+    - Errors are `aria-invalid:ring-destructive/40`. Field disabled is `bg-secondary` with muted text. Control disabled is 50% opacity.
+    - Base UI controls that render a `<span>` need `cursor-pointer`. Small controls get the `after:absolute after:-inset-x-3 after:-inset-y-2` hit area.
+    - Icons beside text use `data-icon="inline-start|end"` to tighten the padding.
+    - List items (menus, Select, Combobox, the docs search) take their shape from `listItemClassName` in `src/components/ui/list-item.ts`, never their own padding. An item is 8px shorter than its trigger: 28px by default, as compact as shadcn. A sized list puts `size` on its root and sets `data-list-size` on the popup, which the items read.
+5. **Add the route** as a flat dotted file, `src/routes/_docs/components.<name>.tsx`, copying `components.badge.tsx`. Options are `as const` arrays with one `useState` each. The generated code string omits default props and must match what renders. Write it on one line, because `ComponentPlayground` indents it and wraps anything past 60 characters, Prettier style. `ComponentPlayground` remounts its children when `code` changes, so `defaultChecked` and similar props take effect. Pass `stageKey` when a control must not remount, as Progress does to animate between values. The stage is at least 256px tall, or 416px with `tall`, as Table, Empty and Calendar use. Keep content clear of the Preview and Code switch in the top-right corner. Give a control in the stage an `aria-label`. `ComponentPage` renders the playground and the install block. Do not write an examples file for a new component.
+6. **Add it** to `src/configs/navigationConfig.ts`, alphabetically.
+7. **Write the spec.** Copy `public/components/badge.md` and keep its section order: frontmatter, Quick reference, Installation, Usage, API reference, Variants, Sizes, Anatomy, States, Required tokens, Differences from shadcn, Rules, Source, Links. Take props from `node_modules/@base-ui/react/<name>/**/*.d.ts` and differences from the real shadcn file, never from memory. Leave `## Source` as a path line and an empty `tsx` block.
+8. **Finish, in this order.** Run `bunx oxfmt --write src public/components scripts`, then `bun run docs:sync`, then `bunx tsc --noEmit`. Run `bun run docs:sync` again after any change in `src/components/ui`, because each spec embeds its source.
+9. **Verify in the browser.** Click every control at `/components/<name>`, and use every interactive part of the component itself: change each select, open each menu, press each button. Hit-test with `document.elementFromPoint` at the part's center to catch an overlay that swallows clicks. Measure computed heights, colors and ARIA state against the spec, using `.h-60` for the stage and `[aria-label="Size"] button` for controls. Repeat the key states in dark mode, read the console, and confirm `/components/<name>.md` returns 200.
+
+## Traps
+
+- `tsr.config.json` ignores folders named `components`, so component routes must stay flat dotted files.
+- Tailwind cannot see interpolated class names such as `hover:${x}`. Write classes as literals.
+- The first visit to a page with a new Base UI import makes Vite re-optimize and reload. The stage is briefly empty, so wait and retry before calling it broken.
+- `@/` old-path 404s in the console from earlier moved Button files are stale HMR noise.
+- Never put `outline-none` beside `focus-visible:outline-2`. Tailwind 4's `outline-none` sets `--tw-outline-style: none`, so the focus ring computes to `outline-style: none` and never draws. Fields keep `outline-none` because they focus with `ring-2`.
+- Base UI positions a popup once and does not follow an anchor moved by a transform. Hover-opened popups are fine, because the page has settled by then. Don't open a popup on mount.
+- `BadgeGroup` finds a trailing addon with `Children.toArray`, because CSS cannot see text nodes. A Fragment around the addon hides it, so keep it a direct child.
+- A page in a hidden or unfocused Browser pane can get zero animation frames, and Motion waits for them. A height or `AnimatePresence` swap can take many seconds to land, so poll for the end state before calling it broken, and judge Motion by eye in a focused window. `scripts/browserAudit.js` avoids timers for this reason.
+- For a Motion height panel, use `keepMounted`, drop `hidden` from the render props, and set `inert={!state.open}`, as Accordion and Collapsible do.
+- Oden's dev server also uses port 3000. If it is running, Vite moves Gantry to 3001.
+- The sidebar is hidden below `lg`, where `DocsMobileMenu` opens the same links in Gantry's Sheet.
+- Page and sidebar scrollbars are native and unstyled, as on anthropic.com, with `scrollbar-gutter: stable`. Only `ScrollArea` draws its own rail, copied from Anthropic's: 6px, inset 7px, shown on hover or scroll.
+- A `data-horizontal:` class beats a plain one, so a user's `w-80` loses to `data-horizontal:w-full`. Put base widths in plain classes, as Slider's root does.
+- Base UI writes positions as inline styles. To animate them, use `render` with a `motion` element and move the values from `style` into `animate`, as Slider and Tabs do. Skip the spring while `state.dragging` is true.
+- A Base UI Select trigger gets `aria-required`, not `data-required`. Label keys its `*` off that.
+- A submenu anchors to its trigger item, which sits 6px inside the popup, so `sideOffset={0}` already overlaps the popup by 6px.
+- Base UI drops `className` from a `render` element. Put it on the Base UI part instead, as Dialog's close button does with `<DialogPrimitive.Close className=... render={<Button />}>`.
+- The stage shrinks with the column. Wide demos use `w-full`, and fixed widths use `w-80 max-w-full`, so nothing overflows at 375px.
+- A Motion shade that slides between siblings needs a `LayoutGroup` with a `useId` id per instance, as Toggle Group and Pagination do, or two instances on one page share it.
+- Popups in a hidden Browser pane paint late. Read state from the DOM before trusting a screenshot, and wait a second after opening a menu before sending keys.
+- CSS is kept in three places, on purpose. Hover, focus and ring changes stay `duration-feedback ease-feedback`, because they are state feedback rather than a changing value. Popups such as Hover Card use `data-open` CSS animations because Base UI waits for CSS to finish before unmounting, and it cannot see Motion's. Sheet, Drawer, Navigation Menu and Toast are the third: Base UI drives their swipe, size and position through CSS variables, so they use CSS transitions.
+- The first visit to each page with a new Base UI import reloads the tab while Vite re-optimizes. A script cut off by a reload is not a failure, so run it again until it finishes.
+- Base UI Checkbox, Switch and Radio put `id` on their hidden input, and the visible part is the `role` element. Read `aria-checked` there, while `FieldLabel htmlFor` still works.
+- A native `<select>` menu is drawn by the browser, so automation cannot open it. Set the value and dispatch `change` to test one.
+- `FieldSeparator` draws two lines around its label instead of masking one line with a fill, so it works on any surface.
+- Sheet slides with CSS transitions on Base UI's `data-starting-style` and `data-ending-style`, not Motion, because Base UI waits for the transition before unmounting.
+- Calendar uses `react-day-picker` 10. DayPicker adds and removes its animation classes with `classList`, so each must be one token. The `@theme` block in `globals.css` defines `animate-calendar-*` and `animate-shimmer` for that reason.
+- Tailwind generated no CSS for `data-selected-single:` variants, so Calendar's day button uses `data-selected` instead.
+- Calendar's nav row is absolute and full width over the caption, so it carries `pointer-events-none` and its buttons `pointer-events-auto`. Without that the dropdown selects never get a click.
+- `toggleVariants` lives in `toggle.tsx`. Toggle Group imports it, so a change there restyles both.
+- Alert Dialog's media rings are a 240px `before:` circle, so its card is `overflow-hidden`. With `overflow-y-auto` the rings add a scrollbar.
+- In the Browser pane, exit animations and colour transitions can take over a second to settle. Wait about 1.5s before reading a closed popup or a computed colour.
+- `ComponentPlayground` passes text before the first tag through unchanged, newlines included. Toast uses this to show its `showToast` handler above the `<Button>`. Keep that text free of `<`, keep its lines under 60 characters, and pass `tall` when the code runs past the stage.
+- Hover, focus and ring changes take 100ms. Wait at least that long before reading a computed `box-shadow` or `outline`, or you will read the old value.
+- Base UI shows three toasts at once. A fourth stays in the DOM with `data-limited`, invisible and unclickable, so automation that picks "the last toast" may grab it. Select `[data-slot="toast"]:not([data-limited])`.
+- Base UI writes the toast stack's index, offsets and swipe distance to CSS variables, and waits for CSS transitions before removing a toast. Motion cannot drive them, so Toast uses CSS transitions, as Sheet and Drawer do.
+- `DirectionProvider` only changes Base UI behaviour, such as arrow keys and popup sides. Set `dir` on an element as well to flip layout.
+- TanStack Devtools' floating button sits over the bottom-right toast in dev. It is not part of the page.
+- Gantry's Sheet sets its width with `data-[side=left]:` and `data-[side=right]:` classes, which beat a plain `w-*`. To resize a Sheet, use the same variants, as Sidebar's mobile sheet does.
+- Sidebar is fixed to the viewport. The playground holds it in a box with a relative provider and `className="absolute h-full"` on the Sidebar.
+- `react-resizable-panels` 4 writes an inline `height: 100%; width: 100%` on the Group, which beats size classes. `ResizablePanelGroup` clears both in `style`. A bare number in `defaultSize` is pixels, so use strings such as `"40%"`.
+- Command filters without `cmdk`: each `CommandItem` returns nothing when it does not match, and CSS hides empty groups (`not-has-data-[slot=command-item]:hidden`) and shows `CommandEmpty` only when the list has no items. Autocomplete runs with `mode="none"`, and Command ignores `item-press` value changes so choosing an item does not fill the search.
+- Input OTP slots shrink together in a narrow container. At `xl` and up on a phone they become slightly taller than wide, because the 48px type sets a minimum height.
+- Recharts animates its entrance with animation frames, so in a hidden Browser pane a chart can look empty for several seconds. Poll the `.recharts-area-curve` path before calling it broken.
+- `MessageScrollerProvider` defaults `autoScroll` to `false`. The jump button stays in the DOM when inactive, with `pointer-events: none` and opacity 0, and the audit skips such elements.
+- Questionnaire titles are `<legend>`s, which sit outside a fieldset's flex gap, so the title carries its own bottom margin.
+- Changing a value that `@theme inline` reads, such as `--font-heading`, can leave Vite serving stale Tailwind output. Restart the dev server before calling a token change broken.
+- Bun on Windows throws `EEXIST` on `mkdirSync(".", { recursive: true })`. Check `existsSync` first, as `gantry-init` does.
+- Never pass `--overwrite` to `shadcn add` in a project: every component depends on `theme`, which would replace the project's `src/design` values with Gantry's defaults.
