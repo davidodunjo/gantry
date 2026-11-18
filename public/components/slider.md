@@ -297,7 +297,9 @@ function Slider({
                                     style={rest}
                                     initial={false}
                                     animate={position}
-                                    transition={state.dragging ? transitions.instant : transitions.glide}
+                                    transition={
+                                        state.dragging ? transitions.instant : transitions.glide
+                                    }
                                 />
                             );
                         }}
@@ -318,7 +320,9 @@ function Slider({
                                     style={rest}
                                     initial={false}
                                     animate={position}
-                                    transition={state.dragging ? transitions.instant : transitions.glide}
+                                    transition={
+                                        state.dragging ? transitions.instant : transitions.glide
+                                    }
                                 >
                                     {thumbProps.children}
                                     {valueLabel && thumbValue !== undefined && (

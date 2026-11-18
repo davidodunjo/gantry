@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 
 const docsDirectory = "public/components";
 const sourceBlockPattern =
-    /(## Source\r?\n\r?\n`(components\/ui\/[\w-]+\.tsx)`\r?\n\r?\n```tsx\r?\n)[\s\S]*?(\r?\n```)/;
+    /(## Source\r?\n\r?\n`(components\/ui\/[\w-]+\.tsx?)`\r?\n\r?\n```tsx\r?\n)[\s\S]*?(\r?\n```)/;
 
 // With --check, nothing is written and the script fails if any spec is out of date.
 // The build runs it this way, so a spec cannot ship with stale source.

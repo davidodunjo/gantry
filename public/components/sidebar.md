@@ -740,8 +740,7 @@ const sidebarMenuButtonVariants = cva(
         variants: {
             variant: {
                 default: "",
-                outline:
-                    "bg-card shadow-xs ring-1 ring-border ring-inset hover:bg-card-hover",
+                outline: "bg-card shadow-xs ring-1 ring-border ring-inset hover:bg-card-hover",
             },
             size: {
                 default: "h-9",
