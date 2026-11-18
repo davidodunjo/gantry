@@ -3,8 +3,7 @@ import { cn } from "cn";
 import { LayoutGroup, motion } from "motion/react";
 import { type ComponentProps, useId } from "react";
 import { Button } from "@/components/ui/button";
-
-const currentTransition = { type: "spring", bounce: 0.15, duration: 0.35 } as const;
+import { transitions } from "@/design/motion";
 
 function Pagination({ className, children, ...props }: ComponentProps<"nav">) {
     const layoutId = useId();
@@ -75,7 +74,7 @@ function PaginationLink({
                 <motion.span
                     aria-hidden="true"
                     layoutId="pagination-current"
-                    transition={currentTransition}
+                    transition={transitions.select}
                     className="absolute inset-0 -z-10 rounded-[inherit] bg-accent"
                 />
             )}

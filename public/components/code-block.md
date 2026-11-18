@@ -317,9 +317,10 @@ import { cn } from "cn";
 import { AnimatePresence, motion } from "motion/react";
 import { type ComponentProps, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { transitions } from "@/design/motion";
 
 const codeBlockVariants = cva(
-    "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-card text-[13px] ring-1 transition-[box-shadow] duration-100 ease-linear ring-inset has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring data-[size=md]:text-sm",
+    "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-card text-[13px] ring-1 transition-[box-shadow] duration-feedback ease-feedback ring-inset has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring data-[size=md]:text-sm",
     {
         variants: {
             variant: {
@@ -381,7 +382,7 @@ function CodeBlockActions({ className, ...props }: ComponentProps<"div">) {
         <div
             data-slot="code-block-actions"
             className={cn(
-                "-my-1.5 ms-auto -me-2 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:duration-100 [[data-slot=code-block]>&]:ease-linear [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 [[data-slot=code-block]>&]:pointer-coarse:opacity-100",
+                "-my-1.5 ms-auto -me-2 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:duration-feedback [[data-slot=code-block]>&]:ease-feedback [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 [[data-slot=code-block]>&]:pointer-coarse:opacity-100",
                 className,
             )}
             {...props}
@@ -427,7 +428,7 @@ function CodeBlockCopyButton({
                         initial={{ opacity: 0, scale: 0.7 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.7 }}
-                        transition={{ duration: 0.12 }}
+                        transition={transitions.swap}
                     >
                         {isCopied ? <Check /> : <Copy01 />}
                     </motion.span>

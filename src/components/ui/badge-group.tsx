@@ -8,14 +8,14 @@ const dotClassName =
     "size-2 shrink-0 rounded-full bg-foreground/55 outline-3 -outline-offset-1 outline-secondary";
 
 const badgeGroupVariants = cva(
-    "group/badge-group inline-flex w-fit items-center py-1 font-medium whitespace-nowrap ring-1 transition-[background-color] duration-100 ease-linear ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>[data-icon=inline-end]]:ms-1 [&>svg]:pointer-events-none [&>svg]:size-4 [&>svg]:shrink-0",
+    "group/badge-group inline-flex w-fit items-center py-1 font-medium whitespace-nowrap ring-1 transition-[background-color] duration-feedback ease-feedback ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>[data-icon=inline-end]]:ms-1 [&>svg]:pointer-events-none [&>svg]:size-4 [&>svg]:shrink-0",
     {
         variants: {
             variant: {
                 default:
-                    "rounded-full bg-secondary text-foreground/80 ring-border [a]:hover:bg-[color-mix(in_srgb,var(--secondary),var(--foreground)_6%)] [&>svg]:text-muted-foreground",
+                    "rounded-full bg-secondary text-foreground/80 ring-border [a]:hover:bg-secondary-hover [&>svg]:text-muted-foreground",
                 outline:
-                    "rounded-[10px] bg-card text-foreground/80 shadow-xs ring-input [a]:hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)] [&>svg]:text-muted-foreground",
+                    "rounded-[10px] bg-card text-foreground/80 shadow-xs ring-input [a]:hover:bg-card-hover [&>svg]:text-muted-foreground",
                 destructive:
                     "rounded-full bg-destructive/10 text-destructive ring-destructive/20 dark:bg-destructive/20 [a]:hover:bg-destructive/20",
             },

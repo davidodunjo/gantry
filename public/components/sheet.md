@@ -265,7 +265,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
         <SheetPrimitive.Backdrop
             data-slot="sheet-overlay"
             className={cn(
-                "fixed inset-0 z-50 bg-neutral-950/70 backdrop-blur-[6px] transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] data-ending-style:opacity-0 data-starting-style:opacity-0",
+                "fixed inset-0 z-50 bg-scrim backdrop-blur-[6px] transition-opacity duration-slowest ease-sheet data-ending-style:opacity-0 data-starting-style:opacity-0",
                 className,
             )}
             {...props}
@@ -290,7 +290,7 @@ function SheetContent({
                 data-slot="sheet-content"
                 data-side={side}
                 className={cn(
-                    "fixed z-50 flex flex-col gap-6 overflow-y-auto bg-card text-sm text-card-foreground shadow-xl ring-1 ring-border transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] outline-none",
+                    "fixed z-50 flex flex-col gap-6 overflow-y-auto bg-card text-sm text-card-foreground shadow-xl ring-1 ring-border transition-transform duration-slowest ease-sheet outline-none",
                     "data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:w-[calc(100%-1.5rem)] data-[side=right]:max-w-100 data-[side=right]:data-ending-style:translate-x-full data-[side=right]:data-starting-style:translate-x-full",
                     "data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:w-[calc(100%-1.5rem)] data-[side=left]:max-w-100 data-[side=left]:data-ending-style:-translate-x-full data-[side=left]:data-starting-style:-translate-x-full",
                     "data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:max-h-[85dvh] data-[side=top]:data-ending-style:-translate-y-full data-[side=top]:data-starting-style:-translate-y-full",

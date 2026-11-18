@@ -161,9 +161,7 @@ Collapsible reads no design tokens.
 ```tsx
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible";
 import { type HTMLMotionProps, motion, useReducedMotion } from "motion/react";
-
-const panelTransition = { type: "spring", bounce: 0, duration: 0.35 } as const;
-const instantTransition = { duration: 0 } as const;
+import { transitions } from "@/design/motion";
 
 function Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {
     return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />;
@@ -193,7 +191,7 @@ function CollapsibleContent({ ...props }: CollapsiblePrimitive.Panel.Props) {
                     animate={
                         state.open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }
                     }
-                    transition={shouldReduceMotion ? instantTransition : panelTransition}
+                    transition={shouldReduceMotion ? transitions.instant : transitions.panel}
                 />
             )}
         />

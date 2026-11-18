@@ -3,8 +3,7 @@ import { cn } from "cn";
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps } from "react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-
-const chevronTransition = { type: "spring", bounce: 0, duration: 0.3 } as const;
+import { transitions } from "@/design/motion";
 
 function Trace({ className, ...props }: ComponentProps<"div">) {
     return (
@@ -29,7 +28,7 @@ function TraceLine({
             data-slot="trace-line"
             data-status={status}
             className={cn(
-                "flex w-fit max-w-full min-w-0 items-center gap-2 text-sm leading-5 font-medium text-muted-foreground transition-colors duration-100 ease-linear in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-50 data-[status=running]:*:data-[slot=trace-title]:shimmer",
+                "flex w-fit max-w-full min-w-0 items-center gap-2 text-sm leading-5 font-medium text-muted-foreground transition-colors duration-feedback ease-feedback in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-50 data-[status=running]:*:data-[slot=trace-title]:shimmer",
                 className,
             )}
             {...props}
@@ -105,19 +104,19 @@ function TraceCollapsibleTrigger({
         <CollapsibleTrigger
             data-slot="trace-collapsible-trigger"
             className={cn(
-                "group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-start text-muted-foreground transition-colors duration-100 ease-linear hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-[[data-status=error]]:text-destructive",
+                "group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-start text-muted-foreground transition-colors duration-feedback ease-feedback hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-[[data-status=error]]:text-destructive",
                 className,
             )}
             {...props}
             render={(triggerProps, state) => (
                 <button type="button" {...triggerProps}>
                     {triggerProps.children}
-                    <TraceIcon className="transition-colors duration-100 ease-linear group-hover/trace-collapsible-trigger:text-foreground/55 rtl:-scale-x-100">
+                    <TraceIcon className="transition-colors duration-feedback ease-feedback group-hover/trace-collapsible-trigger:text-foreground/55 rtl:-scale-x-100">
                         <motion.span
                             className="flex"
                             initial={false}
                             animate={{ rotate: state.open ? 90 : 0 }}
-                            transition={shouldReduceMotion ? { duration: 0 } : chevronTransition}
+                            transition={shouldReduceMotion ? transitions.instant : transitions.icon}
                         >
                             <ChevronRight />
                         </motion.span>

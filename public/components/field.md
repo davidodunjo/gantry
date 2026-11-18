@@ -246,6 +246,7 @@ import { type HTMLMotionProps, motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { transitions } from "@/design/motion";
 
 function FieldSet({ className, ...props }: ComponentProps<"fieldset">) {
     return (
@@ -340,7 +341,7 @@ function FieldLabel({ className, ...props }: ComponentProps<typeof Label>) {
         <Label
             data-slot="field-label"
             className={cn(
-                "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-xl has-[>[data-slot=field]]:ring-1 has-[>[data-slot=field]]:ring-border has-[>[data-slot=field]]:transition-shadow has-[>[data-slot=field]]:duration-100 has-[>[data-slot=field]]:ease-linear has-[>[data-slot=field]]:ring-inset has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:ring-input has-[>[data-slot=field]]:has-data-checked:ring-2 has-[>[data-slot=field]]:has-data-checked:ring-primary has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring *:data-[slot=field]:p-4",
+                "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-xl has-[>[data-slot=field]]:ring-1 has-[>[data-slot=field]]:ring-border has-[>[data-slot=field]]:transition-shadow has-[>[data-slot=field]]:duration-feedback has-[>[data-slot=field]]:ease-feedback has-[>[data-slot=field]]:ring-inset has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:ring-input has-[>[data-slot=field]]:has-data-checked:ring-2 has-[>[data-slot=field]]:has-data-checked:ring-primary has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring *:data-[slot=field]:p-4",
                 className,
             )}
             {...props}
@@ -430,7 +431,7 @@ function FieldError({
             className={cn("text-sm font-normal text-destructive", className)}
             initial={shouldReduceMotion ? false : { opacity: 0, y: -2 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
+            transition={transitions.reveal}
         >
             {content}
         </motion.div>

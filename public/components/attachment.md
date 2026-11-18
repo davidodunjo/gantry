@@ -268,7 +268,7 @@ import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 
 const attachmentVariants = cva(
-    "group/attachment relative flex max-w-full min-w-0 shrink-0 flex-wrap rounded-xl bg-card text-card-foreground shadow-xs ring-1 ring-border transition-[background-color,box-shadow] duration-100 ease-linear ring-inset has-[[data-slot=attachment-trigger]:focus-visible]:outline-2 has-[[data-slot=attachment-trigger]:focus-visible]:outline-offset-2 has-[[data-slot=attachment-trigger]:focus-visible]:outline-ring has-[>a,>button]:hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)] data-[state=error]:ring-2 data-[state=error]:ring-destructive/40 data-[state=idle]:shadow-none data-[state=idle]:ring-0 data-[state=idle]:outline-1 data-[state=idle]:-outline-offset-1 data-[state=idle]:outline-input data-[state=idle]:outline-dashed",
+    "group/attachment relative flex max-w-full min-w-0 shrink-0 flex-wrap rounded-xl bg-card text-card-foreground shadow-xs ring-1 ring-border transition-[background-color,box-shadow] duration-feedback ease-feedback ring-inset has-[[data-slot=attachment-trigger]:focus-visible]:outline-2 has-[[data-slot=attachment-trigger]:focus-visible]:outline-offset-2 has-[[data-slot=attachment-trigger]:focus-visible]:outline-ring has-[>a,>button]:hover:bg-card-hover data-[state=error]:ring-2 data-[state=error]:ring-destructive/40 data-[state=idle]:shadow-none data-[state=idle]:ring-0 data-[state=idle]:outline-1 data-[state=idle]:-outline-offset-1 data-[state=idle]:outline-input data-[state=idle]:outline-dashed",
     {
         variants: {
             size: {

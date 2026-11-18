@@ -336,11 +336,11 @@ import { listItemClassName, listLabelClassName } from "@/components/ui/list-item
 
 const menuItemClassName = cn(
     listItemClassName,
-    "group/dropdown-menu-item text-foreground/80 transition-colors duration-100 ease-linear data-highlighted:text-foreground data-inset:ps-7 [&_svg:not([class*='size-'])]:stroke-[2.25px]",
+    "group/dropdown-menu-item text-foreground/80 transition-colors duration-feedback ease-feedback data-highlighted:text-foreground data-inset:ps-7 [&_svg:not([class*='size-'])]:stroke-[2.25px]",
 );
 
 const menuPopupClassName =
-    "data-[side=bottom]:slide-in-from-top-0.5 data-[side=inline-end]:slide-in-from-left-0.5 data-[side=inline-start]:slide-in-from-right-0.5 data-[side=left]:slide-in-from-right-0.5 data-[side=right]:slide-in-from-left-0.5 data-[side=top]:slide-in-from-bottom-0.5 max-h-(--available-height) min-w-[max(--spacing(32),var(--anchor-width))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-150 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0";
+    "data-[side=bottom]:slide-in-from-top-0.5 data-[side=inline-end]:slide-in-from-left-0.5 data-[side=inline-start]:slide-in-from-right-0.5 data-[side=left]:slide-in-from-right-0.5 data-[side=right]:slide-in-from-left-0.5 data-[side=top]:slide-in-from-bottom-0.5 max-h-(--available-height) min-w-[max(--spacing(32),var(--anchor-width))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-quick data-open:ease-standard data-open:fade-in-0 data-closed:animate-out data-closed:duration-feedback data-closed:ease-leave data-closed:fade-out-0";
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
     return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;

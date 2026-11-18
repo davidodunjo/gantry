@@ -2,10 +2,7 @@ import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { MinusCircle, PlusCircle } from "@untitledui/icons";
 import { cn } from "cn";
 import { type HTMLMotionProps, motion, useReducedMotion } from "motion/react";
-
-const panelTransition = { type: "spring", bounce: 0, duration: 0.35 } as const;
-const iconTransition = { type: "spring", bounce: 0, duration: 0.3 } as const;
-const instantTransition = { duration: 0 } as const;
+import { transitions } from "@/design/motion";
 
 function Accordion({
     className,
@@ -34,7 +31,7 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
 
 function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.Trigger.Props) {
     const shouldReduceMotion = useReducedMotion();
-    const transition = shouldReduceMotion ? instantTransition : iconTransition;
+    const transition = shouldReduceMotion ? transitions.instant : transitions.icon;
 
     return (
         <AccordionPrimitive.Header className="flex">
@@ -51,7 +48,7 @@ function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.
                         <span
                             data-slot="accordion-trigger-icon"
                             aria-hidden="true"
-                            className="relative mt-px size-4 shrink-0 text-foreground/40 transition-colors duration-100 ease-linear group-hover/accordion-trigger:text-foreground/55 group-data-[size=lg]/accordion:size-6 group-data-[size=md]/accordion:size-5 [&_svg]:size-full"
+                            className="relative mt-px size-4 shrink-0 text-foreground/40 transition-colors duration-feedback ease-feedback group-hover/accordion-trigger:text-foreground/55 group-data-[size=lg]/accordion:size-6 group-data-[size=md]/accordion:size-5 [&_svg]:size-full"
                         >
                             <motion.span
                                 className="absolute inset-0"
@@ -105,7 +102,7 @@ function AccordionContent({ className, children, ...props }: AccordionPrimitive.
                     animate={
                         state.open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }
                     }
-                    transition={shouldReduceMotion ? instantTransition : panelTransition}
+                    transition={shouldReduceMotion ? transitions.instant : transitions.panel}
                 />
             )}
         >

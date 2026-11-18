@@ -31,14 +31,14 @@ function ItemSeparator({ className, ...props }: ComponentProps<typeof Separator>
 }
 
 const itemVariants = cva(
-    "group/item flex w-full flex-wrap items-center text-sm ring-1 transition-[background-color,box-shadow] duration-100 ease-linear ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "group/item flex w-full flex-wrap items-center text-sm ring-1 transition-[background-color,box-shadow] duration-feedback ease-feedback ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     {
         variants: {
             variant: {
                 default: "ring-transparent [a]:hover:bg-accent [button]:hover:bg-accent",
                 outline:
-                    "bg-card shadow-xs ring-border [a]:hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)] [button]:hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)]",
-                muted: "bg-secondary ring-transparent [a]:hover:bg-[color-mix(in_srgb,var(--secondary),var(--foreground)_6%)] [button]:hover:bg-[color-mix(in_srgb,var(--secondary),var(--foreground)_6%)]",
+                    "bg-card shadow-xs ring-border [a]:hover:bg-card-hover [button]:hover:bg-card-hover",
+                muted: "bg-secondary ring-transparent [a]:hover:bg-secondary-hover [button]:hover:bg-secondary-hover",
             },
             size: {
                 default: "gap-2.5 rounded-lg px-3 py-2",

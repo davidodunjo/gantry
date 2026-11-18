@@ -5,7 +5,7 @@ import { cn } from "cn";
 import type { ComponentProps } from "react";
 
 const markerVariants = cva(
-    "group/marker relative flex min-h-5 w-full items-center gap-2 text-start text-sm leading-5 font-medium text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-foreground/40 [&_svg:not([class*='size-'])]:size-4 [a]:rounded [a]:underline [a]:decoration-foreground/25 [a]:underline-offset-3 [a]:transition-[color,text-decoration-color] [a]:duration-100 [a]:ease-linear [a]:hover:text-foreground [a]:hover:decoration-foreground/50 [a]:focus-visible:outline-2 [a]:focus-visible:outline-offset-2 [a]:focus-visible:outline-ring",
+    "group/marker relative flex min-h-5 w-full items-center gap-2 text-start text-sm leading-5 font-medium text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-foreground/40 [&_svg:not([class*='size-'])]:size-4 [a]:rounded [a]:underline [a]:decoration-foreground/25 [a]:underline-offset-3 [a]:transition-[color,text-decoration-color] [a]:duration-feedback [a]:ease-feedback [a]:hover:text-foreground [a]:hover:decoration-foreground/50 [a]:focus-visible:outline-2 [a]:focus-visible:outline-offset-2 [a]:focus-visible:outline-ring",
     {
         variants: {
             variant: {
@@ -54,7 +54,7 @@ function MarkerContent({ className, ...props }: ComponentProps<"span">) {
         <span
             data-slot="marker-content"
             className={cn(
-                "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:rounded *:[a]:underline *:[a]:decoration-foreground/25 *:[a]:underline-offset-3 *:[a]:transition-[color,text-decoration-color] *:[a]:duration-100 *:[a]:ease-linear *:[a]:hover:text-foreground *:[a]:hover:decoration-foreground/50 *:[a]:focus-visible:outline-2 *:[a]:focus-visible:outline-offset-2 *:[a]:focus-visible:outline-ring",
+                "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:rounded *:[a]:underline *:[a]:decoration-foreground/25 *:[a]:underline-offset-3 *:[a]:transition-[color,text-decoration-color] *:[a]:duration-feedback *:[a]:ease-feedback *:[a]:hover:text-foreground *:[a]:hover:decoration-foreground/50 *:[a]:focus-visible:outline-2 *:[a]:focus-visible:outline-offset-2 *:[a]:focus-visible:outline-ring",
                 className,
             )}
             {...props}

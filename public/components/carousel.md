@@ -275,6 +275,7 @@ import {
     useState,
 } from "react";
 import { Button } from "@/components/ui/button";
+import { transitions } from "@/design/motion";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
@@ -533,7 +534,7 @@ function CarouselIndicators({ className, ...props }: ComponentProps<"div">) {
                             [isVertical ? "height" : "width"]: index === selectedIndex ? 20 : 8,
                             opacity: index === selectedIndex ? 1 : 0.2,
                         }}
-                        transition={{ type: "spring", bounce: 0.2, duration: 0.35 }}
+                        transition={transitions.snap}
                     />
                 </button>
             ))}

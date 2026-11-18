@@ -205,7 +205,7 @@ function Sidebar({
             <div
                 data-slot="sidebar-gap"
                 className={cn(
-                    "relative w-(--sidebar-width) bg-transparent transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180 motion-reduce:transition-none",
+                    "relative w-(--sidebar-width) bg-transparent transition-[width] duration-slow ease-enter group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180 motion-reduce:transition-none",
                     isInset
                         ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
                         : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
@@ -215,7 +215,7 @@ function Sidebar({
                 data-slot="sidebar-container"
                 data-side={side}
                 className={cn(
-                    "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] motion-reduce:transition-none md:flex",
+                    "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-slow ease-enter data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] motion-reduce:transition-none md:flex",
                     isInset
                         ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
                         : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-e group-data-[side=left]:border-sidebar-border group-data-[side=right]:border-s group-data-[side=right]:border-sidebar-border",
@@ -269,7 +269,7 @@ function SidebarRail({ className, ...props }: ComponentProps<"button">) {
             onClick={toggleSidebar}
             title="Toggle Sidebar"
             className={cn(
-                "absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
+                "absolute inset-y-0 z-20 hidden w-4 transition-all ease-feedback group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
                 "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
                 "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
                 "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar",
@@ -374,7 +374,7 @@ function SidebarGroupLabel({
         props: mergeProps<"div">(
             {
                 className: cn(
-                    "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground outline-hidden transition-[margin,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-4 [&>svg]:shrink-0",
+                    "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground outline-hidden transition-[margin,opacity] duration-slow ease-enter group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-4 [&>svg]:shrink-0",
                     className,
                 ),
             },
@@ -395,7 +395,7 @@ function SidebarGroupAction({
         props: mergeProps<"button">(
             {
                 className: cn(
-                    "absolute end-3 top-3.5 flex aspect-square w-5 cursor-pointer items-center justify-center rounded-md p-0 text-foreground/40 outline-hidden transition-colors duration-100 ease-linear group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-accent hover:text-foreground/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+                    "absolute end-3 top-3.5 flex aspect-square w-5 cursor-pointer items-center justify-center rounded-md p-0 text-foreground/40 outline-hidden transition-colors duration-feedback ease-feedback group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-accent hover:text-foreground/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
                     className,
                 ),
             },
@@ -440,13 +440,12 @@ function SidebarMenuItem({ className, ...props }: ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-    "peer/menu-button group/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm font-medium text-foreground/80 outline-hidden transition-[background-color,color,width,height,padding] duration-100 ease-linear group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:p-2! hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-accent data-active:bg-secondary data-active:text-foreground [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-foreground/40 [&_svg]:transition-colors [&_svg]:duration-100 [&_svg]:ease-linear hover:[&_svg]:text-foreground/55 data-active:[&_svg]:text-foreground/55 [&>span:last-child]:truncate",
+    "peer/menu-button group/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm font-medium text-foreground/80 outline-hidden transition-[background-color,color,width,height,padding] duration-feedback ease-feedback group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:p-2! hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-accent data-active:bg-secondary data-active:text-foreground [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-foreground/40 [&_svg]:transition-colors [&_svg]:duration-feedback [&_svg]:ease-feedback hover:[&_svg]:text-foreground/55 data-active:[&_svg]:text-foreground/55 [&>span:last-child]:truncate",
     {
         variants: {
             variant: {
                 default: "",
-                outline:
-                    "bg-card shadow-xs ring-1 ring-border ring-inset hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)]",
+                outline: "bg-card shadow-xs ring-1 ring-border ring-inset hover:bg-card-hover",
             },
             size: {
                 default: "h-9",
@@ -512,7 +511,7 @@ function SidebarMenuAction({
         props: mergeProps<"button">(
             {
                 className: cn(
-                    "absolute end-1.5 top-2 flex aspect-square w-5 cursor-pointer items-center justify-center rounded-md p-0 text-foreground/40 outline-hidden transition-[color,background-color,opacity] duration-100 ease-linear group-data-[collapsible=icon]:hidden peer-data-[size=lg]/menu-button:top-3.5 after:absolute after:-inset-2 hover:bg-accent hover:text-foreground/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+                    "absolute end-1.5 top-2 flex aspect-square w-5 cursor-pointer items-center justify-center rounded-md p-0 text-foreground/40 outline-hidden transition-[color,background-color,opacity] duration-feedback ease-feedback group-data-[collapsible=icon]:hidden peer-data-[size=lg]/menu-button:top-3.5 after:absolute after:-inset-2 hover:bg-accent hover:text-foreground/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
                     showOnHover &&
                         "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 aria-expanded:opacity-100 md:opacity-0",
                     className,
@@ -601,7 +600,7 @@ function SidebarMenuSubButton({
         props: mergeProps<"a">(
             {
                 className: cn(
-                    "flex h-8 min-w-0 -translate-x-px cursor-pointer items-center gap-2 overflow-hidden rounded-md px-2 text-sm font-normal text-muted-foreground outline-hidden transition-colors duration-100 ease-linear group-data-[collapsible=icon]:hidden hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:bg-secondary data-active:text-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-foreground/40",
+                    "flex h-8 min-w-0 -translate-x-px cursor-pointer items-center gap-2 overflow-hidden rounded-md px-2 text-sm font-normal text-muted-foreground outline-hidden transition-colors duration-feedback ease-feedback group-data-[collapsible=icon]:hidden hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:bg-secondary data-active:text-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-foreground/40",
                     className,
                 ),
             },

@@ -58,7 +58,7 @@ function CommandBlock({ componentNames }: CommandBlockProps) {
                 type="button"
                 aria-label={`${activeManager.runner}, switch to ${nextManager.name}`}
                 onClick={handleManagerSwitch}
-                className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-secondary ps-3.5 pe-2.5 font-mono text-[13px] text-foreground transition-colors duration-100 ease-linear hover:bg-[color-mix(in_srgb,var(--secondary),var(--foreground)_6%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-secondary ps-3.5 pe-2.5 font-mono text-[13px] text-foreground transition-colors duration-feedback ease-feedback hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
                 <motion.span
                     className="relative h-5 overflow-hidden"

@@ -2,8 +2,7 @@ import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { type HTMLMotionProps, motion } from "motion/react";
-
-const indicatorTransition = { type: "spring", bounce: 0.15, duration: 0.4 } as const;
+import { transitions } from "@/design/motion";
 
 function Tabs({ className, orientation = "horizontal", ...props }: TabsPrimitive.Root.Props) {
     return (
@@ -98,7 +97,7 @@ function TabsList({
                             {...(indicatorProps as HTMLMotionProps<"span">)}
                             initial={false}
                             animate={animate}
-                            transition={indicatorTransition}
+                            transition={transitions.indicator}
                         />
                     );
                 }}
@@ -112,7 +111,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         <TabsPrimitive.Tab
             data-slot="tabs-trigger"
             className={cn(
-                "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-100 ease-linear group-data-vertical/tabs:justify-start hover:text-foreground/80 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-active:text-foreground/80 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-foreground/40 [&_svg]:transition-colors [&_svg]:duration-100 [&_svg]:ease-linear hover:[&_svg]:text-foreground/55 data-active:[&_svg]:text-foreground/55 [&_svg:not([class*='size-'])]:size-4 [&>[data-slot=badge]]:-my-px",
+                "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-feedback ease-feedback group-data-vertical/tabs:justify-start hover:text-foreground/80 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-active:text-foreground/80 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-foreground/40 [&_svg]:transition-colors [&_svg]:duration-feedback [&_svg]:ease-feedback hover:[&_svg]:text-foreground/55 data-active:[&_svg]:text-foreground/55 [&_svg:not([class*='size-'])]:size-4 [&>[data-slot=badge]]:-my-px",
                 "group-data-[size=md]/tabs-list:gap-2 group-data-[size=md]/tabs-list:py-2.5 group-data-[size=md]/tabs-list:text-base group-data-[size=md]/tabs-list:[&_svg:not([class*='size-'])]:size-5",
                 "group-data-[variant=line]/tabs-list:rounded-none group-data-horizontal/tabs:group-data-[variant=line]/tabs-list:px-1 group-data-horizontal/tabs:group-data-[variant=line]/tabs-list:pt-0 group-data-horizontal/tabs:group-data-[variant=line]/tabs-list:pb-2.5 group-data-vertical/tabs:group-data-[variant=line]/tabs-list:py-0.5 group-data-vertical/tabs:group-data-[variant=line]/tabs-list:ps-3 group-data-vertical/tabs:group-data-[variant=line]/tabs-list:pe-3",
                 className,

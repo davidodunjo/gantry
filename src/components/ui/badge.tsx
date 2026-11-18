@@ -4,16 +4,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const badgeVariants = cva(
-    "group/badge inline-flex w-fit shrink-0 items-center justify-center overflow-hidden font-medium whitespace-nowrap ring-1 transition-[background-color,color,text-decoration-color] duration-100 ease-linear ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:stroke-[2.25px]",
+    "group/badge inline-flex w-fit shrink-0 items-center justify-center overflow-hidden font-medium whitespace-nowrap ring-1 transition-[background-color,color,text-decoration-color] duration-feedback ease-feedback ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:stroke-[2.25px]",
     {
         variants: {
             variant: {
                 default:
                     "bg-primary text-primary-foreground ring-transparent [a]:hover:bg-primary/90",
                 secondary:
-                    "bg-secondary text-foreground/80 ring-border [a]:hover:bg-[color-mix(in_srgb,var(--secondary),var(--foreground)_6%)]",
-                outline:
-                    "bg-card text-foreground/80 shadow-xs ring-input [a]:hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)]",
+                    "bg-secondary text-foreground/80 ring-border [a]:hover:bg-secondary-hover",
+                outline: "bg-card text-foreground/80 shadow-xs ring-input [a]:hover:bg-card-hover",
                 destructive:
                     "bg-destructive/10 text-destructive ring-destructive/20 dark:bg-destructive/20 [a]:hover:bg-destructive/20",
                 ghost: "text-foreground/70 ring-transparent hover:bg-accent",

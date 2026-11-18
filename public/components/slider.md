@@ -232,9 +232,7 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { cn } from "cn";
 import { type HTMLMotionProps, motion } from "motion/react";
 import type { CSSProperties } from "react";
-
-const glideTransition = { type: "spring", bounce: 0, duration: 0.4 } as const;
-const dragTransition = { duration: 0 } as const;
+import { transitions } from "@/design/motion";
 
 const positionKeys = ["insetInlineStart", "bottom", "width", "height"] as const;
 
@@ -299,7 +297,7 @@ function Slider({
                                     style={rest}
                                     initial={false}
                                     animate={position}
-                                    transition={state.dragging ? dragTransition : glideTransition}
+                                    transition={state.dragging ? transitions.instant : transitions.glide}
                                 />
                             );
                         }}
@@ -320,7 +318,7 @@ function Slider({
                                     style={rest}
                                     initial={false}
                                     animate={position}
-                                    transition={state.dragging ? dragTransition : glideTransition}
+                                    transition={state.dragging ? transitions.instant : transitions.glide}
                                 >
                                     {thumbProps.children}
                                     {valueLabel && thumbValue !== undefined && (

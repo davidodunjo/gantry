@@ -141,7 +141,7 @@ function CommandDialog({
 function CommandInput({ className, ...props }: AutocompletePrimitive.Input.Props) {
     return (
         <div data-slot="command-input-wrapper" className="p-2 pb-0">
-            <label className="flex h-9 items-center gap-2 rounded-lg bg-background px-2.5 ring-1 ring-input transition-shadow duration-100 ease-linear ring-inset focus-within:ring-2 focus-within:ring-ring">
+            <label className="flex h-9 items-center gap-2 rounded-lg bg-background px-2.5 ring-1 ring-input transition-shadow duration-feedback ease-feedback ring-inset focus-within:ring-2 focus-within:ring-ring">
                 <SearchLg className="size-4 shrink-0 text-foreground/40" />
                 <AutocompletePrimitive.Input
                     data-slot="command-input"

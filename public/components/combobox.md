@@ -352,13 +352,13 @@ function ComboboxTrigger({ className, children, ...props }: ComboboxPrimitive.Tr
         <ComboboxPrimitive.Trigger
             data-slot="combobox-trigger"
             className={cn(
-                "group/combobox-trigger flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-foreground/40 transition-colors duration-100 ease-linear hover:text-foreground/55 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none",
+                "group/combobox-trigger flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-foreground/40 transition-colors duration-feedback ease-feedback hover:text-foreground/55 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none",
                 className,
             )}
             {...props}
         >
             {children}
-            <ChevronDown className="size-4 stroke-[2.25px] transition-transform duration-150 ease-out group-data-popup-open/combobox-trigger:rotate-180" />
+            <ChevronDown className="size-4 stroke-[2.25px] transition-transform duration-quick ease-standard group-data-popup-open/combobox-trigger:rotate-180" />
         </ComboboxPrimitive.Trigger>
     );
 }
@@ -369,7 +369,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
             data-slot="combobox-clear"
             aria-label="Clear"
             className={cn(
-                "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-foreground/40 transition-colors duration-100 ease-linear hover:text-foreground/55 focus-visible:outline-2 focus-visible:outline-ring",
+                "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-foreground/40 transition-colors duration-feedback ease-feedback hover:text-foreground/55 focus-visible:outline-2 focus-visible:outline-ring",
                 className,
             )}
             {...props}
@@ -380,7 +380,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
 }
 
 const comboboxInputVariants = cva(
-    "flex w-full min-w-0 items-center gap-2 rounded-lg bg-card text-foreground shadow-xs ring-1 ring-input transition-shadow duration-100 ease-linear ring-inset focus-within:ring-2 focus-within:ring-ring has-disabled:cursor-not-allowed has-disabled:bg-secondary has-disabled:text-muted-foreground has-aria-invalid:ring-destructive/40 has-aria-invalid:focus-within:ring-destructive [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg]:text-foreground/40",
+    "flex w-full min-w-0 items-center gap-2 rounded-lg bg-card text-foreground shadow-xs ring-1 ring-input transition-shadow duration-feedback ease-feedback ring-inset focus-within:ring-2 focus-within:ring-ring has-disabled:cursor-not-allowed has-disabled:bg-secondary has-disabled:text-muted-foreground has-aria-invalid:ring-destructive/40 has-aria-invalid:focus-within:ring-destructive [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg]:text-foreground/40",
     {
         variants: {
             size: {
@@ -453,7 +453,7 @@ function ComboboxContent({
                     data-slot="combobox-content"
                     data-list-size={size}
                     className={cn(
-                        "group/combobox-content data-[side=bottom]:slide-in-from-top-0.5 data-[side=top]:slide-in-from-bottom-0.5 relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-150 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0",
+                        "group/combobox-content data-[side=bottom]:slide-in-from-top-0.5 data-[side=top]:slide-in-from-bottom-0.5 relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-quick data-open:ease-standard data-open:fade-in-0 data-closed:animate-out data-closed:duration-feedback data-closed:ease-leave data-closed:fade-out-0",
                         className,
                     )}
                     {...props}
@@ -552,7 +552,7 @@ function ComboboxChips({
         <ComboboxPrimitive.Chips
             data-slot="combobox-chips"
             className={cn(
-                "flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-lg bg-card px-2 py-1.5 text-sm shadow-xs ring-1 ring-input transition-shadow duration-100 ease-linear ring-inset focus-within:ring-2 focus-within:ring-ring has-aria-invalid:ring-destructive/40",
+                "flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-lg bg-card px-2 py-1.5 text-sm shadow-xs ring-1 ring-input transition-shadow duration-feedback ease-feedback ring-inset focus-within:ring-2 focus-within:ring-ring has-aria-invalid:ring-destructive/40",
                 className,
             )}
             {...props}
@@ -580,7 +580,7 @@ function ComboboxChip({
                 <ComboboxPrimitive.ChipRemove
                     data-slot="combobox-chip-remove"
                     aria-label="Remove"
-                    className="flex size-4 cursor-pointer items-center justify-center rounded-sm text-foreground/40 transition-colors duration-100 ease-linear hover:text-foreground/55"
+                    className="flex size-4 cursor-pointer items-center justify-center rounded-sm text-foreground/40 transition-colors duration-feedback ease-feedback hover:text-foreground/55"
                 >
                     <XClose className="size-3 stroke-[2.5px]" />
                 </ComboboxPrimitive.ChipRemove>

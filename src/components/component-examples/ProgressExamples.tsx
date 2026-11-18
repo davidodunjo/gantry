@@ -65,7 +65,7 @@ function ProgressExamples() {
                                 <li key={onboardingStep}>
                                     <button
                                         type="button"
-                                        className="w-full cursor-pointer rounded-md px-2 py-1.5 text-start text-sm transition-colors duration-100 ease-linear hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                        className="w-full cursor-pointer rounded-md px-2 py-1.5 text-start text-sm transition-colors duration-feedback ease-feedback hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                         onClick={() => setCompletedSteps(stepIndex + 1)}
                                     >
                                         <span

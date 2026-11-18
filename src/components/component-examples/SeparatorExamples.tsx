@@ -60,7 +60,7 @@ function SeparatorExamples() {
                                 {linkIndex > 0 && <Separator orientation="vertical" />}
                                 <a
                                     href={`#${footerLink}`}
-                                    className="transition-colors duration-100 ease-linear hover:text-foreground"
+                                    className="transition-colors duration-feedback ease-feedback hover:text-foreground"
                                 >
                                     {footerLink}
                                 </a>

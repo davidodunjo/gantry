@@ -251,7 +251,7 @@ function BreadcrumbLink({ className, render, ...props }: useRender.ComponentProp
         props: mergeProps<"a">(
             {
                 className: cn(
-                    "inline-flex items-center gap-1 rounded-md font-medium transition-colors duration-100 ease-linear hover:text-foreground/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-5 [&_svg]:shrink-0",
+                    "inline-flex items-center gap-1 rounded-md font-medium transition-colors duration-feedback ease-feedback hover:text-foreground/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-5 [&_svg]:shrink-0",
                     className,
                 ),
             },

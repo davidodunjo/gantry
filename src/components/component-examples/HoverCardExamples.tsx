@@ -9,7 +9,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/h
 import { sampleTeam } from "@/configs/sampleTeam";
 
 const mentionClassName =
-    "cursor-pointer rounded font-medium text-foreground underline decoration-border underline-offset-4 transition-colors duration-100 ease-linear hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+    "cursor-pointer rounded font-medium text-foreground underline decoration-border underline-offset-4 transition-colors duration-feedback ease-feedback hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function HoverCardExamples() {
     return (

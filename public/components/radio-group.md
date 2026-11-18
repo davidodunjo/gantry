@@ -279,7 +279,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const radioGroupItemVariants = cva(
-    "group/radio-group-item peer relative grid shrink-0 cursor-pointer place-content-center rounded-full bg-card ring-1 ring-input transition-[background-color,box-shadow] duration-100 ease-linear ring-inset after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:ring-destructive/40 data-checked:bg-primary data-checked:ring-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:data-unchecked:bg-secondary",
+    "group/radio-group-item peer relative grid shrink-0 cursor-pointer place-content-center rounded-full bg-card ring-1 ring-input transition-[background-color,box-shadow] duration-feedback ease-feedback ring-inset after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:ring-destructive/40 data-checked:bg-primary data-checked:ring-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:data-unchecked:bg-secondary",
     {
         variants: {
             size: {
@@ -320,7 +320,7 @@ function RadioGroupItem({
                 className="grid place-content-center"
                 keepMounted
             >
-                <span className="size-1.5 scale-75 rounded-full bg-primary-foreground opacity-0 transition-[opacity,scale] duration-100 ease-linear group-data-[size=md]/radio-group-item:size-2 group-data-checked/radio-group-item:scale-100 group-data-checked/radio-group-item:opacity-100" />
+                <span className="size-1.5 scale-75 rounded-full bg-primary-foreground opacity-0 transition-[opacity,scale] duration-feedback ease-feedback group-data-[size=md]/radio-group-item:size-2 group-data-checked/radio-group-item:scale-100 group-data-checked/radio-group-item:opacity-100" />
             </RadioPrimitive.Indicator>
         </RadioPrimitive.Root>
     );

@@ -32,7 +32,7 @@ function RadioGroupExamples() {
                         {billingPlans.map((billingPlan) => (
                             <label
                                 key={billingPlan.value}
-                                className="flex cursor-pointer items-center gap-3 rounded-xl p-4 ring-1 ring-border transition-[box-shadow,background-color] duration-100 ease-linear ring-inset has-data-checked:bg-accent has-data-checked:ring-2 has-data-checked:ring-primary"
+                                className="flex cursor-pointer items-center gap-3 rounded-xl p-4 ring-1 ring-border transition-[box-shadow,background-color] duration-feedback ease-feedback ring-inset has-data-checked:bg-accent has-data-checked:ring-2 has-data-checked:ring-primary"
                             >
                                 <RadioGroupItem value={billingPlan.value} />
                                 <span className="min-w-0 flex-1">

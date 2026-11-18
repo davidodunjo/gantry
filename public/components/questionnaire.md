@@ -439,7 +439,7 @@ function QuestionnaireChoice({
         <QuestionnairePrimitive.Choice
             data-slot="questionnaire-choice"
             className={cn(
-                "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-xl bg-card px-4 py-3 text-start text-sm text-foreground ring-1 ring-border transition-[background-color,box-shadow] duration-100 ease-linear select-none ring-inset hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_3%)] has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-invalid:ring-destructive/40 data-checked:ring-2 data-checked:ring-primary data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
+                "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-xl bg-card px-4 py-3 text-start text-sm text-foreground ring-1 ring-border transition-[background-color,box-shadow] duration-feedback ease-feedback select-none ring-inset hover:bg-card-subtle has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-invalid:ring-destructive/40 data-checked:ring-2 data-checked:ring-primary data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
                 className,
             )}
             {...props}
@@ -451,11 +451,11 @@ function QuestionnaireChoice({
             <span
                 aria-hidden="true"
                 data-slot="questionnaire-choice-indicator"
-                className="pointer-events-none relative mt-0.5 grid size-4 shrink-0 place-content-center rounded-[4px] bg-card text-primary-foreground ring-1 ring-input transition-[background-color,box-shadow] duration-100 ease-linear ring-inset group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:ring-primary"
+                className="pointer-events-none relative mt-0.5 grid size-4 shrink-0 place-content-center rounded-[4px] bg-card text-primary-foreground ring-1 ring-input transition-[background-color,box-shadow] duration-feedback ease-feedback ring-inset group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:ring-primary"
             >
                 <span
                     data-slot="questionnaire-choice-indicator-dot"
-                    className="size-1.5 scale-75 rounded-full bg-primary-foreground opacity-0 transition-[opacity,scale] duration-100 ease-linear group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:scale-100 group-data-checked/questionnaire-choice:opacity-100"
+                    className="size-1.5 scale-75 rounded-full bg-primary-foreground opacity-0 transition-[opacity,scale] duration-feedback ease-feedback group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:scale-100 group-data-checked/questionnaire-choice:opacity-100"
                 />
                 <Check
                     data-slot="questionnaire-choice-indicator-check"
@@ -495,7 +495,7 @@ function QuestionnaireInput({
             <QuestionnairePrimitive.Input
                 data-slot="questionnaire-input"
                 className={cn(
-                    "h-11 w-full min-w-0 rounded-xl bg-card px-4 text-sm text-foreground shadow-xs ring-1 ring-input transition-shadow duration-100 ease-linear outline-none ring-inset placeholder:font-normal placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground aria-invalid:ring-destructive/40 data-filled:ring-2 data-filled:ring-primary",
+                    "h-11 w-full min-w-0 rounded-xl bg-card px-4 text-sm text-foreground shadow-xs ring-1 ring-input transition-shadow duration-feedback ease-feedback outline-none ring-inset placeholder:font-normal placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground aria-invalid:ring-destructive/40 data-filled:ring-2 data-filled:ring-primary",
                     className,
                 )}
                 {...props}

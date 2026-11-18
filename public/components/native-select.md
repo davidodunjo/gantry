@@ -208,7 +208,7 @@ import { cn } from "cn";
 import type { ComponentProps } from "react";
 
 const nativeSelectVariants = cva(
-    "w-full min-w-0 cursor-pointer appearance-none rounded-lg bg-card font-medium text-foreground shadow-xs ring-1 ring-input transition-shadow duration-100 ease-linear outline-none select-none ring-inset focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground aria-invalid:ring-destructive/40 aria-invalid:focus-visible:ring-destructive",
+    "w-full min-w-0 cursor-pointer appearance-none rounded-lg bg-card font-medium text-foreground shadow-xs ring-1 ring-input transition-shadow duration-feedback ease-feedback outline-none select-none ring-inset focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground aria-invalid:ring-destructive/40 aria-invalid:focus-visible:ring-destructive",
     {
         variants: {
             size: {

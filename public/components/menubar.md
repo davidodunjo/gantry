@@ -231,7 +231,7 @@ function MenubarTrigger({ className, ...props }: ComponentProps<typeof DropdownM
         <DropdownMenuTrigger
             data-slot="menubar-trigger"
             className={cn(
-                "flex h-8 cursor-pointer items-center rounded-md px-2.5 text-sm font-medium text-foreground/80 transition-colors duration-100 ease-linear select-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-popup-open:bg-accent data-popup-open:text-foreground",
+                "flex h-8 cursor-pointer items-center rounded-md px-2.5 text-sm font-medium text-foreground/80 transition-colors duration-feedback ease-feedback select-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-popup-open:bg-accent data-popup-open:text-foreground",
                 className,
             )}
             {...props}

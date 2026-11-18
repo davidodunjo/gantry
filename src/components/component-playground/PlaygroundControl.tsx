@@ -38,7 +38,7 @@ function PlaygroundControl<Option extends string>({
                         type="button"
                         aria-pressed={value === option}
                         onClick={() => onChange(option)}
-                        className="relative h-9 flex-auto cursor-pointer rounded-[10px] px-3 text-[13px] whitespace-nowrap text-muted-foreground transition-[color,scale] duration-100 ease-linear hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] aria-pressed:text-foreground sm:h-8"
+                        className="relative h-9 flex-auto cursor-pointer rounded-[10px] px-3 text-[13px] whitespace-nowrap text-muted-foreground transition-[color,scale] duration-feedback ease-feedback hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-press aria-pressed:text-foreground sm:h-8"
                     >
                         {value === option && (
                             <motion.span

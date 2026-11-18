@@ -380,7 +380,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
 }
 
 const selectTriggerVariants = cva(
-    "group/select-trigger flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg bg-card font-medium text-foreground shadow-xs ring-1 ring-input transition-shadow duration-100 ease-linear outline-none select-none ring-inset focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground aria-invalid:ring-destructive/40 aria-invalid:focus-visible:ring-destructive data-placeholder:font-normal data-placeholder:text-muted-foreground data-popup-open:ring-2 data-popup-open:ring-ring [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "group/select-trigger flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg bg-card font-medium text-foreground shadow-xs ring-1 ring-input transition-shadow duration-feedback ease-feedback outline-none select-none ring-inset focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground aria-invalid:ring-destructive/40 aria-invalid:focus-visible:ring-destructive data-placeholder:font-normal data-placeholder:text-muted-foreground data-popup-open:ring-2 data-popup-open:ring-ring [&_svg]:pointer-events-none [&_svg]:shrink-0",
     {
         variants: {
             size: {
@@ -410,7 +410,7 @@ function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigge
                 render={
                     <ChevronDown
                         className={cn(
-                            "text-foreground/40 transition-transform duration-150 ease-out group-data-popup-open/select-trigger:rotate-180",
+                            "text-foreground/40 transition-transform duration-quick ease-standard group-data-popup-open/select-trigger:rotate-180",
                             size === "lg" ? "size-5" : "size-4 stroke-[2.25px]",
                         )}
                     />
@@ -450,7 +450,7 @@ function SelectContent({
                     data-slot="select-content"
                     data-list-size={size}
                     className={cn(
-                        "data-[side=bottom]:slide-in-from-top-0.5 data-[side=top]:slide-in-from-bottom-0.5 relative max-h-[min(var(--available-height),--spacing(64))] w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-150 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0",
+                        "data-[side=bottom]:slide-in-from-top-0.5 data-[side=top]:slide-in-from-bottom-0.5 relative max-h-[min(var(--available-height),--spacing(64))] w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border outline-none data-open:animate-in data-open:duration-quick data-open:ease-standard data-open:fade-in-0 data-closed:animate-out data-closed:duration-feedback data-closed:ease-leave data-closed:fade-out-0",
                         className,
                     )}
                     {...props}

@@ -2,8 +2,7 @@ import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import { cn } from "cn";
 import { type HTMLMotionProps, motion } from "motion/react";
 import { createContext, useContext } from "react";
-
-const fillTransition = { type: "spring", bounce: 0, duration: 0.5 } as const;
+import { transitions } from "@/design/motion";
 
 const ProgressPercentContext = createContext<number | null>(null);
 
@@ -60,7 +59,7 @@ function ProgressIndicator({ className, ...props }: ProgressPrimitive.Indicator.
                     style={{ ...style, width: "100%" }}
                     initial={false}
                     animate={{ x: `${Number.parseFloat(String(style?.width ?? 0)) - 100}%` }}
-                    transition={fillTransition}
+                    transition={transitions.fill}
                 />
             )}
             {...props}
@@ -103,7 +102,7 @@ function ProgressValue({
                     <motion.span
                         initial={false}
                         animate={{ insetInlineStart: `${percent ?? 0}%` }}
-                        transition={fillTransition}
+                        transition={transitions.fill}
                     />
                 ) : undefined
             }

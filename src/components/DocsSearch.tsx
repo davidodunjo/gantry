@@ -46,7 +46,7 @@ function DocsSearch() {
             <button
                 type="button"
                 onClick={() => setIsOpen(true)}
-                className="flex h-8 cursor-pointer items-center gap-2 rounded-full bg-accent ps-2.5 pe-1 text-sm text-muted-foreground transition-colors duration-100 ease-linear hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring max-sm:pe-2.5"
+                className="flex h-8 cursor-pointer items-center gap-2 rounded-full bg-accent ps-2.5 pe-1 text-sm text-muted-foreground transition-colors duration-feedback ease-feedback hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring max-sm:pe-2.5"
             >
                 <SearchLg className="size-3.5" />
                 <span className="max-sm:sr-only">Search</span>

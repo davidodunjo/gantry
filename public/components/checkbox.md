@@ -267,7 +267,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const checkboxVariants = cva(
-    "group/checkbox peer relative grid shrink-0 cursor-pointer place-content-center bg-card text-primary-foreground ring-1 ring-input transition-[background-color,box-shadow] duration-100 ease-linear ring-inset after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:ring-destructive/40 data-indeterminate:bg-primary data-indeterminate:ring-primary data-checked:bg-primary data-checked:ring-primary data-disabled:cursor-not-allowed data-disabled:bg-secondary data-disabled:opacity-50 data-disabled:data-indeterminate:bg-primary data-disabled:data-checked:bg-primary",
+    "group/checkbox peer relative grid shrink-0 cursor-pointer place-content-center bg-card text-primary-foreground ring-1 ring-input transition-[background-color,box-shadow] duration-feedback ease-feedback ring-inset after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:ring-destructive/40 data-indeterminate:bg-primary data-indeterminate:ring-primary data-checked:bg-primary data-checked:ring-primary data-disabled:cursor-not-allowed data-disabled:bg-secondary data-disabled:opacity-50 data-disabled:data-indeterminate:bg-primary data-disabled:data-checked:bg-primary",
     {
         variants: {
             size: {

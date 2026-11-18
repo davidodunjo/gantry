@@ -16,9 +16,9 @@ function DocsNavigation({ onNavigate }: DocsNavigationProps) {
             </Link>
 
             <Collapsible defaultOpen className="mt-6">
-                <CollapsibleTrigger className="group/section mb-1.5 flex cursor-pointer items-center gap-0.5 rounded-sm text-sm tracking-[-0.01em] text-muted-foreground/70 transition-colors duration-100 ease-linear hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <CollapsibleTrigger className="group/section mb-1.5 flex cursor-pointer items-center gap-0.5 rounded-sm text-sm tracking-[-0.01em] text-muted-foreground/70 transition-colors duration-feedback ease-feedback hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                     Components
-                    <ChevronRight className="size-3.5 stroke-[2.25px] opacity-0 transition-[opacity,rotate] duration-150 ease-out group-hover/section:opacity-100 group-focus-visible/section:opacity-100 group-data-panel-open/section:rotate-90 pointer-coarse:opacity-100" />
+                    <ChevronRight className="size-3.5 stroke-[2.25px] opacity-0 transition-[opacity,rotate] duration-quick ease-standard group-hover/section:opacity-100 group-focus-visible/section:opacity-100 group-data-panel-open/section:rotate-90 pointer-coarse:opacity-100" />
                 </CollapsibleTrigger>
 
                 <CollapsibleContent>

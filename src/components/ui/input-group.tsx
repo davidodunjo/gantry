@@ -19,7 +19,7 @@ function InputGroup({
             data-size={size}
             role="group"
             className={cn(
-                "group/input-group relative flex w-full min-w-0 items-center rounded-lg bg-card shadow-xs ring-1 ring-input transition-shadow duration-100 ease-linear ring-inset has-disabled:bg-secondary has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]:focus-visible]:ring-destructive has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col has-[>[data-align=inline-end]]:[&>input]:pe-2 has-[>[data-align=inline-start]]:[&>input]:ps-2",
+                "group/input-group relative flex w-full min-w-0 items-center rounded-lg bg-card shadow-xs ring-1 ring-input transition-shadow duration-feedback ease-feedback ring-inset has-disabled:bg-secondary has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]:focus-visible]:ring-destructive has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col has-[>[data-align=inline-end]]:[&>input]:pe-2 has-[>[data-align=inline-start]]:[&>input]:ps-2",
                 className,
             )}
             {...props}

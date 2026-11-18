@@ -322,7 +322,7 @@ function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props)
         <AvatarPrimitive.Fallback
             data-slot="avatar-fallback"
             className={cn(
-                "flex size-full items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--card),var(--foreground)_5%)] text-xs font-medium text-muted-foreground group-data-[size=2xl]/avatar:text-xl group-data-[size=3xl]/avatar:text-2xl group-data-[size=lg]/avatar:text-base group-data-[size=md]/avatar:text-sm group-data-[size=xl]/avatar:text-lg [&>svg]:size-4 [&>svg]:text-foreground/40 group-data-[size=2xl]/avatar:[&>svg]:size-8 group-data-[size=3xl]/avatar:[&>svg]:size-8 group-data-[size=lg]/avatar:[&>svg]:size-6 group-data-[size=md]/avatar:[&>svg]:size-5 group-data-[size=xl]/avatar:[&>svg]:size-7",
+                "flex size-full items-center justify-center rounded-full bg-card-hover text-xs font-medium text-muted-foreground group-data-[size=2xl]/avatar:text-xl group-data-[size=3xl]/avatar:text-2xl group-data-[size=lg]/avatar:text-base group-data-[size=md]/avatar:text-sm group-data-[size=xl]/avatar:text-lg [&>svg]:size-4 [&>svg]:text-foreground/40 group-data-[size=2xl]/avatar:[&>svg]:size-8 group-data-[size=3xl]/avatar:[&>svg]:size-8 group-data-[size=lg]/avatar:[&>svg]:size-6 group-data-[size=md]/avatar:[&>svg]:size-5 group-data-[size=xl]/avatar:[&>svg]:size-7",
                 className,
             )}
             {...props}
@@ -362,7 +362,7 @@ function AvatarGroupCount({ className, ...props }: ComponentProps<"div">) {
         <div
             data-slot="avatar-group-count"
             className={cn(
-                "relative flex size-6 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--card),var(--foreground)_5%)] text-xs font-medium text-muted-foreground ring-[1.5px] ring-card group-has-data-[size=2xl]/avatar-group:size-14 group-has-data-[size=2xl]/avatar-group:text-xl group-has-data-[size=3xl]/avatar-group:size-16 group-has-data-[size=3xl]/avatar-group:text-2xl group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=lg]/avatar-group:text-base group-has-data-[size=md]/avatar-group:size-8 group-has-data-[size=md]/avatar-group:text-sm group-has-data-[size=xl]/avatar-group:size-12 group-has-data-[size=xl]/avatar-group:text-lg [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-6 group-has-data-[size=md]/avatar-group:[&>svg]:size-5",
+                "relative flex size-6 shrink-0 items-center justify-center rounded-full bg-card-hover text-xs font-medium text-muted-foreground ring-[1.5px] ring-card group-has-data-[size=2xl]/avatar-group:size-14 group-has-data-[size=2xl]/avatar-group:text-xl group-has-data-[size=3xl]/avatar-group:size-16 group-has-data-[size=3xl]/avatar-group:text-2xl group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=lg]/avatar-group:text-base group-has-data-[size=md]/avatar-group:size-8 group-has-data-[size=md]/avatar-group:text-sm group-has-data-[size=xl]/avatar-group:size-12 group-has-data-[size=xl]/avatar-group:text-lg [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-6 group-has-data-[size=md]/avatar-group:[&>svg]:size-5",
                 className,
             )}
             {...props}

@@ -50,7 +50,7 @@ const triggerCode = {
 };
 
 const chevronClassName =
-    "transition-transform duration-150 ease-out group-aria-expanded/button:rotate-180";
+    "transition-transform duration-quick ease-standard group-aria-expanded/button:rotate-180";
 
 export const Route = createFileRoute("/_docs/components/dropdown-menu")({
     component: DropdownMenuPage,

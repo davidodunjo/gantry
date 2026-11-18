@@ -244,8 +244,7 @@ import { cn } from "cn";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { type CSSProperties, createContext, useContext, useId } from "react";
 import { toggleVariants } from "@/components/ui/toggle";
-
-const selectionTransition = { type: "spring", bounce: 0.15, duration: 0.35 } as const;
+import { transitions } from "@/design/motion";
 
 type ToggleGroupContextValue = VariantProps<typeof toggleVariants> & {
     spacing: number;
@@ -316,7 +315,7 @@ function ToggleGroupItem({
             data-spacing={context.spacing}
             className={cn(
                 toggleVariants({ variant: itemVariant, size: itemSize }),
-                "group-data-[spacing=0]/toggle-group:bg-transparent! group-data-[spacing=0]/toggle-group:hover:not-data-pressed:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)]!",
+                "group-data-[spacing=0]/toggle-group:bg-transparent! group-data-[spacing=0]/toggle-group:hover:not-data-pressed:bg-wash-hover!",
                 "group-data-horizontal/toggle-group:data-[spacing=0]:not-first:-ms-px group-data-horizontal/toggle-group:data-[spacing=0]:not-first:rounded-s-none group-data-horizontal/toggle-group:data-[spacing=0]:not-last:rounded-e-none",
                 "group-data-vertical/toggle-group:data-[spacing=0]:not-first:-mt-px group-data-vertical/toggle-group:data-[spacing=0]:not-first:rounded-t-none group-data-vertical/toggle-group:data-[spacing=0]:not-last:rounded-b-none",
                 className,
@@ -333,8 +332,8 @@ function ToggleGroupItem({
                                 initial={context.multiple ? { opacity: 0 } : false}
                                 animate={{ opacity: 1 }}
                                 exit={context.multiple ? { opacity: 0 } : undefined}
-                                transition={selectionTransition}
-                                className="absolute inset-0 -z-10 rounded-[inherit] bg-[color-mix(in_srgb,var(--card),var(--foreground)_6%)] group-data-[variant=default]/toggle-group:bg-accent"
+                                transition={transitions.select}
+                                className="absolute inset-0 -z-10 rounded-[inherit] bg-card-active group-data-[variant=default]/toggle-group:bg-accent"
                             />
                         )}
                     </AnimatePresence>

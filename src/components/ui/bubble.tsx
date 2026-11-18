@@ -22,11 +22,11 @@ const bubbleVariants = cva(
                 default:
                     "*:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground *:data-[slot=bubble-content]:ring-transparent [&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/90",
                 secondary:
-                    "*:data-[slot=bubble-content]:bg-secondary [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_srgb,var(--secondary),var(--foreground)_6%)]",
-                muted: "*:data-[slot=bubble-content]:bg-accent *:data-[slot=bubble-content]:ring-transparent [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_srgb,var(--accent),var(--foreground)_6%)]",
-                tinted: "*:data-[slot=bubble-content]:bg-[color-mix(in_srgb,var(--card),var(--foreground)_8%)] *:data-[slot=bubble-content]:ring-transparent [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_srgb,var(--card),var(--foreground)_12%)]",
+                    "*:data-[slot=bubble-content]:bg-secondary [&>[data-slot=bubble-content]:is(button,a):hover]:bg-secondary-hover",
+                muted: "*:data-[slot=bubble-content]:bg-accent *:data-[slot=bubble-content]:ring-transparent [&>[data-slot=bubble-content]:is(button,a):hover]:bg-accent-hover",
+                tinted: "*:data-[slot=bubble-content]:bg-card-tint *:data-[slot=bubble-content]:ring-transparent [&>[data-slot=bubble-content]:is(button,a):hover]:bg-card-tint-hover",
                 outline:
-                    "*:data-[slot=bubble-content]:bg-card [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)]",
+                    "*:data-[slot=bubble-content]:bg-card [&>[data-slot=bubble-content]:is(button,a):hover]:bg-card-hover",
                 ghost: "max-w-full *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:p-0 *:data-[slot=bubble-content]:ring-transparent",
                 destructive:
                     "*:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive *:data-[slot=bubble-content]:ring-destructive/20 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/15",
@@ -61,7 +61,7 @@ function BubbleContent({ className, render, ...props }: useRender.ComponentProps
         props: mergeProps<"div">(
             {
                 className: cn(
-                    "w-fit max-w-full min-w-0 overflow-hidden rounded-lg rounded-ss-none px-3 py-2 text-base leading-6 wrap-break-word text-foreground ring-1 ring-border transition-colors duration-100 ease-linear ring-inset group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-offset-2 [button,a]:focus-visible:outline-ring [[data-align=end]_&]:rounded-ss-lg [[data-align=end]_&]:rounded-se-none",
+                    "w-fit max-w-full min-w-0 overflow-hidden rounded-lg rounded-ss-none px-3 py-2 text-base leading-6 wrap-break-word text-foreground ring-1 ring-border transition-colors duration-feedback ease-feedback ring-inset group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-offset-2 [button,a]:focus-visible:outline-ring [[data-align=end]_&]:rounded-ss-lg [[data-align=end]_&]:rounded-se-none",
                     className,
                 ),
             },

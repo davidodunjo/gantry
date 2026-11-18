@@ -72,7 +72,7 @@ function BreadcrumbExamples() {
                                 <DropdownMenu>
                                     <DropdownMenuTrigger
                                         aria-label="Show hidden folders"
-                                        className="cursor-pointer rounded-md transition-colors duration-100 ease-linear hover:text-foreground/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                        className="cursor-pointer rounded-md transition-colors duration-feedback ease-feedback hover:text-foreground/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                     >
                                         <BreadcrumbEllipsis />
                                     </DropdownMenuTrigger>

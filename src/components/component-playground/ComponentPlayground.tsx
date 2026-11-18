@@ -97,7 +97,7 @@ function ComponentPlayground({
                                 type="button"
                                 aria-pressed={view === option}
                                 onClick={() => setView(option)}
-                                className="relative h-7 cursor-pointer rounded-full px-3 text-[13px] text-muted-foreground capitalize transition-colors duration-100 ease-linear hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:text-foreground"
+                                className="relative h-7 cursor-pointer rounded-full px-3 text-[13px] text-muted-foreground capitalize transition-colors duration-feedback ease-feedback hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:text-foreground"
                             >
                                 {view === option && (
                                     <motion.span

@@ -25,7 +25,7 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
         <DialogPrimitive.Backdrop
             data-slot="dialog-overlay"
             className={cn(
-                "fixed inset-0 isolate z-50 bg-neutral-950/70 backdrop-blur-[6px] data-open:animate-in data-open:duration-300 data-open:ease-out data-open:fade-in-0 data-closed:animate-out data-closed:duration-200 data-closed:ease-in data-closed:fade-out-0",
+                "fixed inset-0 isolate z-50 bg-scrim backdrop-blur-[6px] data-open:animate-in data-open:duration-slow data-open:ease-standard data-open:fade-in-0 data-closed:animate-out data-closed:duration-base data-closed:ease-leave data-closed:fade-out-0",
                 className,
             )}
             {...props}
@@ -45,7 +45,7 @@ function DialogContent({
             <DialogPrimitive.Popup
                 data-slot="dialog-content"
                 className={cn(
-                    "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] max-w-100 -translate-x-1/2 -translate-y-1/2 flex-col gap-5 overflow-y-auto rounded-2xl bg-card p-6 text-sm text-card-foreground shadow-xl outline-none data-open:animate-in data-open:duration-300 data-open:ease-out data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:duration-200 data-closed:ease-in data-closed:fade-out-0 data-closed:zoom-out-95",
+                    "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] max-w-100 -translate-x-1/2 -translate-y-1/2 flex-col gap-5 overflow-y-auto rounded-2xl bg-card p-6 text-sm text-card-foreground shadow-xl outline-none data-open:animate-in data-open:duration-slow data-open:ease-standard data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:duration-base data-closed:ease-leave data-closed:fade-out-0 data-closed:zoom-out-95",
                     className,
                 )}
                 {...props}

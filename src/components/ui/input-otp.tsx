@@ -25,7 +25,7 @@ const inputOTPGapVariants = cva("flex items-center", {
 });
 
 const inputOTPSlotVariants = cva(
-    "aspect-square min-w-0 shrink rounded-lg bg-card p-0 text-center leading-none font-medium text-foreground caret-foreground shadow-xs ring-1 ring-input transition-[box-shadow,color] duration-100 ease-linear ring-inset group-aria-invalid/input-otp:text-destructive group-aria-invalid/input-otp:ring-destructive/40 placeholder:text-foreground/20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring group-aria-invalid/input-otp:focus-visible:ring-destructive group-aria-invalid/input-otp:focus-visible:outline-destructive/40 focus-visible:placeholder:text-transparent disabled:cursor-not-allowed data-filled:ring-2 data-filled:ring-primary group-aria-invalid/input-otp:data-filled:ring-destructive",
+    "aspect-square min-w-0 shrink rounded-lg bg-card p-0 text-center leading-none font-medium text-foreground caret-foreground shadow-xs ring-1 ring-input transition-[box-shadow,color] duration-feedback ease-feedback ring-inset group-aria-invalid/input-otp:text-destructive group-aria-invalid/input-otp:ring-destructive/40 placeholder:text-foreground/20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring group-aria-invalid/input-otp:focus-visible:ring-destructive group-aria-invalid/input-otp:focus-visible:outline-destructive/40 focus-visible:placeholder:text-transparent disabled:cursor-not-allowed data-filled:ring-2 data-filled:ring-primary group-aria-invalid/input-otp:data-filled:ring-destructive",
     {
         variants: {
             size: {

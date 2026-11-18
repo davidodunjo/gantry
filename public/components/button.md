@@ -370,17 +370,17 @@ const solidButtonHighlight =
     "shadow-skeuomorphic before:pointer-events-none before:absolute before:inset-px before:rounded-[7px] before:border before:border-white/12 before:mask-b-from-0%";
 
 const buttonVariants = cva(
-    "group/button relative inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap transition-[background-color,color,box-shadow,transform,opacity,text-decoration-color] duration-100 ease-linear select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-colors [&_svg]:duration-100 [&_svg]:ease-linear [&_svg:not([class*='size-'])]:size-5",
+    "group/button relative inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap transition-[background-color,color,box-shadow,transform,opacity,text-decoration-color] duration-feedback ease-feedback select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:scale-press disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-colors [&_svg]:duration-feedback [&_svg]:ease-feedback [&_svg:not([class*='size-'])]:size-5",
     {
         variants: {
             variant: {
                 default: `bg-primary text-primary-foreground hover:bg-primary/90 [&_svg]:text-primary-foreground/60 hover:[&_svg]:text-primary-foreground/70 ${solidButtonHighlight}`,
                 outline:
-                    "bg-card text-foreground/80 shadow-skeuomorphic ring-1 ring-input ring-inset hover:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)] hover:text-foreground aria-expanded:bg-[color-mix(in_srgb,var(--card),var(--foreground)_4%)] [&_svg]:text-foreground/40 hover:[&_svg]:text-foreground/55",
+                    "bg-card text-foreground/80 shadow-skeuomorphic ring-1 ring-input ring-inset hover:bg-card-hover hover:text-foreground aria-expanded:bg-card-hover [&_svg]:text-foreground/40 hover:[&_svg]:text-foreground/55",
                 secondary:
-                    "bg-secondary text-foreground/80 hover:bg-[color-mix(in_srgb,var(--secondary),var(--foreground)_6%)] hover:text-foreground aria-expanded:bg-[color-mix(in_srgb,var(--secondary),var(--foreground)_6%)] [&_svg]:text-foreground/40 hover:[&_svg]:text-foreground/55",
+                    "bg-secondary text-foreground/80 hover:bg-secondary-hover hover:text-foreground aria-expanded:bg-secondary-hover [&_svg]:text-foreground/40 hover:[&_svg]:text-foreground/55",
                 ghost: "text-foreground/70 hover:bg-accent hover:text-foreground/85 aria-expanded:bg-accent aria-expanded:text-foreground/85 [&_svg]:text-foreground/40 hover:[&_svg]:text-foreground/55",
-                destructive: `bg-destructive text-white hover:bg-destructive/90 focus-visible:outline-destructive dark:bg-destructive/60 dark:hover:bg-destructive/50 [&_svg]:text-white/60 hover:[&_svg]:text-white/70 ${solidButtonHighlight}`,
+                destructive: `bg-destructive-solid text-destructive-foreground hover:bg-destructive-solid/90 focus-visible:outline-destructive [&_svg]:text-destructive-foreground/60 hover:[&_svg]:text-destructive-foreground/70 ${solidButtonHighlight}`,
                 link: "rounded text-foreground/70 underline decoration-transparent underline-offset-4 hover:text-foreground/85 hover:decoration-foreground/40 [&_svg]:text-foreground/40 hover:[&_svg]:text-foreground/55",
             },
             size: {
