@@ -15,7 +15,9 @@
         "clean": "rimraf -g node_modules dist .tanstack",
         "registry:build": "bun run scripts/buildRegistry.ts && shadcn build",
         "llms:build": "bun run scripts/buildLlmsTxt.ts",
-        "docs:check": "bun run scripts/syncComponentDocs.ts --check"
+        "docs:check": "bun run scripts/syncComponentDocs.ts --check",
+        "check": "bun registry/gantry-check.ts --components --skip-app",
+        "lint:design": "bun registry/gantry-lint.ts"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",
