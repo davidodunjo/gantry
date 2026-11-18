@@ -55,8 +55,18 @@ function gantryComponentNames(source: string) {
     return names;
 }
 
+const unstyledPrimitives = new Set([
+    "Motion",
+    "MotionPresence",
+    "MotionLayoutGroup",
+    "SampleBoard",
+]);
+const proseLine =
+    /^\s*(explain|term|description|label|title|question|text|caption|summary)\s*:\s*["'`]/;
+
 function findRestyles(source: string) {
     const names = gantryComponentNames(source);
+    for (const name of unstyledPrimitives) names.delete(name);
     if (names.size === 0) return [];
     const found: { line: number; detail?: string }[] = [];
     const tagPattern =
@@ -218,6 +228,7 @@ export async function lintFiles(
                 continue;
             }
             lines.forEach((line, index) => {
+                if (proseLine.test(line)) return;
                 if (rule.pattern!.test(line)) report(index + 1, rule);
             });
         }
