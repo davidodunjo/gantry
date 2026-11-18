@@ -1,4 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 type Rgba = [number, number, number, number];
 type Pair = { text: string; surface: string; under?: string; minimum: number };
@@ -171,6 +173,44 @@ export function checkContrast(tokensPath = "src/design/tokens.css") {
             } catch (error) {
                 problems.push(`${tokensPath}: contrast (${mode}): ${(error as Error).message}`);
             }
+        }
+    }
+    return problems;
+}
+
+export async function checkMotionSync(designDirectory: string) {
+    const tokensPath = `${designDirectory}/tokens.css`;
+    const motionPath = `${designDirectory}/motion.ts`;
+    if (!existsSync(tokensPath) || !existsSync(motionPath)) return [];
+    const css = readFileSync(tokensPath, "utf8");
+    const { duration, ease } = await import(pathToFileURL(resolve(motionPath)).href);
+    const problems: string[] = [];
+
+    for (const match of css.matchAll(/--motion-duration-([\w-]+):\s*([\d.]+)ms;/g)) {
+        const [, name, milliseconds] = match;
+        const seconds = duration?.[name];
+        if (seconds === undefined) {
+            problems.push(
+                `${motionPath}: motion-sync: \`duration.${name}\` is missing. tokens.css defines --motion-duration-${name}; CSS and Motion must share one scale.`,
+            );
+        } else if (Math.abs(seconds * 1000 - Number(milliseconds)) > 0.5) {
+            problems.push(
+                `${motionPath}: motion-sync: \`duration.${name}\` is ${seconds * 1000}ms but tokens.css says ${milliseconds}ms. Change both together.`,
+            );
+        }
+    }
+
+    for (const match of css.matchAll(/--motion-ease-([\w-]+):\s*cubic-bezier\(([^)]+)\);/g)) {
+        const [, name, points] = match;
+        const css = points.split(",").map(Number);
+        const js = ease?.[name];
+        if (
+            !Array.isArray(js) ||
+            js.some((value: number, index: number) => Math.abs(value - css[index]) > 0.001)
+        ) {
+            problems.push(
+                `${motionPath}: motion-sync: \`ease.${name}\` does not match --motion-ease-${name} (${points}). Change both together.`,
+            );
         }
     }
     return problems;
