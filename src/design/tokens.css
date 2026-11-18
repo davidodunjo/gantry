@@ -1,5 +1,10 @@
 :root {
     color-scheme: light;
+    --font-sans-family: "Inter Tight Variable", sans-serif;
+    --font-heading-family: var(--font-sans-family);
+    --font-mono-family: "Obel Mono", monospace;
+    --font-weight-body: 500;
+    --tracking-body: 0.006em;
     --background: #f5f5f5;
     --foreground: #171717;
     --card: #fbfbfb;
