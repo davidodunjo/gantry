@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 const scriptDirectory = nativeDirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const force = args.includes("--force");
+const keepCss = args.includes("--keep-css");
 const presetIndex = args.indexOf("--preset");
 const designDirectory = "src/design";
 const presetsDirectory = join(designDirectory, "presets");
@@ -44,6 +45,13 @@ function choosePreset() {
 
 function installPreset(preset: string) {
     const source = join(presetsDirectory, preset);
+    const designReady = ["tokens.css", "motion.ts", "sound.ts"].every((file) =>
+        existsSync(join(designDirectory, file)),
+    );
+    if (!existsSync(source) && designReady) {
+        report.push(`Kept the existing values in ${designDirectory}.`);
+        return;
+    }
     if (!existsSync(source)) {
         report.push(
             `Presets are missing from ${presetsDirectory}. Install them with the Gantry init item first.`,
@@ -112,10 +120,12 @@ function wireCss() {
     }
     let css = read(cssPath);
     const original = css;
-    css = removeBlock(css, /(^|\n):root\s*\{/, "--background");
-    css = removeBlock(css, /(^|\n)\.dark\s*\{/, "--background");
-    css = removeBlock(css, /(^|\n)@theme inline\s*\{/, "--color-background");
-    css = removeBlock(css, /(^|\n)@layer base\s*\{/, "@apply bg-background");
+    if (!keepCss) {
+        css = removeBlock(css, /(^|\n):root\s*\{/, "--background");
+        css = removeBlock(css, /(^|\n)\.dark\s*\{/, "--background");
+        css = removeBlock(css, /(^|\n)@theme inline\s*\{/, "--color-background");
+        css = removeBlock(css, /(^|\n)@layer base\s*\{/, "@apply bg-background");
+    }
 
     const toImport = (path: string) => {
         const relativePath = relative(dirname(cssPath), path).replaceAll("\\", "/");
