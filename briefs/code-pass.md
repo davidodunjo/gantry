@@ -2,11 +2,11 @@
 
 One Opus session per area improves Gneiss's code for robustness, concision and readability. The areas don't overlap, so the sessions run at once, each in its own worktree and branch.
 
-| Area | Files |
-| --- | --- |
-| styles | `registry/styles/**`, `registry/catalog/**` |
-| bases | `registry/bases/ui-sdk/**`, `registry/bases/base/**` |
-| site | `src/**` except `src/routeTree.gen.ts` |
+| Area    | Files                                                |
+| ------- | ---------------------------------------------------- |
+| styles  | `registry/styles/**`, `registry/catalog/**`          |
+| bases   | `registry/bases/ui-sdk/**`, `registry/bases/base/**` |
+| site    | `src/**` except `src/routeTree.gen.ts`               |
 | scripts | `scripts/**`, `public/scripts/**`, root config files |
 
 ## Rubric
