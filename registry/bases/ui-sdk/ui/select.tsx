@@ -36,14 +36,13 @@ type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 const SelectSizeContext = createContext<SelectSize>("default");
 
-function Select<Value = string, Multiple extends boolean | undefined = false>(
-    props: SelectProps<Value, Multiple> & { size?: SelectSize },
-) {
-    const { size = "default", ...selectProps } = props;
-
+function Select<Value = string, Multiple extends boolean | undefined = false>({
+    size = "default",
+    ...props
+}: SelectProps<Value, Multiple> & { size?: SelectSize }) {
     return (
         <SelectSizeContext.Provider value={size}>
-            <SelectPrimitive<Value, Multiple> {...(selectProps as SelectProps<Value, Multiple>)} />
+            <SelectPrimitive<Value, Multiple> {...(props as SelectProps<Value, Multiple>)} />
         </SelectSizeContext.Provider>
     );
 }

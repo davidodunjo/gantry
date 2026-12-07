@@ -24,8 +24,6 @@ import { cn } from "@/lib/utils";
 type CarouselContextValue = {
     orientation: CarouselOrientation;
     setViewport: (element: HTMLElement | null) => void;
-    viewport: HTMLElement | null;
-    count: number;
     page: number;
     canPrevious: boolean;
     canNext: boolean;
@@ -76,7 +74,7 @@ function Carousel({
         const observer = new IntersectionObserver(
             (entries) => {
                 for (const entry of entries) {
-                    const index = slides.indexOf(entry.target as HTMLElement);
+                    const index = slides.findIndex((slide) => slide === entry.target);
                     if (entry.intersectionRatio >= 0.5) seen.add(index);
                     else seen.delete(index);
                 }
@@ -123,9 +121,7 @@ function Carousel({
         <CarouselContext.Provider
             value={{
                 orientation,
-                viewport,
                 setViewport,
-                count,
                 page,
                 canPrevious,
                 canNext,
@@ -235,26 +231,16 @@ function CarouselIndicators({
     const { page, scrollTo } = useCarousel();
 
     function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-        const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
-        if (!keys.includes(event.key)) return;
+        const forward = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
+        const targets: Record<string, number> = {
+            ArrowLeft: Math.max(page - forward, 0),
+            ArrowRight: Math.max(page + forward, 0),
+            Home: 0,
+            End: count - 1,
+        };
+        if (!Object.hasOwn(targets, event.key)) return;
         event.preventDefault();
-        const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
-        const step =
-            event.key === "ArrowRight"
-                ? rtl
-                    ? -1
-                    : 1
-                : event.key === "ArrowLeft"
-                  ? rtl
-                      ? 1
-                      : -1
-                  : 0;
-        const target =
-            event.key === "Home"
-                ? 0
-                : event.key === "End"
-                  ? count - 1
-                  : Math.min(Math.max(page + step, 0), count - 1);
+        const target = Math.min(targets[event.key], count - 1);
         scrollTo(target);
         event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')[target]?.focus();
     }

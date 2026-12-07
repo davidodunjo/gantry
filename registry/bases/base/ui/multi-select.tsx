@@ -48,7 +48,7 @@ function MultiSelect({
     const value = valueProp ?? ownValue;
     const triggerRef = useRef<HTMLButtonElement>(null);
     const searchRef = useRef<HTMLInputElement>(null);
-    const labels = new Map(items.map((item) => [item.value, item.label]));
+    const byValue = new Map(items.map((item) => [item.value, item]));
 
     function commit(next: string[]) {
         if (valueProp === undefined) setOwnValue(next);
@@ -59,9 +59,9 @@ function MultiSelect({
         <Combobox.Root<string, true>
             multiple
             items={items.map((item) => item.value)}
-            itemToStringLabel={(item) => labels.get(item) ?? item}
+            itemToStringLabel={(item) => byValue.get(item)?.label ?? item}
             value={value}
-            onValueChange={(next) => commit(next)}
+            onValueChange={commit}
             onInputValueChange={(_, details) => {
                 if (details.isItemPress) details.cancel();
             }}
@@ -132,11 +132,11 @@ function MultiSelect({
                                 <Combobox.Item
                                     key={item}
                                     value={item}
-                                    disabled={items.find((entry) => entry.value === item)?.disabled}
+                                    disabled={byValue.get(item)?.disabled}
                                     className={multiSelectItemClassName(size)}
                                 >
                                     <span className={multiSelectItemTextClassName}>
-                                        {labels.get(item)}
+                                        {byValue.get(item)?.label}
                                     </span>
                                     <Combobox.ItemIndicator
                                         className={multiSelectItemIndicatorClassName}

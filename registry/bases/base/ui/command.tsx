@@ -42,7 +42,7 @@ import { cn } from "@/lib/utils";
 
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-const CommandContext = createContext({ query: "", setQuery: (_query: string) => {} });
+const CommandQueryContext = createContext({ query: "", setQuery: (_query: string) => {} });
 
 function textOf(node: ReactNode): string {
     if (typeof node === "string" || typeof node === "number") return String(node);
@@ -54,7 +54,7 @@ function Command({ className, children, ...props }: ComponentProps<"div">) {
     const [query, setQuery] = useState("");
 
     return (
-        <CommandContext.Provider value={{ query, setQuery }}>
+        <CommandQueryContext.Provider value={{ query, setQuery }}>
             <AutocompletePrimitive.Root
                 open
                 inline
@@ -70,7 +70,7 @@ function Command({ className, children, ...props }: ComponentProps<"div">) {
                     {children}
                 </div>
             </AutocompletePrimitive.Root>
-        </CommandContext.Provider>
+        </CommandQueryContext.Provider>
     );
 }
 
@@ -105,7 +105,7 @@ function CommandDialog({
 }
 
 function CommandInput({ className, ...props }: Styled<AutocompletePrimitive.Input.Props>) {
-    const { query, setQuery } = useContext(CommandContext);
+    const { query, setQuery } = useContext(CommandQueryContext);
 
     return (
         <div data-slot="command-input-wrapper" className={commandInputWrapperClassName}>
@@ -191,7 +191,7 @@ function CommandGroup({
 }
 
 function CommandSeparator({ className, ...props }: Styled<AutocompletePrimitive.Separator.Props>) {
-    const { query } = useContext(CommandContext);
+    const { query } = useContext(CommandQueryContext);
     if (query) return null;
 
     return (
@@ -215,7 +215,7 @@ function CommandItem({
     keywords?: string[];
     onSelect?: (value: string) => void;
 }) {
-    const { query } = useContext(CommandContext);
+    const { query } = useContext(CommandQueryContext);
     const itemValue = value ?? textOf(children);
     const search = query.trim().toLowerCase();
     const matches =

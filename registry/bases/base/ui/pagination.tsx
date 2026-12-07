@@ -39,16 +39,13 @@ function Pagination({
     ...props
 }: PaginationProps) {
     const [inner, setInner] = useState(defaultPage);
-    const page = Math.min(Math.max(pageProp ?? inner, 1), pageCount);
+    const clampPage = (next: number) => Math.min(Math.max(next, 1), pageCount);
+    const page = clampPage(pageProp ?? inner);
     const compact = layout === "compact";
 
     function go(next: number) {
-        const clamped = Math.min(Math.max(next, 1), pageCount);
-
-        if (clamped === page) {
-            return;
-        }
-
+        const clamped = clampPage(next);
+        if (clamped === page) return;
         setInner(clamped);
         onPageChange?.(clamped);
     }
@@ -73,7 +70,7 @@ function Pagination({
                     type="button"
                     data-slot="pagination-previous"
                     aria-label="Go to previous page"
-                    aria-disabled={page === 1}
+                    aria-disabled={page <= 1}
                     className={paginationStepClassName("start")}
                     onClick={() => go(page - 1)}
                 >
@@ -119,7 +116,7 @@ function Pagination({
                     type="button"
                     data-slot="pagination-next"
                     aria-label="Go to next page"
-                    aria-disabled={page === pageCount}
+                    aria-disabled={page >= pageCount}
                     className={paginationStepClassName("end")}
                     onClick={() => go(page + 1)}
                 >

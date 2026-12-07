@@ -66,17 +66,15 @@ function useComboboxContext() {
     return context;
 }
 
-function Combobox<Value = string, Multiple extends boolean | undefined = false>(
-    props: ComboboxProps<Value, Multiple> & { size?: SelectSize },
-) {
-    const { size = "default", ...comboboxProps } = props;
+function Combobox<Value = string, Multiple extends boolean | undefined = false>({
+    size = "default",
+    ...props
+}: ComboboxProps<Value, Multiple> & { size?: SelectSize }) {
     const anchorRef = useRef<HTMLDivElement | null>(null);
 
     return (
         <ComboboxContext.Provider value={{ size, anchorRef }}>
-            <ComboboxPrimitive<Value, Multiple>
-                {...(comboboxProps as ComboboxProps<Value, Multiple>)}
-            />
+            <ComboboxPrimitive<Value, Multiple> {...(props as ComboboxProps<Value, Multiple>)} />
         </ComboboxContext.Provider>
     );
 }

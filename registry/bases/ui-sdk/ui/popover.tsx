@@ -26,15 +26,15 @@ function PopoverTrigger(props: ComponentProps<typeof PopoverTriggerPrimitive>) {
 
 function PopoverContent({
     className,
-    side = "bottom",
     align = "center",
+    side = "bottom",
     sideOffset = 4,
     ...props
 }: Styled<ComponentProps<typeof PopoverContentPrimitive>>) {
     return (
         <PopoverContentPrimitive
-            side={side}
             align={align}
+            side={side}
             sideOffset={sideOffset}
             className={cn(popoverContentClassName, className)}
             {...props}

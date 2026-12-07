@@ -67,7 +67,7 @@ function Command({
         <CommandQueryContext.Provider value={{ query, setQuery }}>
             <CommandPrimitive
                 query={query}
-                onQueryChange={(next) => setQuery(next)}
+                onQueryChange={setQuery}
                 className={cn(commandClassName, className)}
                 {...props}
             />

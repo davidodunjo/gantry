@@ -17,27 +17,33 @@ import {
     DrawerTitle as DrawerTitlePrimitive,
     DrawerTrigger as DrawerTriggerPrimitive,
 } from "@ui-sdk/react/drawer";
-import { type ComponentProps, createContext, type ReactNode, useContext } from "react";
+import { type ComponentProps, createContext, type ReactNode, useContext, useMemo } from "react";
 import { cn } from "@/lib/utils";
 
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 type SwipeDirection = "up" | "down" | "left" | "right";
 
+type DrawerContextValue = {
+    showSwipeHandle: boolean;
+};
+
 const sideBySwipeDirection = { down: "bottom", up: "top", left: "left", right: "right" } as const;
 
-const DrawerContext = createContext<{ showSwipeHandle: boolean }>({ showSwipeHandle: false });
+const DrawerContext = createContext<DrawerContextValue>({ showSwipeHandle: false });
 
 function Drawer({
-    swipeDirection = "down",
     showSwipeHandle = false,
+    swipeDirection = "down",
     ...props
 }: Omit<ComponentProps<typeof DrawerPrimitive>, "side"> & {
-    swipeDirection?: SwipeDirection;
     showSwipeHandle?: boolean;
+    swipeDirection?: SwipeDirection;
 }) {
+    const value = useMemo(() => ({ showSwipeHandle }), [showSwipeHandle]);
+
     return (
-        <DrawerContext.Provider value={{ showSwipeHandle }}>
+        <DrawerContext.Provider value={value}>
             <DrawerPrimitive
                 side={sideBySwipeDirection[swipeDirection]}
                 preventEdgeSwipe={swipeDirection === "left" || swipeDirection === "right"}

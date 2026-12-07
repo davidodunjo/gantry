@@ -35,9 +35,9 @@ function InputOTP({
     size = "default",
     invalid = false,
     pattern = "digits",
+    maxLength = 6,
     onChange,
     onComplete,
-    maxLength = 6,
     ...props
 }: InputOTPProps) {
     return (

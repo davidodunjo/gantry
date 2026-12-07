@@ -57,8 +57,7 @@ function DialogContent({
             >
                 {children}
                 {showCloseButton && (
-                    <DialogPrimitive.Close
-                        data-slot="dialog-close"
+                    <DialogClose
                         aria-label="Close"
                         render={
                             <Button
@@ -69,7 +68,7 @@ function DialogContent({
                         }
                     >
                         <XClose />
-                    </DialogPrimitive.Close>
+                    </DialogClose>
                 )}
             </DialogPrimitive.Popup>
         </DialogPortal>

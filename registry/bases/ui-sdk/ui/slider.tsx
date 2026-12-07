@@ -15,8 +15,9 @@ import {
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-type SliderProps = Omit<ComponentProps<typeof SliderPrimitive>, "className"> & {
-    className?: string;
+type Styled<Props> = Omit<Props, "className"> & { className?: string };
+
+type SliderProps = Styled<ComponentProps<typeof SliderPrimitive>> & {
     thumbLabels?: string[];
 };
 
@@ -36,9 +37,9 @@ function Slider({
         <SliderPrimitive
             defaultValue={defaultValue}
             value={value}
-            className={cn(sliderClassName, className)}
             thumbAlignment="edge"
             aria-label={ariaLabel}
+            className={cn(sliderClassName, className)}
             {...props}
         >
             <SliderControl className={sliderControlClassName}>

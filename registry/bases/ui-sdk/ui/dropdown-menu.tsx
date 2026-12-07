@@ -1,7 +1,7 @@
 import {
     menuCheckItemClassName,
-    menuGroupClassName,
     menuContentClassName,
+    menuGroupClassName,
     menuItemClassName,
     menuItemIndicatorClassName,
     menuLabelClassName,

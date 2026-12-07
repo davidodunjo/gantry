@@ -121,6 +121,12 @@ function valueFrom(texts: Texts) {
     return isISODate(value) ? value : null;
 }
 
+function maxOf(type: SegmentType, texts: Texts) {
+    if (type === "year") return 9999;
+    if (type === "month") return 12;
+    return texts.month ? daysInMonth(Number(texts.year) || 2000, Number(texts.month)) : 31;
+}
+
 function useDateField({
     value: valueProp,
     defaultValue,
@@ -146,14 +152,6 @@ function useDateField({
         latest.current = textsFrom(valueProp);
         setTexts(latest.current);
     }, [valueProp]);
-
-    const maxOf = (type: SegmentType, current: Texts) => {
-        if (type === "year") return 9999;
-        if (type === "month") return 12;
-        return current.month
-            ? daysInMonth(Number(current.year) || 2000, Number(current.month))
-            : 31;
-    };
 
     function update(change: Partial<Texts>) {
         const next = { ...latest.current, ...change };
@@ -204,13 +202,14 @@ function useDateField({
 
     function onKeyDown(event: KeyboardEvent<HTMLInputElement>, type: SegmentType) {
         const big = type === "year" ? 5 : type === "month" ? 3 : 7;
+        const forward = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
         const actions: Record<string, () => void> = {
             ArrowUp: () => step(type, 1),
             ArrowDown: () => step(type, -1),
             PageUp: () => step(type, big),
             PageDown: () => step(type, -big),
-            ArrowLeft: () => move(type, -1),
-            ArrowRight: () => move(type, 1),
+            ArrowLeft: () => move(type, -forward),
+            ArrowRight: () => move(type, forward),
             Backspace: () => {
                 const text = latest.current[type];
                 if (!text) return move(type, -1);

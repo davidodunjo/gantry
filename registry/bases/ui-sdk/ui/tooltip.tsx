@@ -23,16 +23,16 @@ function TooltipTrigger(props: ComponentProps<typeof TooltipTriggerPrimitive>) {
 
 function TooltipContent({
     className,
+    align = "center",
     side = "top",
     sideOffset = tooltipSideOffset,
-    align = "center",
     ...props
 }: Styled<ComponentProps<typeof TooltipContentPrimitive>>) {
     return (
         <TooltipContentPrimitive
+            align={align}
             side={side}
             sideOffset={sideOffset}
-            align={align}
             className={cn(tooltipContentClassName, className)}
             {...props}
         />

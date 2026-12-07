@@ -1,8 +1,8 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import {
     menuCheckItemClassName,
-    menuGroupClassName,
     menuContentClassName,
+    menuGroupClassName,
     menuItemClassName,
     menuItemIndicatorClassName,
     menuLabelClassName,

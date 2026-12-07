@@ -18,10 +18,10 @@ function TooltipTrigger({ delay = tooltipDelay, ...props }: TooltipPrimitive.Tri
 
 function TooltipContent({
     className,
-    side = "top",
-    sideOffset = tooltipSideOffset,
     align = "center",
     alignOffset = 0,
+    side = "top",
+    sideOffset = tooltipSideOffset,
     ...props
 }: Styled<TooltipPrimitive.Popup.Props> &
     Pick<TooltipPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">) {

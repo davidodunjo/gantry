@@ -2,8 +2,8 @@ import {
     contextMenuContentClassName,
     contextMenuTriggerClassName,
     menuCheckItemClassName,
-    menuGroupClassName,
     menuContentClassName,
+    menuGroupClassName,
     menuItemClassName,
     menuItemIndicatorClassName,
     menuLabelClassName,
@@ -17,6 +17,7 @@ import {
 import {
     MenuCheckboxItem,
     MenuContent,
+    MenuContextTrigger,
     MenuGroup,
     MenuGroupLabel,
     MenuItem,
@@ -28,7 +29,6 @@ import {
     MenuSub,
     MenuSubContent,
     MenuSubTrigger,
-    MenuContextTrigger,
 } from "@ui-sdk/react/menu";
 import { Check, ChevronRight } from "@untitledui/icons";
 import { type ComponentProps, type ReactNode, useId } from "react";

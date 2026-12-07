@@ -33,13 +33,17 @@ function ToggleGroup({
     children,
     ...props
 }: ToggleGroupProps) {
+    const style: CSSProperties & Record<"--toggle-group-gap", string> = {
+        "--toggle-group-gap": `calc(var(--spacing) * ${spacing})`,
+    };
+
     return (
         <ToggleGroupPrimitive
             data-variant={variant}
             data-size={size}
             data-spacing={spacing}
             orientation={orientation}
-            style={{ "--toggle-group-gap": `calc(var(--spacing) * ${spacing})` } as CSSProperties}
+            style={style}
             className={cn(toggleGroupClassName, className)}
             {...props}
         >
