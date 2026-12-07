@@ -1,0 +1,27 @@
+import { RatingBadge as BaseRatingBadge } from "@registry/bases/base/ui/rating-badge";
+import { RatingBadge as UiSdkRatingBadge } from "@registry/bases/ui-sdk/ui/rating-badge";
+import type { ratingBadgeThemeNames } from "@registry/styles/rating-badge";
+import type { ComponentBase } from "@/configs/componentBases";
+import { cn } from "@/lib/utils";
+
+type RatingBadgeDemoPreviewProps = {
+    base: ComponentBase;
+    theme: (typeof ratingBadgeThemeNames)[number];
+    rating: number;
+};
+
+function RatingBadgeDemoPreview({ base, theme, rating }: RatingBadgeDemoPreviewProps) {
+    const RatingBadge = base === "base" ? BaseRatingBadge : UiSdkRatingBadge;
+    return (
+        <div
+            className={cn(
+                "flex items-center justify-center rounded-xl p-6",
+                theme === "light" && "bg-tooltip",
+            )}
+        >
+            <RatingBadge theme={theme} rating={rating} />
+        </div>
+    );
+}
+
+export default RatingBadgeDemoPreview;
