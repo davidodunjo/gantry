@@ -2,19 +2,18 @@
 import type { AnchorHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-export const GooglePlayButton = ({
-    size = "md",
-    ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { size?: "md" | "lg" }) => {
+type StoreBadgeProps = AnchorHTMLAttributes<HTMLAnchorElement> & { size?: "md" | "lg" };
+
+const storeBadgeClassName =
+    "rounded-[7px] bg-black ring-1 ring-[#a6a6a6] outline-ring ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 dark:ring-white";
+
+export const GooglePlayButton = ({ size = "md", ...props }: StoreBadgeProps) => {
     return (
         <a
             aria-label="Get it on Google Play"
             href="#"
             {...props}
-            className={cn(
-                "rounded-[7px] bg-black ring-1 ring-[#a6a6a6] outline-ring ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 dark:ring-white",
-                props.className,
-            )}
+            className={cn(storeBadgeClassName, props.className)}
         >
             <svg
                 width={size === "md" ? 135 : 149}
@@ -247,19 +246,13 @@ export const GooglePlayButton = ({
     );
 };
 
-export const GooglePlayWhiteButton = ({
-    size = "md",
-    ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { size?: "md" | "lg" }) => {
+export const GooglePlayWhiteButton = ({ size = "md", ...props }: StoreBadgeProps) => {
     return (
         <a
             aria-label="Get it on Google Play"
             href="#"
             {...props}
-            className={cn(
-                "rounded-[7px] bg-black ring-1 ring-[#a6a6a6] outline-ring ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 dark:ring-white",
-                props.className,
-            )}
+            className={cn(storeBadgeClassName, props.className)}
         >
             <svg
                 width={size === "md" ? 135 : 149}
@@ -350,19 +343,13 @@ export const GooglePlayWhiteButton = ({
     );
 };
 
-export const AppStoreButton = ({
-    size = "md",
-    ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { size?: "md" | "lg" }) => {
+export const AppStoreButton = ({ size = "md", ...props }: StoreBadgeProps) => {
     return (
         <a
             aria-label="Download on the App Store"
             href="#"
             {...props}
-            className={cn(
-                "rounded-[7px] bg-black ring-1 ring-[#a6a6a6] outline-ring ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 dark:ring-white",
-                props.className,
-            )}
+            className={cn(storeBadgeClassName, props.className)}
         >
             <svg
                 width={size === "md" ? 120 : 132}
@@ -464,19 +451,13 @@ export const AppStoreButton = ({
     );
 };
 
-export const GalaxyStoreButton = ({
-    size = "md",
-    ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { size?: "md" | "lg" }) => {
+export const GalaxyStoreButton = ({ size = "md", ...props }: StoreBadgeProps) => {
     return (
         <a
             aria-label="Available on Galaxy Store"
             href="#"
             {...props}
-            className={cn(
-                "rounded-[7px] bg-black ring-1 ring-[#a6a6a6] outline-ring ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 dark:ring-white",
-                props.className,
-            )}
+            className={cn(storeBadgeClassName, props.className)}
         >
             <svg
                 width={size === "md" ? 147 : 162}
@@ -610,19 +591,13 @@ export const GalaxyStoreButton = ({
     );
 };
 
-export const AppGalleryButton = ({
-    size = "md",
-    ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { size?: "md" | "lg" }) => {
+export const AppGalleryButton = ({ size = "md", ...props }: StoreBadgeProps) => {
     return (
         <a
             aria-label="Explore it on AppGallery"
             href="#"
             {...props}
-            className={cn(
-                "rounded-[7px] bg-black ring-1 ring-[#a6a6a6] outline-ring ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 dark:ring-white",
-                props.className,
-            )}
+            className={cn(storeBadgeClassName, props.className)}
         >
             <svg
                 width={size === "md" ? 133 : 147}

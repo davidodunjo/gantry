@@ -33,98 +33,76 @@ export const creditCardColorLogoVariants = [
     "gray-light",
 ] as const;
 
+const edgeClassName =
+    "before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1";
+
+const lightEdgeClassName = `${edgeClassName} before:ring-white/30 before:ring-inset`;
+
+const darkEdgeClassName = `${edgeClassName} before:ring-black/10 before:ring-inset`;
+
+const glassClassName = "bg-linear-to-br from-white/30 to-transparent";
+
+const whiteText = {
+    company: "text-white",
+    footerText: "text-white",
+    paypassIcon: "text-white",
+    cardTypeRoot: "bg-white/10",
+};
+
+const transparentStyle = {
+    ...whiteText,
+    root: `bg-black/10 ${glassClassName} backdrop-blur-[6px] ${lightEdgeClassName}`,
+};
+
+const darkStyle = {
+    ...whiteText,
+    root: `bg-linear-to-tr from-neutral-900 to-neutral-700 ${lightEdgeClassName}`,
+};
+
+const lightStyle = {
+    root: `bg-neutral-100 ${darkEdgeClassName}`,
+    company: "text-neutral-700",
+    footerText: "text-neutral-700",
+    paypassIcon: "text-white",
+    cardTypeRoot: "bg-white",
+};
+
 export const creditCardStyles = {
-    transparent: {
-        root: "bg-black/10 bg-linear-to-br from-white/30 to-transparent backdrop-blur-[6px] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
-        company: "text-white",
-        footerText: "text-white",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white/10",
-    },
-    "transparent-gradient": {
-        root: "bg-black/10 bg-linear-to-br from-white/30 to-transparent backdrop-blur-[6px] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
-        company: "text-white",
-        footerText: "text-white",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white/10",
-    },
-    "brand-dark": {
-        root: "bg-linear-to-tr from-neutral-900 to-neutral-700 before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
-        company: "text-white",
-        footerText: "text-white",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white/10",
-    },
-    "brand-light": {
-        root: "bg-neutral-100 before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-black/10 before:ring-inset",
-        company: "text-neutral-700",
-        footerText: "text-neutral-700",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white",
-    },
-    "gray-dark": {
-        root: "bg-linear-to-tr from-neutral-900 to-neutral-700 before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
-        company: "text-white",
-        footerText: "text-white",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white/10",
-    },
-    "gray-light": {
-        root: "bg-neutral-100 before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-black/10 before:ring-inset",
-        company: "text-neutral-700",
-        footerText: "text-neutral-700",
-        paypassIcon: "text-neutral-400",
-        cardTypeRoot: "bg-white",
-    },
+    transparent: transparentStyle,
+    "transparent-gradient": transparentStyle,
+    "brand-dark": darkStyle,
+    "brand-light": lightStyle,
+    "gray-dark": darkStyle,
+    "gray-light": { ...lightStyle, paypassIcon: "text-neutral-400" },
 
     "transparent-strip": {
-        root: "bg-linear-to-br from-white/30 to-transparent backdrop-blur-[6px] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
-        company: "text-white",
-        footerText: "text-white",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white/10",
+        ...whiteText,
+        root: `${glassClassName} backdrop-blur-[6px] ${lightEdgeClassName}`,
     },
     "gray-strip": {
-        root: "bg-neutral-100 before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
+        ...whiteText,
+        root: `bg-neutral-100 ${lightEdgeClassName}`,
         company: "text-neutral-700",
-        footerText: "text-white",
         paypassIcon: "text-neutral-400",
-        cardTypeRoot: "bg-white/10",
     },
     "gradient-strip": {
-        root: "bg-linear-to-b from-[#A5C0EE] to-[#FBC5EC] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
-        company: "text-white",
-        footerText: "text-white",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white/10",
+        ...whiteText,
+        root: `bg-linear-to-b from-[#A5C0EE] to-[#FBC5EC] ${lightEdgeClassName}`,
     },
     "salmon-strip": {
-        root: "bg-[#F4D9D0] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
+        ...whiteText,
+        root: `bg-[#F4D9D0] ${lightEdgeClassName}`,
         company: "text-neutral-700",
-        footerText: "text-white",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white/10",
     },
 
     "gray-strip-vertical": {
-        root: "bg-linear-to-br from-white/30 to-transparent before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
-        company: "text-white",
-        footerText: "text-white",
+        ...whiteText,
+        root: `${glassClassName} ${lightEdgeClassName}`,
         paypassIcon: "text-neutral-400",
-        cardTypeRoot: "bg-white/10",
     },
     "gradient-strip-vertical": {
-        root: "bg-linear-to-b from-[#FBC2EB] to-[#A18CD1] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
-        company: "text-white",
-        footerText: "text-white",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white/10",
+        ...whiteText,
+        root: `bg-linear-to-b from-[#FBC2EB] to-[#A18CD1] ${lightEdgeClassName}`,
     },
-    "salmon-strip-vertical": {
-        root: "bg-[#F4D9D0] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
-        company: "text-white",
-        footerText: "text-white",
-        paypassIcon: "text-white",
-        cardTypeRoot: "bg-white/10",
-    },
+    "salmon-strip-vertical": { ...whiteText, root: `bg-[#F4D9D0] ${lightEdgeClassName}` },
 };

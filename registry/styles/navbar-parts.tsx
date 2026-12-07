@@ -45,8 +45,8 @@ function NavbarNav({ className, children, ...props }: ComponentProps<"nav">) {
     );
 }
 
-function NavbarItem({ className, ...props }: ComponentProps<"li">) {
-    return <li data-slot="navbar-item" className={className} {...props} />;
+function NavbarItem(props: ComponentProps<"li">) {
+    return <li data-slot="navbar-item" {...props} />;
 }
 
 function NavbarLink({

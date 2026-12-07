@@ -4,12 +4,14 @@ export const socialSizeNames = ["md", "lg"] as const;
 
 export type Social = (typeof socialNames)[number];
 
+const blackBrandClassName = "bg-black not-data-disabled:hover:bg-black";
+
 export const socialBrandClassNames: Record<Social, string> = {
     google: "",
     facebook: "bg-[#1877F2] not-data-disabled:hover:bg-[#0C63D4]",
-    apple: "bg-black not-data-disabled:hover:bg-black",
-    twitter: "bg-black not-data-disabled:hover:bg-black",
-    figma: "bg-black not-data-disabled:hover:bg-black",
+    apple: blackBrandClassName,
+    twitter: blackBrandClassName,
+    figma: blackBrandClassName,
     dribble: "bg-[#EA4C89] not-data-disabled:hover:bg-[#E62872]",
 };
 

@@ -12,6 +12,8 @@ export const fieldInvalidRingClassName =
 
 export const fieldDisabledClassName = "disabled:cursor-not-allowed disabled:opacity-50";
 
+const fieldClassName = `${fieldSurfaceClassName} ${fieldFocusRingClassName} ${fieldInvalidRingClassName} ${fieldDisabledClassName}`;
+
 const inputSizeClassNames: Record<InputSize, string> = {
     default: "px-3 py-2 text-sm",
     md: "px-3 py-2 text-base",
@@ -19,7 +21,7 @@ const inputSizeClassNames: Record<InputSize, string> = {
 };
 
 export function inputClassName(size: InputSize) {
-    return `block w-full min-w-0 ${fieldSurfaceClassName} ${fieldFocusRingClassName} ${fieldInvalidRingClassName} ${fieldDisabledClassName} file:me-3 file:inline-flex file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground ${inputSizeClassNames[size]}`;
+    return `block w-full min-w-0 ${fieldClassName} file:me-3 file:inline-flex file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground ${inputSizeClassNames[size]}`;
 }
 
 export const textareaSizeNames = ["default", "md"] as const;
@@ -32,5 +34,5 @@ const textareaSizeClassNames: Record<TextareaSize, string> = {
 };
 
 export function textareaClassName(size: TextareaSize) {
-    return `block min-h-16 w-full scroll-py-3 field-sizing-content ${fieldSurfaceClassName} ${fieldFocusRingClassName} ${fieldInvalidRingClassName} ${fieldDisabledClassName} ${textareaSizeClassNames[size]}`;
+    return `block min-h-16 w-full scroll-py-3 field-sizing-content ${fieldClassName} ${textareaSizeClassNames[size]}`;
 }

@@ -1,7 +1,7 @@
-import type { InputSize } from "@registry/styles/input";
+import { type InputSize, inputSizeNames } from "@registry/styles/input";
 import { AmexIcon, DiscoverIcon, MastercardIcon, VisaIcon } from "@registry/styles/payment-icons";
 
-export const paymentInputSizeNames = ["default", "md", "lg"] as const;
+export { inputSizeNames as paymentInputSizeNames };
 
 const cardTypes = [
     { name: "Visa", pattern: /^4\d{3,}$/, icon: VisaIcon },

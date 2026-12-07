@@ -66,6 +66,10 @@ export type CalendarDayLook = {
     inRange: boolean;
 };
 
+function isSolid(day: CalendarDayLook) {
+    return day.range ? day.rangeStart || day.rangeEnd : day.selected;
+}
+
 export function calendarDayClassName(day: CalendarDayLook) {
     const band = day.range && day.inRange;
     return [
@@ -81,7 +85,7 @@ export function calendarDayClassName(day: CalendarDayLook) {
 }
 
 export function calendarDayInnerClassName(size: CalendarSize, day: CalendarDayLook) {
-    const solid = day.range ? day.rangeStart || day.rangeEnd : day.selected;
+    const solid = isSolid(day);
     return [
         "relative flex items-center justify-center rounded-full text-sm transition-colors duration-100 ease-linear group-focus-visible/day:outline-2 group-focus-visible/day:outline-offset-2 group-focus-visible/day:outline-ring",
         cellSizeClassNames[size],
@@ -102,7 +106,7 @@ export function calendarDayInnerClassName(size: CalendarSize, day: CalendarDayLo
 }
 
 export function calendarDayDotClassName(day: CalendarDayLook) {
-    const solid = day.range ? day.rangeStart || day.rangeEnd : day.selected;
+    const solid = isSolid(day);
     return `absolute bottom-1 start-1/2 size-1.25 -translate-x-1/2 rounded-full rtl:translate-x-1/2 ${solid ? "bg-primary-foreground" : "bg-primary"} ${day.disabled ? "opacity-50" : ""}`;
 }
 

@@ -1,3 +1,5 @@
+import type { SelectSize } from "@registry/styles/select";
+
 export { selectSizeNames as tagSelectSizeNames } from "@registry/styles/select";
 
 export const tagSelectAvatarClassName =
@@ -16,7 +18,7 @@ export type TagSelectProps = {
     defaultValue?: string[];
     onValueChange?: (value: string[]) => void;
     placeholder?: string;
-    size?: "default" | "md" | "lg";
+    size?: SelectSize;
     avatars?: boolean;
     disabled?: boolean;
     name?: string;

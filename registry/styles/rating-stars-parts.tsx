@@ -1,6 +1,5 @@
 /* oxlint-disable shadcn/no-raw-colors -- Untitled's star is yellow-400; the clip mask is white. */
-import type { ComponentProps, SVGProps } from "react";
-import { useId } from "react";
+import { type ComponentProps, type SVGProps, useId } from "react";
 import { cn } from "@/lib/utils";
 import { getStarProgress, ratingStarsSizes, type ratingStarsSizeNames } from "./rating-stars";
 
@@ -12,7 +11,7 @@ function StarIcon({
     className,
     ...props
 }: SVGProps<SVGSVGElement> & { progress?: number }) {
-    const id = useId();
+    const clipId = `clip-${useId()}`;
     return (
         <svg
             viewBox="0 0 20 20"
@@ -22,11 +21,11 @@ function StarIcon({
             {...props}
         >
             <path d={starPath} className="fill-neutral-100 dark:fill-neutral-800" />
-            <g clipPath={`url(#clip-${id})`}>
+            <g clipPath={`url(#${clipId})`}>
                 <path d={starPath} fill="currentColor" />
             </g>
             <defs>
-                <clipPath id={`clip-${id}`}>
+                <clipPath id={clipId}>
                     <rect width={`${progress}%`} height="20" fill="white" />
                 </clipPath>
             </defs>

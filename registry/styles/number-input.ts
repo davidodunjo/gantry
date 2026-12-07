@@ -1,6 +1,6 @@
-import type { InputSize } from "@registry/styles/input";
+import { type InputSize, inputSizeNames } from "@registry/styles/input";
 
-export const numberInputSizeNames = ["default", "md", "lg"] as const;
+export { inputSizeNames as numberInputSizeNames };
 
 export type NumberInputSize = InputSize;
 

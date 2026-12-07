@@ -20,9 +20,11 @@ export const selectTriggerClassName = `${fieldClassName} ${fieldFocusClassName} 
 
 export const selectValueClassName = "flex min-w-0 flex-1 items-center gap-2 truncate";
 
+const smallIconClassName = "ms-auto size-4 stroke-[2.25px] text-icon";
+
 export const selectIconClassNames: Record<SelectSize, string> = {
-    default: "ms-auto size-4 stroke-[2.25px] text-icon",
-    md: "ms-auto size-4 stroke-[2.25px] text-icon",
+    default: smallIconClassName,
+    md: smallIconClassName,
     lg: "ms-auto size-5 text-icon",
 };
 
@@ -32,12 +34,22 @@ const listHeightClassNames: Record<SelectSize, string> = {
     lg: "max-h-[min(20rem,var(--available-height))]",
 };
 
+function popupClassName(size: SelectSize, layoutClassName: string) {
+    return `${layoutClassName} ${listHeightClassNames[size]} ${popupSurfaceClassName} ${popupMotionClassName}`;
+}
+
 export function selectContentClassName(size: SelectSize) {
-    return `relative isolate z-50 flex w-(--anchor-width) flex-col overflow-hidden ${listHeightClassNames[size]} ${popupSurfaceClassName} ${popupMotionClassName}`;
+    return popupClassName(
+        size,
+        "relative isolate z-50 flex w-(--anchor-width) flex-col overflow-hidden",
+    );
 }
 
 export function selectScrollingPopupClassName(size: SelectSize) {
-    return `scrollbar-hidden relative isolate z-50 flex w-(--anchor-width) flex-col gap-px overflow-x-hidden overflow-y-auto overscroll-contain p-1 ${listHeightClassNames[size]} ${popupSurfaceClassName} ${popupMotionClassName}`;
+    return popupClassName(
+        size,
+        "scrollbar-hidden relative isolate z-50 flex w-(--anchor-width) flex-col gap-px overflow-x-hidden overflow-y-auto overscroll-contain p-1",
+    );
 }
 
 export const selectListClassName =

@@ -84,15 +84,12 @@ function TagGroup({
 
     function toggle(tagValue: string) {
         const isSelected = value.includes(tagValue);
-        const next =
-            selectionMode === "multiple"
-                ? isSelected
-                    ? value.filter((item) => item !== tagValue)
-                    : [...value, tagValue]
-                : isSelected
-                  ? []
-                  : [tagValue];
         if (selectionMode === "single" && isSelected) return;
+        const next = isSelected
+            ? value.filter((item) => item !== tagValue)
+            : selectionMode === "multiple"
+              ? [...value, tagValue]
+              : [tagValue];
         setInnerValue(next);
         onValueChange?.(next);
     }

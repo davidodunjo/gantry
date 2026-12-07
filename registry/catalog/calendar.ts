@@ -4,6 +4,8 @@ import { z } from "zod";
 
 const isoDate = z.string().describe('An ISO date, like "2026-10-16".');
 
+const calendarValue = z.union([isoDate, z.array(isoDate), z.tuple([isoDate, isoDate]), z.null()]);
+
 export const calendarCatalogEntry = defineCatalogEntry({
     name: "calendar",
     title: "Calendar",
@@ -19,13 +21,10 @@ export const calendarCatalogEntry = defineCatalogEntry({
     ],
     props: z.object({
         mode: z.enum(["single", "multiple", "range"]).default("single"),
-        value: z
-            .union([isoDate, z.array(isoDate), z.tuple([isoDate, isoDate]), z.null()])
+        value: calendarValue
             .optional()
             .describe("One date, a sorted list for multiple, or [start, end] for range."),
-        defaultValue: z
-            .union([isoDate, z.array(isoDate), z.tuple([isoDate, isoDate]), z.null()])
-            .optional(),
+        defaultValue: calendarValue.optional(),
         month: z.string().optional().describe('The first month shown, like "2026-10".'),
         numberOfMonths: z.number().int().min(1).default(1),
         min: isoDate.optional(),

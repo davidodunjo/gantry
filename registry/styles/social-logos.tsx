@@ -1,9 +1,8 @@
 import type { SVGProps } from "react";
 
-export const GoogleLogo = ({
-    colorful,
-    ...props
-}: SVGProps<SVGSVGElement> & { colorful?: boolean }) => {
+type ColorfulLogoProps = SVGProps<SVGSVGElement> & { colorful?: boolean };
+
+export const GoogleLogo = ({ colorful, ...props }: ColorfulLogoProps) => {
     return (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
             <path
@@ -26,10 +25,7 @@ export const GoogleLogo = ({
     );
 };
 
-export const FigmaLogo = ({
-    colorful,
-    ...props
-}: SVGProps<SVGSVGElement> & { colorful?: boolean }) => {
+export const FigmaLogo = ({ colorful, ...props }: ColorfulLogoProps) => {
     return (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
             <path
@@ -69,10 +65,7 @@ export const FigmaLogoOutlined = (props: SVGProps<SVGSVGElement>) => {
     );
 };
 
-export const DribbleLogo = ({
-    colorful,
-    ...props
-}: SVGProps<SVGSVGElement> & { colorful?: boolean }) => {
+export const DribbleLogo = ({ colorful, ...props }: ColorfulLogoProps) => {
     return (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
             <path
@@ -89,10 +82,7 @@ export const DribbleLogo = ({
     );
 };
 
-export const FacebookLogo = ({
-    colorful,
-    ...props
-}: SVGProps<SVGSVGElement> & { colorful?: boolean }) => {
+export const FacebookLogo = ({ colorful, ...props }: ColorfulLogoProps) => {
     return (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
             <path

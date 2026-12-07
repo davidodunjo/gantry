@@ -1,17 +1,22 @@
 /* oxlint-disable shadcn/no-raw-colors */
 import type { SVGProps } from "react";
+
+const cardFramePath =
+    "M0.5 4C0.5 2.067 2.067 0.5 4 0.5H30C31.933 0.5 33.5 2.067 33.5 4V20C33.5 21.933 31.933 23.5 30 23.5H4C2.067 23.5 0.5 21.933 0.5 20V4Z";
+
+function CardFrame() {
+    return (
+        <>
+            <path d={cardFramePath} fill="white" />
+            <path d={cardFramePath} className="stroke-border" strokeWidth="0.75" />
+        </>
+    );
+}
+
 export function VisaIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg width="34" height="24" viewBox="0 0 34 24" fill="none" {...props}>
-            <path
-                d="M0.5 4C0.5 2.067 2.067 0.5 4 0.5H30C31.933 0.5 33.5 2.067 33.5 4V20C33.5 21.933 31.933 23.5 30 23.5H4C2.067 23.5 0.5 21.933 0.5 20V4Z"
-                fill="white"
-            />
-            <path
-                d="M0.5 4C0.5 2.067 2.067 0.5 4 0.5H30C31.933 0.5 33.5 2.067 33.5 4V20C33.5 21.933 31.933 23.5 30 23.5H4C2.067 23.5 0.5 21.933 0.5 20V4Z"
-                className="stroke-border"
-                strokeWidth="0.75"
-            />
+            <CardFrame />
             <path
                 fillRule="evenodd"
                 clipRule="evenodd"
@@ -25,15 +30,7 @@ export function VisaIcon(props: SVGProps<SVGSVGElement>) {
 export function MastercardIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg width="34" height="24" viewBox="0 0 34 24" fill="none" {...props}>
-            <path
-                d="M0.5 4C0.5 2.067 2.067 0.5 4 0.5H30C31.933 0.5 33.5 2.067 33.5 4V20C33.5 21.933 31.933 23.5 30 23.5H4C2.067 23.5 0.5 21.933 0.5 20V4Z"
-                fill="white"
-            />
-            <path
-                d="M0.5 4C0.5 2.067 2.067 0.5 4 0.5H30C31.933 0.5 33.5 2.067 33.5 4V20C33.5 21.933 31.933 23.5 30 23.5H4C2.067 23.5 0.5 21.933 0.5 20V4Z"
-                className="stroke-border"
-                strokeWidth="0.75"
-            />
+            <CardFrame />
             <path
                 fillRule="evenodd"
                 clipRule="evenodd"
@@ -76,15 +73,7 @@ export function AmexIcon(props: SVGProps<SVGSVGElement>) {
 export function DiscoverIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg width="34" height="24" viewBox="0 0 34 24" fill="none" {...props}>
-            <path
-                d="M0.5 4C0.5 2.067 2.067 0.5 4 0.5H30C31.933 0.5 33.5 2.067 33.5 4V20C33.5 21.933 31.933 23.5 30 23.5H4C2.067 23.5 0.5 21.933 0.5 20V4Z"
-                fill="white"
-            />
-            <path
-                d="M0.5 4C0.5 2.067 2.067 0.5 4 0.5H30C31.933 0.5 33.5 2.067 33.5 4V20C33.5 21.933 31.933 23.5 30 23.5H4C2.067 23.5 0.5 21.933 0.5 20V4Z"
-                className="stroke-border"
-                strokeWidth="0.75"
-            />
+            <CardFrame />
             <path d="M14 23L33 17.25V20C33 21.6569 31.6569 23 30 23H14Z" fill="#FD6020" />
             <path
                 fillRule="evenodd"

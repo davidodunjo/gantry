@@ -75,7 +75,7 @@ function FileUploadDropZone({
     const [dragging, setDragging] = useState(false);
     const [invalid, setInvalid] = useState(false);
 
-    function process(list: File[]) {
+    function handleFiles(list: File[]) {
         const files = multiple ? list : list.slice(0, 1);
         const accepted: File[] = [];
         const unaccepted: File[] = [];
@@ -115,7 +115,7 @@ function FileUploadDropZone({
             onDragEnd={leave}
             onDrop={(event) => {
                 leave(event);
-                if (!disabled) process(Array.from(event.dataTransfer.files));
+                if (!disabled) handleFiles(Array.from(event.dataTransfer.files));
             }}
             className={cn("group/upload", fileUploadDropZoneClassName, className)}
         >
@@ -132,7 +132,7 @@ function FileUploadDropZone({
                         disabled={disabled}
                         accept={accept}
                         multiple={multiple}
-                        onChange={(event) => process(Array.from(event.target.files ?? []))}
+                        onChange={(event) => handleFiles(Array.from(event.target.files ?? []))}
                     />
                     <label htmlFor={id} className={fileUploadLinkClassName}>
                         Click to upload
@@ -146,6 +146,12 @@ function FileUploadDropZone({
         </div>
     );
 }
+
+const uploadStatuses = {
+    failed: { Icon: XCircle, label: "Failed", className: "text-destructive" },
+    complete: { Icon: CheckCircle, label: "Complete", className: "text-secondary-foreground" },
+    uploading: { Icon: UploadCloud02, label: "Uploading...", className: "text-icon-hover" },
+};
 
 type FileUploadItemViewProps = FileUploadItemProps & { deleteAction: ReactNode };
 
@@ -161,22 +167,14 @@ function FileUploadItemView({
 }: FileUploadItemViewProps) {
     const complete = progress >= 100;
     const fillFailed = variant === "fill" && failed;
-    const status = failed ? (
-        <span className={cn(fileUploadStatusClassName, "text-destructive")}>
-            <XCircle aria-hidden="true" />
-            Failed
-        </span>
-    ) : complete ? (
-        <span className={cn(fileUploadStatusClassName, "text-secondary-foreground")}>
-            <CheckCircle aria-hidden="true" />
-            Complete
-        </span>
-    ) : (
-        <span className={cn(fileUploadStatusClassName, "text-icon-hover")}>
-            <UploadCloud02 aria-hidden="true" />
-            Uploading...
-        </span>
-    );
+    const status = uploadStatuses[failed ? "failed" : complete ? "complete" : "uploading"];
+    const progressbarProps = {
+        role: "progressbar",
+        "aria-label": name,
+        "aria-valuenow": progress,
+        "aria-valuemin": 0,
+        "aria-valuemax": 100,
+    } as const;
 
     return (
         <li
@@ -188,11 +186,7 @@ function FileUploadItemView({
             {variant === "fill" && (
                 <>
                     <div
-                        role="progressbar"
-                        aria-label={name}
-                        aria-valuenow={progress}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
+                        {...progressbarProps}
                         data-complete={complete || undefined}
                         style={{ "--upload-left": `${100 - progress}%` } as CSSProperties}
                         className={fileUploadFillClassName}
@@ -222,7 +216,12 @@ function FileUploadItemView({
                             {!fillFailed && (
                                 <>
                                     <span aria-hidden="true" className="h-3 w-px bg-input" />
-                                    {status}
+                                    <span
+                                        className={cn(fileUploadStatusClassName, status.className)}
+                                    >
+                                        <status.Icon aria-hidden="true" />
+                                        {status.label}
+                                    </span>
                                 </>
                             )}
                         </div>
@@ -231,14 +230,7 @@ function FileUploadItemView({
                 </div>
                 {variant === "bar" && !failed && (
                     <div className={fileUploadBarClassName}>
-                        <div
-                            role="progressbar"
-                            aria-label={name}
-                            aria-valuenow={progress}
-                            aria-valuemin={0}
-                            aria-valuemax={100}
-                            className={fileUploadBarTrackClassName}
-                        >
+                        <div {...progressbarProps} className={fileUploadBarTrackClassName}>
                             <div
                                 className={fileUploadBarIndicatorClassName}
                                 style={{ "--upload-progress": `${progress}%` } as CSSProperties}

@@ -53,4 +53,4 @@ export const itemActionsClassName = "flex shrink-0 items-center gap-2";
 
 export const itemHeaderClassName = "flex basis-full items-center justify-between gap-2";
 
-export const itemFooterClassName = "flex basis-full items-center justify-between gap-2";
+export const itemFooterClassName = itemHeaderClassName;

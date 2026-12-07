@@ -33,16 +33,10 @@ export const badgeGroupVariants = cva(
         compoundVariants: [
             {
                 align: "leading",
-                size: "default",
+                size: ["default", "md"],
                 className: "py-1 pr-2 pl-1 has-[>[data-slot=badge-group-addon]:only-child]:pr-1",
             },
-            {
-                align: "leading",
-                size: "md",
-                className: "py-1 pr-2 pl-1 has-[>[data-slot=badge-group-addon]:only-child]:pr-1",
-            },
-            { align: "trailing", size: "default", className: "py-1 pr-1 pl-3" },
-            { align: "trailing", size: "md", className: "py-1 pr-1 pl-3" },
+            { align: "trailing", size: ["default", "md"], className: "py-1 pr-1 pl-3" },
             { variant: "outline", align: "trailing", size: "default", className: "pl-2.5" },
         ],
         defaultVariants: { variant: "default", size: "default", align: "leading" },

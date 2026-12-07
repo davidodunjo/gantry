@@ -11,10 +11,10 @@ export const carouselArrowClassName =
     "absolute z-10 flex size-9 cursor-pointer items-center justify-center rounded-full bg-background/90 text-secondary-foreground outline-ring transition-[color,background-color,opacity] duration-100 ease-linear not-aria-disabled:hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-0 data-disabled:pointer-events-none data-disabled:opacity-0 [&_svg]:size-5";
 
 export const carouselPreviousClassName =
-    "start-2 top-1/2 -translate-y-1/2 group-data-[orientation=vertical]/carousel:start-auto group-data-[orientation=vertical]/carousel:left-1/2 group-data-[orientation=vertical]/carousel:top-2 group-data-[orientation=vertical]/carousel:-translate-x-1/2 group-data-[orientation=vertical]/carousel:translate-y-0 ";
+    "start-2 top-1/2 -translate-y-1/2 group-data-[orientation=vertical]/carousel:start-auto group-data-[orientation=vertical]/carousel:left-1/2 group-data-[orientation=vertical]/carousel:top-2 group-data-[orientation=vertical]/carousel:-translate-x-1/2 group-data-[orientation=vertical]/carousel:translate-y-0";
 
 export const carouselNextClassName =
-    "end-2 top-1/2 -translate-y-1/2 group-data-[orientation=vertical]/carousel:end-auto group-data-[orientation=vertical]/carousel:start-auto group-data-[orientation=vertical]/carousel:left-1/2 group-data-[orientation=vertical]/carousel:top-auto group-data-[orientation=vertical]/carousel:bottom-2 group-data-[orientation=vertical]/carousel:-translate-x-1/2 group-data-[orientation=vertical]/carousel:translate-y-0 ";
+    "end-2 top-1/2 -translate-y-1/2 group-data-[orientation=vertical]/carousel:end-auto group-data-[orientation=vertical]/carousel:start-auto group-data-[orientation=vertical]/carousel:left-1/2 group-data-[orientation=vertical]/carousel:top-auto group-data-[orientation=vertical]/carousel:bottom-2 group-data-[orientation=vertical]/carousel:-translate-x-1/2 group-data-[orientation=vertical]/carousel:translate-y-0";
 
 export const carouselIndicatorGroupClassName = "mt-3 flex items-center justify-center gap-2";
 

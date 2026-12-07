@@ -54,13 +54,12 @@ function SelectScrollArrow({ direction, className, children }: SelectScrollArrow
         const list = listRef?.current;
         if (!list) return;
 
-        function updateVisibility() {
-            if (!list) return;
+        const updateVisibility = () => {
             const maxScrollTop = list.scrollHeight - list.clientHeight;
             setIsVisible(
                 direction === "up" ? list.scrollTop > 1 : list.scrollTop < maxScrollTop - 1,
             );
-        }
+        };
 
         updateVisibility();
         list.addEventListener("scroll", updateVisibility, { passive: true });
