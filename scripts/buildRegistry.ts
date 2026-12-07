@@ -1,9 +1,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import type { CatalogEntry } from "../registry/catalog/schema";
-import { siteUrl as defaultSiteUrl } from "../src/lib/registry";
+import { siteUrl } from "../src/lib/registry";
 
-const siteUrl = process.env.REGISTRY_SITE_URL ?? defaultSiteUrl;
 const buildDirectory = ".registry-build";
 const stylesDirectory = resolve("registry/styles");
 const providedPackages = new Set(["react", "react-dom"]);
