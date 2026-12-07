@@ -19,15 +19,15 @@ function HoverCardTrigger(props: ComponentProps<typeof HoverCardTriggerPrimitive
 
 function HoverCardContent({
     className,
-    side = "bottom",
     align = "center",
+    side = "bottom",
     sideOffset = 4,
     ...props
 }: Styled<ComponentProps<typeof HoverCardContentPrimitive>>) {
     return (
         <HoverCardContentPrimitive
-            side={side}
             align={align}
+            side={side}
             sideOffset={sideOffset}
             className={cn(hoverCardContentClassName, className)}
             {...props}

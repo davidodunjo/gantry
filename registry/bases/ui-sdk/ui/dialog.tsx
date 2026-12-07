@@ -64,7 +64,7 @@ function DialogContent({
             <DialogContentPrimitive className={cn(dialogContentClassName, className)} {...props}>
                 {children}
                 {showCloseButton && (
-                    <DialogClosePrimitive
+                    <DialogClose
                         aria-label="Close"
                         render={
                             <Button
@@ -75,7 +75,7 @@ function DialogContent({
                         }
                     >
                         <XClose />
-                    </DialogClosePrimitive>
+                    </DialogClose>
                 )}
             </DialogContentPrimitive>
         </>

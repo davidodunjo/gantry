@@ -1,11 +1,10 @@
 import { ContextMenu as MenuPrimitive } from "@base-ui/react/context-menu";
-import { Menu } from "@base-ui/react/menu";
 import {
     contextMenuContentClassName,
     contextMenuTriggerClassName,
     menuCheckItemClassName,
-    menuGroupClassName,
     menuContentClassName,
+    menuGroupClassName,
     menuItemClassName,
     menuItemIndicatorClassName,
     menuLabelClassName,
@@ -216,9 +215,9 @@ function ContextMenuRadioItem({
     );
 }
 
-function ContextMenuSeparator({ className, ...props }: Styled<Menu.Separator.Props>) {
+function ContextMenuSeparator({ className, ...props }: Styled<MenuPrimitive.Separator.Props>) {
     return (
-        <Menu.Separator
+        <MenuPrimitive.Separator
             data-slot="context-menu-separator"
             className={cn(menuSeparatorClassName, className)}
             {...props}

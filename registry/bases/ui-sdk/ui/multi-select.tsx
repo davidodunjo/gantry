@@ -66,7 +66,7 @@ function MultiSelect({
         <SelectPrimitive<string, true>
             multiple
             value={value}
-            onValueChange={(next) => commit(next)}
+            onValueChange={commit}
             disabled={disabled}
             name={name}
             filter="contains"

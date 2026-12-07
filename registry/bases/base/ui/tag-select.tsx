@@ -37,7 +37,7 @@ function TagSelect({
             itemToStringLabel={(item) => byValue.get(item)?.label ?? item}
             value={value}
             defaultValue={defaultValue}
-            onValueChange={(next) => onValueChange?.(next)}
+            onValueChange={onValueChange}
             disabled={disabled}
             name={name}
         >

@@ -44,16 +44,17 @@ function SocialButton({
     const isBrand = theme === "brand";
     const isIconOnly = !children;
     const Logo = social === "figma" && theme === "gray" ? FigmaLogoOutlined : logos[social];
+    const isMonochrome = social === "apple" || social === "twitter";
     const isColourful =
         (isBrand && (social === "google" || social === "figma")) ||
-        (theme === "color" && social !== "apple" && social !== "twitter");
+        (theme === "color" && !isMonochrome);
     const isSolid = isBrand && social !== "google";
 
     return (
         <Button
             data-social={social}
             variant={isSolid ? "default" : "outline"}
-            size={isIconOnly ? (size === "md" ? "icon-md" : "icon-lg") : size}
+            size={isIconOnly ? `icon-${size}` : size}
             className={cn(
                 socialLabelGapClassNames[size],
                 !isIconOnly && socialPaddingClassNames[size],
@@ -67,9 +68,7 @@ function SocialButton({
                 aria-hidden="true"
                 className={cn(
                     socialLogoClassNames[size],
-                    theme === "color" &&
-                        (social === "apple" || social === "twitter") &&
-                        "text-foreground",
+                    theme === "color" && isMonochrome && "text-foreground",
                 )}
                 {...(isColourful ? { colorful: true } : {})}
             />

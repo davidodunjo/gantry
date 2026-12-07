@@ -33,10 +33,10 @@ function TagSelect({
         <Combobox<string, true>
             multiple
             size={size}
+            itemToLabel={(item) => byValue.get(item)?.label ?? item}
             value={value}
             defaultValue={defaultValue}
-            onValueChange={(next) => onValueChange?.(next)}
-            itemToLabel={(item) => byValue.get(item)?.label ?? item}
+            onValueChange={onValueChange}
             disabled={disabled}
             name={name}
         >

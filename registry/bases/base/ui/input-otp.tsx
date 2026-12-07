@@ -51,8 +51,8 @@ function InputOTP({
                 length={maxLength}
                 validationType={validationTypes[pattern]}
                 className={cn(inputOtpClassName, className)}
-                onValueChange={(value) => onChange?.(value)}
-                onValueComplete={(value) => onComplete?.(value)}
+                onValueChange={onChange}
+                onValueComplete={onComplete}
                 {...props}
             />
         </InputOtpContext.Provider>

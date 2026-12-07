@@ -8,8 +8,9 @@ import {
 } from "@registry/styles/slider";
 import { cn } from "@/lib/utils";
 
-type SliderProps = Omit<SliderPrimitive.Root.Props, "className"> & {
-    className?: string;
+type Styled<Props> = Omit<Props, "className"> & { className?: string };
+
+type SliderProps = Styled<SliderPrimitive.Root.Props> & {
     thumbLabels?: string[];
 };
 

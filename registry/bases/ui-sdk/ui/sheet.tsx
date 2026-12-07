@@ -64,7 +64,7 @@ function SheetContent({
             >
                 {children}
                 {showCloseButton && (
-                    <DialogClose
+                    <SheetClose
                         aria-label="Close"
                         render={
                             <Button
@@ -75,7 +75,7 @@ function SheetContent({
                         }
                     >
                         <XClose />
-                    </DialogClose>
+                    </SheetClose>
                 )}
             </DialogContent>
         </>

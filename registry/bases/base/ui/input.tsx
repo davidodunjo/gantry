@@ -5,10 +5,9 @@ import { cn } from "@/lib/utils";
 
 type InputProps = Omit<ComponentProps<"input">, "size"> & { size?: InputSize };
 
-function Input({ className, size = "default", type, ...props }: InputProps) {
+function Input({ className, size = "default", ...props }: InputProps) {
     return (
         <InputPrimitive
-            type={type}
             data-slot="input"
             data-size={size}
             className={cn(inputClassName(size), className)}

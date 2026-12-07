@@ -8,6 +8,7 @@ import {
     carouselNextClassName,
     carouselPreviousClassName,
     carouselViewportClassName,
+    type CarouselOrientation,
 } from "@registry/styles/carousel";
 import {
     Carousel as CarouselPrimitive,
@@ -25,7 +26,7 @@ import { cn } from "@/lib/utils";
 
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-const OrientationContext = createContext<"horizontal" | "vertical">("horizontal");
+const OrientationContext = createContext<CarouselOrientation>("horizontal");
 
 function Carousel({
     className,

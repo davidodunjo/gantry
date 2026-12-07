@@ -31,9 +31,9 @@ type Styled<Props> = Omit<Props, "className" | "children"> & {
 };
 
 function NavigationMenu({
+    sideOffset = 8,
     className,
     children,
-    sideOffset = 8,
     ...props
 }: Styled<ComponentProps<typeof NavigationMenuPrimitive>> & { sideOffset?: number }) {
     return (

@@ -62,8 +62,7 @@ function SheetContent({
             >
                 {children}
                 {showCloseButton && (
-                    <SheetPrimitive.Close
-                        data-slot="sheet-close"
+                    <SheetClose
                         aria-label="Close"
                         render={
                             <Button
@@ -74,7 +73,7 @@ function SheetContent({
                         }
                     >
                         <XClose />
-                    </SheetPrimitive.Close>
+                    </SheetClose>
                 )}
             </SheetPrimitive.Popup>
         </SheetPortal>
