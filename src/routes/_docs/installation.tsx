@@ -31,7 +31,7 @@ function InstallationPage() {
                 variants={itemVariants}
                 className="mt-3 text-[34px] leading-[1.08] tracking-[-0.03em] text-balance text-foreground sm:text-[40px]"
             >
-                Built on shadcn. Styled like Untitled UI.
+                shadcn is the foundation. Gantry is the design system.
             </motion.h1>
 
             <motion.p variants={itemVariants} className="mt-5">
