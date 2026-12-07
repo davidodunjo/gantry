@@ -62,11 +62,14 @@ function ResizablePanel({
     );
 }
 
-function panelsAround(handle: HTMLElement) {
+function isPanel(element: Element | null): element is HTMLElement {
+    return element instanceof HTMLElement && element.dataset.slot === "resizable-panel";
+}
+
+function panelsAround(handle: HTMLElement): [HTMLElement, HTMLElement] | null {
     const before = handle.previousElementSibling;
     const after = handle.nextElementSibling;
-
-    return before instanceof HTMLElement && after instanceof HTMLElement ? [before, after] : null;
+    return isPanel(before) && isPanel(after) ? [before, after] : null;
 }
 
 function ResizableHandle({
@@ -79,15 +82,19 @@ function ResizableHandle({
     const [dragging, setDragging] = useState(false);
     const horizontal = direction === "horizontal";
 
+    function lengthOf(element: HTMLElement | null) {
+        if (!element) return 0;
+        return horizontal ? element.clientWidth : element.clientHeight;
+    }
+
+    function forwardOf(handle: HTMLElement) {
+        return horizontal && getComputedStyle(handle).direction === "rtl" ? -1 : 1;
+    }
+
     function move(handle: HTMLElement, start: [number, number], delta: number) {
         const panels = panelsAround(handle);
-        const group = handle.parentElement;
-
-        if (!panels || !group) {
-            return;
-        }
-
-        const groupSize = horizontal ? group.clientWidth : group.clientHeight;
+        if (!panels) return;
+        const groupSize = lengthOf(handle.parentElement);
         const total = start[0] + start[1];
         const bounds = panels.map((panel) => ({
             min: (Number(panel.dataset.minSize) / 100) * groupSize,
@@ -96,65 +103,45 @@ function ResizableHandle({
         const lower = Math.max(bounds[0].min, total - bounds[1].max);
         const upper = Math.min(bounds[0].max, total - bounds[1].min);
         const first = Math.min(Math.max(start[0] + delta, lower), Math.max(lower, upper));
-
         panels[0].style.flexGrow = String(first);
         panels[1].style.flexGrow = String(total - first);
     }
 
     function sizes(handle: HTMLElement): [number, number] | null {
         const panels = panelsAround(handle);
-
-        if (!panels) {
-            return null;
-        }
-
-        const all = [...(handle.parentElement?.children ?? [])].filter(
-            (panel): panel is HTMLElement =>
-                panel instanceof HTMLElement && panel.dataset.slot === "resizable-panel",
-        );
+        if (!panels) return null;
+        const all = [...(handle.parentElement?.children ?? [])].filter(isPanel);
         const measured = all.map((panel) => {
             const rect = panel.getBoundingClientRect();
-
             return horizontal ? rect.width : rect.height;
         });
-
         all.forEach((panel, index) => {
             panel.style.flexGrow = String(measured[index]);
         });
-
-        const before = measured[all.indexOf(panels[0])];
-        const after = measured[all.indexOf(panels[1])];
-
-        return [before, after];
+        return [measured[all.indexOf(panels[0])], measured[all.indexOf(panels[1])]];
     }
 
     function onPointerDown(event: PointerEvent<HTMLDivElement>) {
         const handle = event.currentTarget;
         const start = sizes(handle);
-
-        if (!start) {
-            return;
-        }
-
+        if (!start) return;
         const origin = horizontal ? event.clientX : event.clientY;
+        const forward = forwardOf(handle);
 
         handle.setPointerCapture(event.pointerId);
         setDragging(true);
 
-        function onMove(next: globalThis.PointerEvent) {
-            move(
-                handle,
-                start as [number, number],
-                (horizontal ? next.clientX : next.clientY) - origin,
-            );
-        }
+        const onMove = (next: globalThis.PointerEvent) => {
+            const position = horizontal ? next.clientX : next.clientY;
+            move(handle, start, (position - origin) * forward);
+        };
 
-        function onUp() {
+        const onUp = () => {
             setDragging(false);
             handle.removeEventListener("pointermove", onMove);
             handle.removeEventListener("pointerup", onUp);
             handle.removeEventListener("pointercancel", onUp);
-        }
+        };
 
         handle.addEventListener("pointermove", onMove);
         handle.addEventListener("pointerup", onUp);
@@ -163,32 +150,15 @@ function ResizableHandle({
 
     function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
         const handle = event.currentTarget;
-        const group = handle.parentElement;
-        const step =
-            (event.shiftKey ? 0.1 : 0.05) *
-            (horizontal ? (group?.clientWidth ?? 0) : (group?.clientHeight ?? 0));
-        const keys = horizontal
-            ? { ArrowLeft: -step, ArrowRight: step }
-            : { ArrowUp: -step, ArrowDown: step };
-        const limit = horizontal ? group?.clientWidth : group?.clientHeight;
-        const delta =
-            event.key === "Home"
-                ? -(limit ?? 0)
-                : event.key === "End"
-                  ? (limit ?? 0)
-                  : keys[event.key as keyof typeof keys];
-
-        if (delta === undefined) {
-            return;
-        }
-
+        const groupSize = lengthOf(handle.parentElement);
+        const step = (event.shiftKey ? 0.1 : 0.05) * groupSize * forwardOf(handle);
+        const deltas: Record<string, number> = horizontal
+            ? { ArrowLeft: -step, ArrowRight: step, Home: -groupSize, End: groupSize }
+            : { ArrowUp: -step, ArrowDown: step, Home: -groupSize, End: groupSize };
+        if (!Object.hasOwn(deltas, event.key)) return;
         event.preventDefault();
-
         const start = sizes(handle);
-
-        if (start) {
-            move(handle, start, delta);
-        }
+        if (start) move(handle, start, deltas[event.key]);
     }
 
     return (

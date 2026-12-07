@@ -4,11 +4,19 @@ import {
     dateInputSegmentClassName,
     dateInputSegmentsClassName,
 } from "@registry/styles/date-input";
-import { DateInput as DateInputPrimitive, DateInputSegment } from "@ui-sdk/react/date-input";
+import {
+    DateInput as DateInputPrimitive,
+    DateInputSegment,
+    type DateInputSegmentType,
+} from "@ui-sdk/react/date-input";
 import { Calendar } from "@untitledui/icons";
 import { cn } from "@/lib/utils";
 
-const placeholders = { year: "yyyy", month: "mm", day: "dd" };
+const segmentPlaceholders: Partial<Record<DateInputSegmentType, string>> = {
+    year: "yyyy",
+    month: "mm",
+    day: "dd",
+};
 
 function DateInput({
     size = "default",
@@ -33,9 +41,7 @@ function DateInput({
                                 key={segment.key}
                                 segment={segment}
                                 placeholder={
-                                    segment.editable
-                                        ? placeholders[segment.type as keyof typeof placeholders]
-                                        : undefined
+                                    segment.editable ? segmentPlaceholders[segment.type] : undefined
                                 }
                                 className={dateInputSegmentClassName}
                             />

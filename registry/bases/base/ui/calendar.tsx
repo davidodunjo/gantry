@@ -82,7 +82,8 @@ function Calendar({
     const lastVisible = addDays(addMonths(firstVisible, numberOfMonths), -1);
     const visible = (date: string) => date >= firstVisible && date <= lastVisible;
 
-    const tabbable = visible(focused) ? focused : (firstDate(value) ?? firstVisible);
+    const tabbable =
+        [focused, firstDate(value)].find((date) => date && visible(date)) ?? firstVisible;
 
     useEffect(() => {
         if (!moveFocus.current) return;
@@ -108,7 +109,7 @@ function Calendar({
         if (!pickable(date)) return;
         if (mode === "single") return commit(date);
         if (mode === "multiple") {
-            const list = Array.isArray(value) ? (value as string[]) : [];
+            const list = Array.isArray(value) ? value : [];
             return commit(
                 list.includes(date) ? list.filter((item) => item !== date) : [...list, date].sort(),
             );
@@ -121,17 +122,18 @@ function Calendar({
 
     function focusDate(date: string) {
         const next = clampDate(date, min, max);
-        moveFocus.current = true;
+        moveFocus.current = next !== focused;
         setFocused(next);
         if (range && anchor) setHovered(next);
         if (next < firstVisible) showMonth(next.slice(0, 7));
         else if (next > lastVisible) showMonth(addMonths(next, 1 - numberOfMonths).slice(0, 7));
     }
 
-    function onDayKeyDown(event: KeyboardEvent, date: string) {
+    function onDayKeyDown(event: KeyboardEvent<HTMLElement>, date: string) {
+        const forward = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
         const moves: Record<string, () => string> = {
-            ArrowLeft: () => addDays(date, -1),
-            ArrowRight: () => addDays(date, 1),
+            ArrowLeft: () => addDays(date, -forward),
+            ArrowRight: () => addDays(date, forward),
             ArrowUp: () => addDays(date, -7),
             ArrowDown: () => addDays(date, 7),
             PageUp: () => addMonths(date, event.shiftKey ? -12 : -1),
@@ -161,8 +163,11 @@ function Calendar({
         return Array.isArray(value) && value.length === 2 ? value : [null, null];
     })();
 
+    const inRange = (date: string) =>
+        !!rangeStart && !!rangeEnd && date >= rangeStart && date <= rangeEnd;
+
     const isSelected = (date: string) => {
-        if (range) return !!rangeStart && !!rangeEnd && date >= rangeStart && date <= rangeEnd;
+        if (range) return inRange(date);
         if (Array.isArray(value)) return value.includes(date);
         return value === date;
     };
@@ -272,11 +277,7 @@ function Calendar({
                                                     disabled: disabled || outOfBounds(date),
                                                     rangeStart: date === rangeStart,
                                                     rangeEnd: date === rangeEnd,
-                                                    inRange:
-                                                        !!rangeStart &&
-                                                        !!rangeEnd &&
-                                                        date >= rangeStart &&
-                                                        date <= rangeEnd,
+                                                    inRange: inRange(date),
                                                 };
                                                 const dotted =
                                                     look.today || highlightedDates?.includes(date);

@@ -37,9 +37,9 @@ type PaginationProps = Omit<
 
 function Pagination({
     className,
-    pageCount,
     page: pageProp,
     defaultPage = 1,
+    pageCount,
     onPageChange,
     layout = "default",
     rounded = false,

@@ -16,7 +16,7 @@ import {
     calendarWeekdayClassName,
     calendarWeekdayInnerClassName,
 } from "@registry/styles/calendar";
-import { addMonths, formatMonth, todayISO } from "@registry/styles/calendar-dates";
+import { addMonths, formatMonth, isISODate, todayISO } from "@registry/styles/calendar-dates";
 import {
     type CalendarDayState,
     CalendarDay as CalendarDayPrimitive,
@@ -25,7 +25,6 @@ import {
     CalendarNext,
     CalendarPrevious,
     Calendar as CalendarPrimitive,
-    type CalendarValue as CalendarPrimitiveValue,
     CalendarWeekday,
     CalendarWeekdays,
     CalendarWeeks,
@@ -50,6 +49,7 @@ function Calendar({
     numberOfMonths = 1,
     showOutsideDays,
     highlightedDates,
+    locale,
     size = "default",
     className,
     children,
@@ -66,15 +66,16 @@ function Calendar({
         <CalendarPrimitive
             data-size={size}
             mode={mode}
-            value={value as CalendarPrimitiveValue | undefined}
-            defaultValue={defaultValue as CalendarPrimitiveValue | undefined}
-            onValueChange={(next) => onValueChange?.(next as CalendarValue)}
+            value={value}
+            defaultValue={defaultValue}
+            onValueChange={onValueChange}
             month={shownMonth}
             onMonthChange={(next) => {
                 setOwnMonth(next);
                 onMonthChange?.(next);
             }}
             months={numberOfMonths}
+            locale={locale}
             weekdayFormat="two-letter"
             showOutsideDays={showOutsideDays ?? !range}
             className={cn(calendarClassName(size), className)}
@@ -96,10 +97,7 @@ function Calendar({
                                 </CalendarPrevious>
                             )}
                             <span aria-hidden="true" className={calendarHeadingClassName}>
-                                {formatMonth(
-                                    `${addMonths(`${shownMonth}-01`, offset)}`,
-                                    props.locale,
-                                )}
+                                {formatMonth(addMonths(`${shownMonth}-01`, offset), locale)}
                             </span>
                             {offset === numberOfMonths - 1 && (
                                 <CalendarNext
@@ -184,8 +182,9 @@ function dayLook(state: CalendarDayState, range: boolean): CalendarDayLook {
     };
 }
 
-function firstDate(value: CalendarProps["value"]) {
-    return Array.isArray(value) ? value[0] : (value ?? undefined);
+function firstDate(value: CalendarValue | undefined) {
+    const date = Array.isArray(value) ? value[0] : value;
+    return isISODate(date) ? date : undefined;
 }
 
 export { Calendar };
