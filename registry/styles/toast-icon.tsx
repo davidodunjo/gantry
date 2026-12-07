@@ -9,8 +9,12 @@ const icons = {
     loading: Loading02,
 };
 
+function isIconType(type: string): type is keyof typeof icons {
+    return Object.hasOwn(icons, type);
+}
+
 function ToastIcon({ type }: { type?: string }) {
-    const Icon = type ? icons[type as keyof typeof icons] : undefined;
+    const Icon = type && isIconType(type) ? icons[type] : undefined;
     if (!Icon) return null;
 
     return (

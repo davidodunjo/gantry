@@ -34,11 +34,11 @@ function CommandTabs({
     }
 
     useEffect(() => {
-        const command = listRef.current?.closest("[data-slot=command]");
+        const command = listRef.current?.closest<HTMLElement>("[data-slot=command]");
         if (!command) return;
 
-        function onKeyDown(event: Event) {
-            const { key, target } = event as KeyboardEvent;
+        function onKeyDown(event: KeyboardEvent) {
+            const { key, target } = event;
             if (
                 (key !== "ArrowLeft" && key !== "ArrowRight") ||
                 !(target instanceof HTMLInputElement)

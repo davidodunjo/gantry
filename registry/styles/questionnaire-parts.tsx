@@ -6,7 +6,6 @@ import {
     type ReactNode,
     use,
     useId,
-    useRef,
     useState,
 } from "react";
 import { cn } from "@/lib/utils";
@@ -134,10 +133,13 @@ function QuestionnaireOptions({ className, onKeyDown, ...props }: ComponentProps
     function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
         onKeyDown?.(event);
         const digit = Number(event.key);
-        const target = event.target as HTMLElement;
         if (!Number.isInteger(digit) || digit < 1 || event.metaKey || event.ctrlKey || event.altKey)
             return;
-        if (target.closest("input, textarea, select, [contenteditable]")) return;
+        if (
+            event.target instanceof Element &&
+            event.target.closest("input, textarea, select, [contenteditable]")
+        )
+            return;
         const option = event.currentTarget.querySelectorAll<HTMLElement>(
             '[data-slot="questionnaire-option"]',
         )[digit - 1];
@@ -176,7 +178,6 @@ function QuestionnaireOption({
     ...props
 }: QuestionnaireOptionProps) {
     const { value: selected, isMultiple, toggle } = useQuestionnaire();
-    const ref = useRef<HTMLButtonElement>(null);
     const isChecked = selected.includes(value);
     const isTabStop = isMultiple || isChecked || selected.length === 0;
 
@@ -186,7 +187,7 @@ function QuestionnaireOption({
         const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
         if (!step) return;
         const rows = [
-            ...(ref.current?.parentElement?.querySelectorAll<HTMLButtonElement>(
+            ...(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
                 '[data-slot="questionnaire-option"]:not([data-disabled])',
             ) ?? []),
         ];
@@ -198,7 +199,6 @@ function QuestionnaireOption({
 
     return (
         <button
-            ref={ref}
             type="button"
             role={isMultiple ? "checkbox" : "radio"}
             aria-checked={isChecked}

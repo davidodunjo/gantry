@@ -4,6 +4,7 @@ import {
     type ProgressCircleSize,
     progressCircleBarClassName,
     progressCircleLabelVariants,
+    type progressCircleShapeNames,
     progressCircleSizes,
     progressCircleTrackClassName,
     progressCircleValueVariants,
@@ -14,7 +15,7 @@ type ProgressCircleProps = Omit<ComponentProps<"div">, "children"> & {
     min?: number;
     max?: number;
     size?: ProgressCircleSize;
-    shape?: "circle" | "half";
+    shape?: (typeof progressCircleShapeNames)[number];
     label?: string;
     children?: ReactNode;
 };
@@ -32,7 +33,7 @@ function ProgressCircle({
 }: ProgressCircleProps) {
     const { strokeWidth, radius } = progressCircleSizes[size];
     const clamped = Math.min(Math.max(value, min), max);
-    const percentage = Math.round(((clamped - min) * 100) / (max - min));
+    const percentage = max === min ? 0 : Math.round(((clamped - min) * 100) / (max - min));
     const diameter = 2 * radius + strokeWidth;
     const center = diameter / 2;
     const isHalf = shape === "half";
@@ -45,6 +46,19 @@ function ProgressCircle({
         strokeDasharray: 100,
         strokeLinecap: "round" as const,
     };
+    const renderStroke = (className: string, strokeDashoffset?: number) =>
+        isHalf ? (
+            <path d={arc} className={className} strokeDashoffset={strokeDashoffset} {...shared} />
+        ) : (
+            <circle
+                cx={center}
+                cy={center}
+                r={radius}
+                className={className}
+                strokeDashoffset={strokeDashoffset}
+                {...shared}
+            />
+        );
 
     return (
         <div
@@ -65,35 +79,8 @@ function ProgressCircle({
                 height={height}
                 viewBox={`0 0 ${diameter} ${height}`}
             >
-                {isHalf ? (
-                    <>
-                        <path d={arc} className={progressCircleTrackClassName} {...shared} />
-                        <path
-                            d={arc}
-                            className={progressCircleBarClassName}
-                            strokeDashoffset={100 - percentage}
-                            {...shared}
-                        />
-                    </>
-                ) : (
-                    <>
-                        <circle
-                            cx={center}
-                            cy={center}
-                            r={radius}
-                            className={progressCircleTrackClassName}
-                            {...shared}
-                        />
-                        <circle
-                            cx={center}
-                            cy={center}
-                            r={radius}
-                            className={progressCircleBarClassName}
-                            strokeDashoffset={100 - percentage}
-                            {...shared}
-                        />
-                    </>
-                )}
+                {renderStroke(progressCircleTrackClassName)}
+                {renderStroke(progressCircleBarClassName, 100 - percentage)}
             </svg>
             <div
                 className={cn(

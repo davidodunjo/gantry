@@ -27,8 +27,10 @@ function FileInput({
     const [names, setNames] = useState("");
 
     function open() {
-        if (inputRef.current) inputRef.current.value = "";
-        inputRef.current?.click();
+        const input = inputRef.current;
+        if (!input) return;
+        input.value = "";
+        input.click();
     }
 
     return (

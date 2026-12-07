@@ -1,22 +1,37 @@
 /* oxlint-disable shadcn/no-raw-colors -- Untitled's artwork: fixed shapes, neutral tones from the theme where they exist. */
-import type { SVGProps } from "react";
-import { useId } from "react";
-import { cn as cx } from "@/lib/utils";
+import { type SVGProps, useId } from "react";
+import { cn } from "@/lib/utils";
+import type { iphoneMockupThemeNames } from "./iphone-mockup";
 
-interface IPhoneMockupProps extends SVGProps<SVGSVGElement> {
+type IPhoneMockupTheme = (typeof iphoneMockupThemeNames)[number];
+
+type IPhoneMockupProps = SVGProps<SVGSVGElement> & {
     image: string;
     imageDark?: string;
-    theme?: "auto" | "light" | "dark";
-}
+    theme?: IPhoneMockupTheme;
+};
 
-export const IPhoneMockup = ({
+const frameClassNames: Record<IPhoneMockupTheme, string> = {
+    auto: "text-black dark:text-white",
+    light: "text-black",
+    dark: "text-white",
+};
+
+const screenClassNames: Record<IPhoneMockupTheme, string> = {
+    auto: "fill-white dark:fill-black",
+    light: "fill-white",
+    dark: "fill-black",
+};
+
+export function IPhoneMockup({
     image,
     imageDark,
     theme = "auto",
     className,
     ...svgProps
-}: IPhoneMockupProps) => {
+}: IPhoneMockupProps) {
     const id = useId();
+    const lightImageClassName = cn(imageDark && "dark:hidden");
 
     return (
         <svg
@@ -26,15 +41,7 @@ export const IPhoneMockup = ({
             preserveAspectRatio="xMidYMin slice"
             data-slot="iphone-mockup"
             {...svgProps}
-            className={cx(
-                "h-auto",
-                theme === "auto"
-                    ? "text-black dark:text-white"
-                    : theme === "light"
-                      ? "text-black"
-                      : "text-white",
-                className,
-            )}
+            className={cn("h-auto", frameClassNames[theme], className)}
         >
             <defs>
                 <pattern
@@ -45,7 +52,7 @@ export const IPhoneMockup = ({
                 >
                     <use
                         xlinkHref={`#screen-image-${id}`}
-                        className={cx(imageDark && "dark:hidden")}
+                        className={lightImageClassName}
                         transform="scale(0.00133333 0.000615764)"
                     />
                     {imageDark && (
@@ -56,7 +63,7 @@ export const IPhoneMockup = ({
                         />
                     )}{" "}
                 </pattern>
-                <clipPath id="status-bar-box">
+                <clipPath id={`status-bar-box-${id}`}>
                     <rect
                         width="281.69"
                         height="609.953"
@@ -70,7 +77,7 @@ export const IPhoneMockup = ({
                     width="750"
                     height="1624"
                     xlinkHref={image}
-                    className={cx(imageDark && "dark:hidden")}
+                    className={lightImageClassName}
                 />
                 {imageDark && (
                     <image
@@ -83,18 +90,12 @@ export const IPhoneMockup = ({
                 )}
             </defs>
 
-            <g clipPath="url(#status-bar-box)">
+            <g clipPath={`url(#status-bar-box-${id})`}>
                 <rect
                     width="281.69"
                     height="609.953"
                     transform="translate(15.7744 14.2725)"
-                    className={cx(
-                        theme === "auto"
-                            ? "fill-white dark:fill-black"
-                            : theme === "light"
-                              ? "fill-white"
-                              : "fill-black",
-                    )}
+                    className={screenClassNames[theme]}
                 />
                 <rect
                     width="281.69"
@@ -221,4 +222,4 @@ export const IPhoneMockup = ({
             />
         </svg>
     );
-};
+}

@@ -77,15 +77,16 @@ function ChartLegendContent({
     className?: string;
 }) {
     const { config } = useChart();
+    const configKeys = Object.keys(config);
     const keys =
         payload?.map((item) =>
             String(typeof item.dataKey === "function" ? item.name : (item.dataKey ?? item.name)),
-        ) ?? Object.keys(config);
+        ) ?? configKeys;
 
     return (
         <ul data-slot="chart-legend" className={cn(chartLegendClassName, className)}>
             {keys.map((key) => {
-                const series = seriesOf(config, key, Math.max(Object.keys(config).indexOf(key), 0));
+                const series = seriesOf(config, key, Math.max(configKeys.indexOf(key), 0));
                 return (
                     <li key={key} className={chartLegendItemClassName}>
                         <span
@@ -132,9 +133,8 @@ function ChartTooltipContent({
                         key,
                         Math.max(Object.keys(config).indexOf(key), index),
                     );
-                    const value = Array.isArray(item.value)
-                        ? item.value.join("–")
-                        : (item.value as string | number | undefined);
+                    const value =
+                        typeof item.value === "object" ? item.value?.join("–") : item.value;
                     return (
                         <p key={key} className={chartTooltipRowClassName}>
                             <span

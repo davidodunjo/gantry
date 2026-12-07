@@ -19,7 +19,7 @@ function FileUploadTrigger({
     onSelect,
 }: FileUploadTriggerProps) {
     const [input, setInput] = useState<HTMLInputElement | null>(null);
-    const directoryProps = directory ? ({ webkitdirectory: "" } as object) : {};
+    const directoryProps = directory ? { webkitdirectory: "" } : {};
 
     const handleClick = (event: MouseEvent<HTMLElement>) => {
         children.props.onClick?.(event);

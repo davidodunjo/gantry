@@ -42,7 +42,7 @@ export const fileUploadRetryClassName =
     "mt-1.5 cursor-pointer rounded text-sm font-medium text-destructive underline decoration-transparent underline-offset-4 outline-ring hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export function formatFileSize(bytes: number) {
-    if (bytes === 0) return "0 KB";
+    if (Number.isNaN(bytes) || bytes < 1) return "0 KB";
     const suffixes = ["B", "KB", "MB", "GB", "TB"];
     const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), suffixes.length - 1);
     return `${Math.floor(bytes / 1024 ** i)} ${suffixes[i]}`;

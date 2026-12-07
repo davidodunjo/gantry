@@ -91,14 +91,22 @@ function useControllable<Value>(
     return [current, set] as const;
 }
 
+const wideScreenQuery = "(min-width: 768px)";
+
+const mobilePresetLabels = ["Last week", "Last month", "Last year"];
+
+function monthOf(date: string) {
+    return date.slice(0, 7);
+}
+
 function useWideScreen() {
     return useSyncExternalStore(
         (onChange) => {
-            const query = window.matchMedia("(min-width: 768px)");
+            const query = window.matchMedia(wideScreenQuery);
             query.addEventListener("change", onChange);
             return () => query.removeEventListener("change", onChange);
         },
-        () => window.matchMedia("(min-width: 768px)").matches,
+        () => window.matchMedia(wideScreenQuery).matches,
         () => true,
     );
 }
@@ -136,19 +144,19 @@ export function createDatePicker({
         const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange);
         const [open, setOpen] = useState(false);
         const [draft, setDraft] = useState<string | null>(value);
-        const [month, setMonth] = useState(() => (value ?? todayISO()).slice(0, 7));
+        const [month, setMonth] = useState(() => monthOf(value ?? todayISO()));
 
         function openChange(next: boolean) {
             if (next) {
                 setDraft(value);
-                setMonth((value ?? todayISO()).slice(0, 7));
+                setMonth(monthOf(value ?? todayISO()));
             }
             setOpen(next);
         }
 
         function pick(next: string | null) {
             setDraft(next);
-            if (next) setMonth(next.slice(0, 7));
+            if (next) setMonth(monthOf(next));
         }
 
         return (
@@ -184,7 +192,7 @@ export function createDatePicker({
                     <div className={datePickerBodyClassName}>
                         <Calendar
                             value={draft}
-                            onValueChange={(next) => pick(next as string | null)}
+                            onValueChange={(next) => pick(typeof next === "string" ? next : null)}
                             month={month}
                             onMonthChange={setMonth}
                             min={min}
@@ -262,7 +270,7 @@ export function createDateRangePicker({
         const [open, setOpen] = useState(false);
         const [start, setStart] = useState<string | null>(value?.[0] ?? null);
         const [end, setEnd] = useState<string | null>(value?.[1] ?? null);
-        const [month, setMonth] = useState(() => (value?.[0] ?? todayISO()).slice(0, 7));
+        const [month, setMonth] = useState(() => monthOf(value?.[0] ?? todayISO()));
         const wide = useWideScreen();
         const today = todayISO();
         const presets = rangePresets(today, weekStartsOn);
@@ -273,7 +281,7 @@ export function createDateRangePicker({
             if (next) {
                 setStart(value?.[0] ?? null);
                 setEnd(value?.[1] ?? null);
-                setMonth((value?.[0] ?? today).slice(0, 7));
+                setMonth(monthOf(value?.[0] ?? today));
             }
             setOpen(next);
         }
@@ -281,13 +289,18 @@ export function createDateRangePicker({
         function pickRange(next: [string, string]) {
             setStart(next[0]);
             setEnd(next[1]);
-            setMonth(next[0].slice(0, 7));
+            setMonth(monthOf(next[0]));
         }
 
         function showDate(date: string) {
             const first = `${month}-01`;
             const last = addMonths(first, wide ? 2 : 1);
-            if (date < first || date >= last) setMonth(date.slice(0, 7));
+            if (date < first || date >= last) setMonth(monthOf(date));
+        }
+
+        function typeDate(setDate: (date: string | null) => void, next: string | null) {
+            setDate(next);
+            if (isISODate(next)) showDate(next);
         }
 
         const isPreset = (preset: [string, string]) =>
@@ -298,10 +311,7 @@ export function createDateRangePicker({
                 <DateInput
                     aria-label="Start date"
                     value={start}
-                    onValueChange={(next) => {
-                        setStart(next);
-                        if (isISODate(next)) showDate(next);
-                    }}
+                    onValueChange={(next) => typeDate(setStart, next)}
                     min={min}
                     max={max}
                     locale={locale}
@@ -311,10 +321,7 @@ export function createDateRangePicker({
                 <DateInput
                     aria-label="End date"
                     value={end}
-                    onValueChange={(next) => {
-                        setEnd(next);
-                        if (isISODate(next)) showDate(next);
-                    }}
+                    onValueChange={(next) => typeDate(setEnd, next)}
                     min={min}
                     max={max}
                     locale={locale}
@@ -373,7 +380,7 @@ export function createDateRangePicker({
                                 mode="range"
                                 value={draft}
                                 onValueChange={(next) => {
-                                    const range = next as [string, string] | null;
+                                    const range = Array.isArray(next) ? next : null;
                                     setStart(range?.[0] ?? null);
                                     setEnd(range?.[1] ?? null);
                                 }}
@@ -391,9 +398,7 @@ export function createDateRangePicker({
                                 <div className={datePickerMobilePresetsClassName}>
                                     {presets
                                         .filter((preset) =>
-                                            ["Last week", "Last month", "Last year"].includes(
-                                                preset.label,
-                                            ),
+                                            mobilePresetLabels.includes(preset.label),
                                         )
                                         .map((preset) => (
                                             <Button

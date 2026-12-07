@@ -110,7 +110,7 @@ export function createTagInput(Input: TextInput) {
         }
 
         function onTagKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-            const index = removeButtons().indexOf(event.target as HTMLButtonElement);
+            const index = removeButtons().findIndex((button) => button === event.target);
             if (index < 0) return;
             if (event.key === "Backspace" || event.key === "Delete") {
                 event.preventDefault();
@@ -172,7 +172,9 @@ export function createTagInput(Input: TextInput) {
                     className={tagInputControlClassName}
                 />
                 {name &&
-                    tags.map((tag) => <input key={tag} type="hidden" name={name} value={tag} />)}
+                    tags.map((tag, index) => (
+                        <input key={`${tag}-${index}`} type="hidden" name={name} value={tag} />
+                    ))}
             </div>
         );
     }
