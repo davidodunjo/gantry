@@ -1,0 +1,50 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "react", "jsx-a11y", "unicorn", "oxc"],
+    "jsPlugins": ["@shadcn/lint"],
+    "categories": {
+        "correctness": "error"
+    },
+    "rules": {
+        "no-restricted-imports": [
+            "error",
+            {
+                "paths": [
+                    {
+                        "name": "lucide-react",
+                        "message": "Gantry's icons come from @untitledui/icons. Import the matching icon from there."
+                    }
+                ]
+            }
+        ],
+        "shadcn/no-restyle": ["error", { "allow": ["layout"] }],
+        "shadcn/no-raw-colors": [
+            "error",
+            {
+                "message": "{{className}} is a raw palette colour. Gantry is monochrome: use a theme token such as bg-card, text-muted-foreground or ring-input."
+            }
+        ],
+        "shadcn/no-arbitrary-values": "error",
+        "shadcn/no-inline-styles": "error",
+        "shadcn/no-unknown-classes": "error",
+        "shadcn/require-static-classes": "error",
+        "jsx-a11y/prefer-tag-over-role": "off"
+    },
+    "overrides": [
+        {
+            "files": ["src/components/ui/**", "registry/**"],
+            "rules": {
+                "shadcn/no-restyle": "off",
+                "shadcn/no-arbitrary-values": "off",
+                "shadcn/require-static-classes": "off"
+            }
+        },
+        {
+            "files": ["src/components/**", "src/routes/**"],
+            "rules": {
+                "shadcn/no-arbitrary-values": "off"
+            }
+        }
+    ],
+    "ignorePatterns": ["dist/**", ".tanstack/**", "src/routeTree.gen.ts"]
+}
