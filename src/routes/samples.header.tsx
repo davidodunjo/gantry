@@ -20,7 +20,7 @@ const samples = [
     {
         id: "workspace",
         title: "C · Workspace",
-        bet: "A Gantry tile and name lead the trail, like Untitled's account breadcrumbs. No border.",
+        bet: "A Gneiss tile and name lead the trail, like Untitled's account breadcrumbs. No border.",
         headerClassName: "",
     },
 ] as const;

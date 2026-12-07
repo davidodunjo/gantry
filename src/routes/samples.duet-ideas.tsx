@@ -45,7 +45,7 @@ function DuetIdeasSamples() {
                         More from duet
                     </h2>
                     <p className="text-sm text-muted-foreground">
-                        Seven more, mostly for agent and AI apps, which Gantry is built for.
+                        Seven more, mostly for agent and AI apps, which Gneiss is built for.
                     </p>
                 </header>
 

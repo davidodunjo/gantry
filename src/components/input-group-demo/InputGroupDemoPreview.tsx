@@ -55,7 +55,7 @@ function InputGroupDemoPreview({ demo, addon, base }: InputGroupDemoPreviewProps
                     </InputGroupAddon>
                     <InputGroupInput
                         aria-label="Website"
-                        placeholder="gantry.dev"
+                        placeholder="gneiss.dev"
                         {...controlProps}
                     />
                 </>
@@ -64,7 +64,7 @@ function InputGroupDemoPreview({ demo, addon, base }: InputGroupDemoPreviewProps
                 <>
                     <InputGroupInput
                         aria-label="Invite link"
-                        defaultValue="gantry.dev/invite/olivia"
+                        defaultValue="gneiss.dev/invite/olivia"
                         {...controlProps}
                     />
                     <InputGroupAddon align="inline-end">

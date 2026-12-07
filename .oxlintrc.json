@@ -12,7 +12,7 @@
                 "paths": [
                     {
                         "name": "lucide-react",
-                        "message": "Gantry's icons come from @untitledui/icons. Import the matching icon from there."
+                        "message": "Gneiss's icons come from @untitledui/icons. Import the matching icon from there."
                     }
                 ]
             }
@@ -21,7 +21,7 @@
         "shadcn/no-raw-colors": [
             "error",
             {
-                "message": "{{className}} is a raw palette colour. Gantry is monochrome: use a theme token such as bg-card, text-muted-foreground or ring-input."
+                "message": "{{className}} is a raw palette colour. Gneiss is monochrome: use a theme token such as bg-card, text-muted-foreground or ring-input."
             }
         ],
         "shadcn/no-arbitrary-values": "error",

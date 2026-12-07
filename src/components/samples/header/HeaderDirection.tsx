@@ -78,7 +78,7 @@ function Mark() {
             <span className="grid size-6 place-items-center rounded-md bg-primary text-xs text-primary-foreground shadow-xs-skeuomorphic">
                 G
             </span>
-            Gantry
+            Gneiss
         </span>
     );
 }

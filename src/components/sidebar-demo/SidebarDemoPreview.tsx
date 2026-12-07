@@ -88,7 +88,7 @@ function SidebarDemoPreview({ base, collapsed }: SidebarDemoPreviewProps) {
             <SidebarProvider open={!collapsed} className="h-full">
                 <Sidebar>
                     <SidebarHeader>
-                        <span className="px-1 text-base font-medium text-foreground">Gantry</span>
+                        <span className="px-1 text-base font-medium text-foreground">Gneiss</span>
                     </SidebarHeader>
                     <SidebarContent>
                         <SidebarGroup>

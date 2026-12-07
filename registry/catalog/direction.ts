@@ -21,7 +21,7 @@ export const directionCatalogEntry = defineCatalogEntry({
         avoidWhen: [{ when: "Only text alignment differs", instead: "The dir attribute alone" }],
         rules: [
             "Wrap the app once, high up, and also set dir on the same element.",
-            "Gantry uses logical properties (ps, pe, ms, me, start, end), so spacing mirrors by itself.",
+            "Gneiss uses logical properties (ps, pe, ms, me, start, end), so spacing mirrors by itself.",
             "Mirror directional icons (arrows, chevrons) with rtl:rotate-180.",
             "It reads Base UI's provider, which UI SDK popups and Base UI parts both follow.",
         ],

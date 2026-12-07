@@ -16,7 +16,7 @@ function DetailsSample() {
         >
             <div className="flex max-w-sm flex-col gap-3">
                 <p className="text-sm text-secondary-foreground selection:bg-foreground/18 selection:text-foreground">
-                    Drag across this sentence to see Gantry's grey selection instead of the
+                    Drag across this sentence to see Gneiss's grey selection instead of the
                     browser's blue.
                 </p>
                 <div className="flex items-center gap-1">

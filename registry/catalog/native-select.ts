@@ -5,7 +5,7 @@ import { z } from "zod";
 export const nativeSelectCatalogEntry = defineCatalogEntry({
     name: "native-select",
     title: "Native Select",
-    description: "Picks one value with the browser's own select, styled as a Gantry field.",
+    description: "Picks one value with the browser's own select, styled as a Gneiss field.",
     bases: ["ui-sdk", "base"],
     status: "beta",
     parts: [

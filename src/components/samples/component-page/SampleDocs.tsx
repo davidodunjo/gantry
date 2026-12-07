@@ -16,7 +16,7 @@ function SampleDocs({ base }: SampleDocsProps) {
         <div className="min-h-dvh">
             <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b bg-background/90 px-4 backdrop-blur-md lg:px-6">
                 <div className="flex items-center gap-2 text-sm">
-                    <span className="font-medium text-foreground">Gantry</span>
+                    <span className="font-medium text-foreground">Gneiss</span>
                     <span className="text-icon">/</span>
                     <span className="text-muted-foreground">Components</span>
                     <span className="text-icon">/</span>

@@ -1,6 +1,6 @@
 {
     "bundler": "vite",
-    "projectName": "gantry",
+    "projectName": "gneiss",
     "mode": "file-router",
     "typescript": true,
     "packageManager": "bun",

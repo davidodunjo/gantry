@@ -18,7 +18,7 @@ function NativeSelectPage() {
     return (
         <ComponentPage
             name="Native Select"
-            description="Picks one value with the browser's own select, styled as a Gantry field."
+            description="Picks one value with the browser's own select, styled as a Gneiss field."
         >
             <ComponentPlayground
                 stageKey={`${base}-${demo.size}`}

@@ -16,7 +16,7 @@ function SampleWorkbench({ base }: SampleWorkbenchProps) {
     return (
         <div className="flex min-h-dvh">
             <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col gap-6 overflow-y-auto bg-secondary px-3 py-5 lg:flex">
-                <span className="px-3 text-sm font-medium text-foreground">Gantry</span>
+                <span className="px-3 text-sm font-medium text-foreground">Gneiss</span>
                 <SampleNavigation />
             </aside>
 

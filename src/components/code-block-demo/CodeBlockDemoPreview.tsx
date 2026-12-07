@@ -19,7 +19,7 @@ const samples = {
         code: 'export function Greeting({ name }: { name: string }) {\n    return <p className="font-medium">Hello, {name}</p>;\n}',
     },
     bash: { file: "install.sh", code: "bun add @untitledui/icons\nbun run dev" },
-    json: { file: "package.json", code: '{\n    "name": "gantry",\n    "private": true\n}' },
+    json: { file: "package.json", code: '{\n    "name": "gneiss",\n    "private": true\n}' },
 };
 
 function CodeBlockDemoPreview({ base, lang, title, numbers }: CodeBlockDemoPreviewProps) {

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const storedValueChangeEvent = "gantry-stored-value-change";
+const storedValueChangeEvent = "gneiss-stored-value-change";
 
 function subscribe(onChange: () => void) {
     window.addEventListener("storage", onChange);

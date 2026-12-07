@@ -35,7 +35,7 @@ function NavbarDemoPreview({ base, secondary }: NavbarDemoPreviewProps) {
     return (
         <Navbar className="w-full overflow-hidden rounded-lg shadow-xs ring-1 ring-border">
             <NavbarRow className={secondary === "none" ? "border-b-0" : undefined}>
-                <NavbarBrand href="#">Gantry</NavbarBrand>
+                <NavbarBrand href="#">Gneiss</NavbarBrand>
                 <NavbarNav aria-label="Main">
                     {items.map((item) => (
                         <NavbarItem key={item}>

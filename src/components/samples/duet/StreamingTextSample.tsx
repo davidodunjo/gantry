@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import SampleSection from "@/components/samples/duet/SampleSection";
 
 const chunks = [
-    "Gantry gives shadcn's components ",
+    "Gneiss gives shadcn's components ",
     "Untitled UI's exact look, ",
     "with tighter spacing, ",
     "and agents that can build with it, ",

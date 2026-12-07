@@ -4,7 +4,7 @@ import { z } from "zod";
 export const chartCatalogEntry = defineCatalogEntry({
     name: "chart",
     title: "Chart",
-    description: "A recharts chart in Gantry's frame, colours, legend and tooltip.",
+    description: "A recharts chart in Gneiss's frame, colours, legend and tooltip.",
     bases: ["ui-sdk", "base"],
     status: "beta",
     parts: [
@@ -41,7 +41,7 @@ export const chartCatalogEntry = defineCatalogEntry({
             { when: "Exact figures people compare", instead: "Table" },
         ],
         rules: [
-            "Put one recharts chart in ChartContainer; give ChartTooltip and ChartLegend Gantry's content parts.",
+            "Put one recharts chart in ChartContainer; give ChartTooltip and ChartLegend Gneiss's content parts.",
             "Fill series with var(--color-<key>); never hard-code a colour.",
             "Give the chart an aria-label (or a table beside it) so it is readable without sight.",
         ],

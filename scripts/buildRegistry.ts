@@ -13,8 +13,8 @@ const packageVersions: Record<string, string> = JSON.parse(
 ).dependencies;
 
 const bases = [
-    { name: "ui-sdk", registryName: "gantry", outputPath: "" },
-    { name: "base", registryName: "gantry-base", outputPath: "/base" },
+    { name: "ui-sdk", registryName: "gneiss", outputPath: "" },
+    { name: "base", registryName: "gneiss-base", outputPath: "/base" },
 ] as const;
 
 type CssTree = { [key: string]: string | CssTree };
@@ -113,8 +113,8 @@ function buildThemeItem(baseName: string) {
     return {
         name: "theme",
         type: "registry:style",
-        title: "Gantry theme",
-        description: "Gantry's fonts, colour tokens, shadows, motion and base styles.",
+        title: "Gneiss theme",
+        description: "Gneiss's fonts, colour tokens, shadows, motion and base styles.",
         dependencies: [...dependencies].map(getPinnedPackage).sort(),
         registryDependencies: ["utils"],
         cssVars: { theme: themeVariables },
@@ -161,7 +161,7 @@ function buildComponentItem(baseName: string, componentName: string, registryUrl
         const isComponent = sourcePath.startsWith(componentsDirectory);
         const target = isComponent
             ? `components/ui/${relative(componentsDirectory, sourcePath)}`
-            : `lib/gantry/${relative(stylesDirectory, sourcePath)}`;
+            : `lib/gneiss/${relative(stylesDirectory, sourcePath)}`;
         const content = readFileSync(sourcePath, "utf8").replace(
             importPattern,
             (statement, keyword: string, quote: string, specifier: string) => {
@@ -191,7 +191,7 @@ function buildComponentItem(baseName: string, componentName: string, registryUrl
                 if (importedPath.startsWith(stylesDirectory)) {
                     pendingPaths.push(resolveSourceFile(importedPath));
                     return rewrite(
-                        `@/lib/gantry/${relative(stylesDirectory, importedPath).replaceAll("\\", "/")}`,
+                        `@/lib/gneiss/${relative(stylesDirectory, importedPath).replaceAll("\\", "/")}`,
                     );
                 }
                 if (dirname(importedPath) === componentsDirectory) {

@@ -23,7 +23,7 @@ function SampleBreadcrumbs({ variant }: SampleBreadcrumbsProps) {
                             <span className="grid size-6 place-items-center rounded-md bg-primary text-xs font-medium text-primary-foreground shadow-xs-skeuomorphic">
                                 G
                             </span>
-                            <span className="text-sm font-medium text-foreground">Gantry</span>
+                            <span className="text-sm font-medium text-foreground">Gneiss</span>
                         </span>
                     ) : (
                         <span

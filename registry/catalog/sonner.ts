@@ -36,7 +36,7 @@ export const sonnerCatalogEntry = defineCatalogEntry({
         ],
         rules: [
             "Render one <Toaster /> near the root.",
-            "Gantry's toast() covers message, description, action, the typed forms, promise and dismiss; it does not need the sonner package.",
+            "Gneiss's toast() covers message, description, action, the typed forms, promise and dismiss; it does not need the sonner package.",
         ],
     },
     examples: [

@@ -18,7 +18,7 @@ function ChartPage() {
     return (
         <ComponentPage
             name="Chart"
-            description="A recharts chart in Gantry's frame, colours, legend and tooltip."
+            description="A recharts chart in Gneiss's frame, colours, legend and tooltip."
         >
             <ComponentPlayground
                 stageKey={`${base}-${series}`}

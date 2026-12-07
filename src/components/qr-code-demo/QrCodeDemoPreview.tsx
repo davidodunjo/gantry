@@ -23,7 +23,7 @@ function QrCodeDemoPreview({ base, size, look }: QrCodeDemoPreviewProps) {
 
     return (
         <div className="relative overflow-hidden rounded-lg border">
-            <QRCode value="https://gantry.dev" size={size} options={options} />
+            <QRCode value="https://gneiss.dev" size={size} options={options} />
             {look === "scanning" && <Scan />}
         </div>
     );

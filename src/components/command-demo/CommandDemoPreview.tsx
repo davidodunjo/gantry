@@ -25,7 +25,7 @@ const groups = [
         Icon: File06,
         results: [
             { name: "Theming", hint: "Colours, radius and fonts" },
-            { name: "Installation", hint: "Add Gantry to an app" },
+            { name: "Installation", hint: "Add Gneiss to an app" },
         ],
     },
 ];

@@ -32,7 +32,7 @@ function DocsMobileMenu() {
 
             <DrawerContent className="flex h-full w-72 max-w-[85vw] flex-col gap-6 border-r bg-background px-3 pt-5 shadow-xl">
                 <DrawerTitle className="px-3 text-sm font-medium text-foreground">
-                    Gantry
+                    Gneiss
                 </DrawerTitle>
 
                 <div className="-mx-3 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-8">

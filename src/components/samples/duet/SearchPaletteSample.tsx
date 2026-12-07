@@ -30,7 +30,7 @@ function SearchPaletteSample() {
     return (
         <SampleSection
             title="4 · Search palette"
-            bet="A borderless search, tabs switched with ← and →, grouped results with a quiet hint, and a footer of key hints. Gantry's Command."
+            bet="A borderless search, tabs switched with ← and →, grouped results with a quiet hint, and a footer of key hints. Gneiss's Command."
         >
             <div className="flex w-full max-w-md flex-col rounded-xl bg-popover shadow-xl ring-1 ring-border">
                 <div className="flex h-11 items-center gap-2 border-b px-3">

@@ -49,7 +49,7 @@ export const navbarCatalogEntry = defineCatalogEntry({
         {
             name: "Simple bar",
             description: "A brand and one link.",
-            code: '<Navbar>\n    <NavbarRow>\n        <NavbarBrand href="/">Gantry</NavbarBrand>\n        <NavbarNav aria-label="Main">\n            <NavbarItem>\n                <NavbarLink href="/" current>Home</NavbarLink>\n            </NavbarItem>\n        </NavbarNav>\n    </NavbarRow>\n</Navbar>',
+            code: '<Navbar>\n    <NavbarRow>\n        <NavbarBrand href="/">Gneiss</NavbarBrand>\n        <NavbarNav aria-label="Main">\n            <NavbarItem>\n                <NavbarLink href="/" current>Home</NavbarLink>\n            </NavbarItem>\n        </NavbarNav>\n    </NavbarRow>\n</Navbar>',
         },
     ],
 });
