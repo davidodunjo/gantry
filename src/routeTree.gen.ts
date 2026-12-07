@@ -11,11 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DocsRouteRouteImport } from './routes/_docs/route'
+import { Route as DocsInstallationRouteImport } from './routes/_docs/installation'
 import { Route as SamplesIndexRouteImport } from './routes/samples.index'
 import { Route as SamplesComponentPageRouteImport } from './routes/samples.component-page'
 import { Route as SamplesDensityRouteImport } from './routes/samples.density'
 import { Route as SamplesDuetIdeasRouteImport } from './routes/samples.duet-ideas'
 import { Route as SamplesHeaderRouteImport } from './routes/samples.header'
+import { Route as SamplesHeaderNextRouteImport } from './routes/samples.header-next'
 import { Route as SamplesRefinementsRouteImport } from './routes/samples.refinements'
 import { Route as DocsComponentsAccordionRouteImport } from './routes/_docs/components.accordion'
 import { Route as DocsComponentsAlertRouteImport } from './routes/_docs/components.alert'
@@ -121,6 +123,11 @@ const DocsRouteRoute = DocsRouteRouteImport.update({
   id: '/_docs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsInstallationRoute = DocsInstallationRouteImport.update({
+  id: '/installation',
+  path: '/installation',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const SamplesIndexRoute = SamplesIndexRouteImport.update({
   id: '/samples/',
   path: '/samples/',
@@ -144,6 +151,11 @@ const SamplesDuetIdeasRoute = SamplesDuetIdeasRouteImport.update({
 const SamplesHeaderRoute = SamplesHeaderRouteImport.update({
   id: '/samples/header',
   path: '/samples/header',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SamplesHeaderNextRoute = SamplesHeaderNextRouteImport.update({
+  id: '/samples/header-next',
+  path: '/samples/header-next',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SamplesRefinementsRoute = SamplesRefinementsRouteImport.update({
@@ -663,10 +675,12 @@ const DocsComponentsTraceRoute = DocsComponentsTraceRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/installation': typeof DocsInstallationRoute
   '/samples/component-page': typeof SamplesComponentPageRoute
   '/samples/density': typeof SamplesDensityRoute
   '/samples/duet-ideas': typeof SamplesDuetIdeasRoute
   '/samples/header': typeof SamplesHeaderRoute
+  '/samples/header-next': typeof SamplesHeaderNextRoute
   '/samples/refinements': typeof SamplesRefinementsRoute
   '/samples/': typeof SamplesIndexRoute
   '/components/accordion': typeof DocsComponentsAccordionRoute
@@ -766,10 +780,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/installation': typeof DocsInstallationRoute
   '/samples/component-page': typeof SamplesComponentPageRoute
   '/samples/density': typeof SamplesDensityRoute
   '/samples/duet-ideas': typeof SamplesDuetIdeasRoute
   '/samples/header': typeof SamplesHeaderRoute
+  '/samples/header-next': typeof SamplesHeaderNextRoute
   '/samples/refinements': typeof SamplesRefinementsRoute
   '/samples': typeof SamplesIndexRoute
   '/components/accordion': typeof DocsComponentsAccordionRoute
@@ -871,10 +887,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_docs': typeof DocsRouteRouteWithChildren
+  '/_docs/installation': typeof DocsInstallationRoute
   '/samples/component-page': typeof SamplesComponentPageRoute
   '/samples/density': typeof SamplesDensityRoute
   '/samples/duet-ideas': typeof SamplesDuetIdeasRoute
   '/samples/header': typeof SamplesHeaderRoute
+  '/samples/header-next': typeof SamplesHeaderNextRoute
   '/samples/refinements': typeof SamplesRefinementsRoute
   '/samples/': typeof SamplesIndexRoute
   '/_docs/components/accordion': typeof DocsComponentsAccordionRoute
@@ -976,10 +994,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/installation'
     | '/samples/component-page'
     | '/samples/density'
     | '/samples/duet-ideas'
     | '/samples/header'
+    | '/samples/header-next'
     | '/samples/refinements'
     | '/samples/'
     | '/components/accordion'
@@ -1079,10 +1099,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/installation'
     | '/samples/component-page'
     | '/samples/density'
     | '/samples/duet-ideas'
     | '/samples/header'
+    | '/samples/header-next'
     | '/samples/refinements'
     | '/samples'
     | '/components/accordion'
@@ -1183,10 +1205,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_docs'
+    | '/_docs/installation'
     | '/samples/component-page'
     | '/samples/density'
     | '/samples/duet-ideas'
     | '/samples/header'
+    | '/samples/header-next'
     | '/samples/refinements'
     | '/samples/'
     | '/_docs/components/accordion'
@@ -1292,6 +1316,7 @@ export interface RootRouteChildren {
   SamplesDensityRoute: typeof SamplesDensityRoute
   SamplesDuetIdeasRoute: typeof SamplesDuetIdeasRoute
   SamplesHeaderRoute: typeof SamplesHeaderRoute
+  SamplesHeaderNextRoute: typeof SamplesHeaderNextRoute
   SamplesRefinementsRoute: typeof SamplesRefinementsRoute
   SamplesIndexRoute: typeof SamplesIndexRoute
 }
@@ -1311,6 +1336,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof DocsRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_docs/installation': {
+      id: '/_docs/installation'
+      path: '/installation'
+      fullPath: '/installation'
+      preLoaderRoute: typeof DocsInstallationRouteImport
+      parentRoute: typeof DocsRouteRoute
     }
     '/samples/': {
       id: '/samples/'
@@ -1345,6 +1377,13 @@ declare module '@tanstack/react-router' {
       path: '/samples/header'
       fullPath: '/samples/header'
       preLoaderRoute: typeof SamplesHeaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/samples/header-next': {
+      id: '/samples/header-next'
+      path: '/samples/header-next'
+      fullPath: '/samples/header-next'
+      preLoaderRoute: typeof SamplesHeaderNextRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/samples/refinements': {
@@ -2016,6 +2055,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface DocsRouteRouteChildren {
+  DocsInstallationRoute: typeof DocsInstallationRoute
   DocsComponentsAccordionRoute: typeof DocsComponentsAccordionRoute
   DocsComponentsAlertRoute: typeof DocsComponentsAlertRoute
   DocsComponentsAlertDialogRoute: typeof DocsComponentsAlertDialogRoute
@@ -2113,6 +2153,7 @@ interface DocsRouteRouteChildren {
 }
 
 const DocsRouteRouteChildren: DocsRouteRouteChildren = {
+  DocsInstallationRoute: DocsInstallationRoute,
   DocsComponentsAccordionRoute: DocsComponentsAccordionRoute,
   DocsComponentsAlertRoute: DocsComponentsAlertRoute,
   DocsComponentsAlertDialogRoute: DocsComponentsAlertDialogRoute,
@@ -2220,6 +2261,7 @@ const rootRouteChildren: RootRouteChildren = {
   SamplesDensityRoute: SamplesDensityRoute,
   SamplesDuetIdeasRoute: SamplesDuetIdeasRoute,
   SamplesHeaderRoute: SamplesHeaderRoute,
+  SamplesHeaderNextRoute: SamplesHeaderNextRoute,
   SamplesRefinementsRoute: SamplesRefinementsRoute,
   SamplesIndexRoute: SamplesIndexRoute,
 }
