@@ -15,6 +15,12 @@ import ThemeProvider from "@/contexts/theme-context/ThemeProvider";
 // Every sample page, newest decisions first. `waiting` marks a page with a pick still to make.
 const samples = [
     {
+        to: "/samples/header-next",
+        title: "Header, round two",
+        description: "Four new top bars. D's floating path pill was picked.",
+        waiting: false,
+    },
+    {
         to: "/samples/refinements",
         title: "Refinements",
         description: "Nine places where a clunky default becomes a natural one.",
