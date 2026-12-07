@@ -84,10 +84,10 @@ The docs site has a sidebar with a collapsible Components section, and each comp
 ## Next
 
 1. Porting is done: batches 1 to 12, 94 components, every shadcn component and every Untitled component except logos and icon sets. recharts (Chart) and qr-code-styling (QR Code) are installed. Known gaps: motion and some light-mode colours were never seen running (the hidden pane freezes animation). `/samples` lists every sample page; add new ones to `src/routes/samples.index.tsx`.
-2. The registry is live at `gneiss.ronaodunjo.workers.dev/r` (Cloudflare Workers Builds deploys `revamp` on every push). The shadcn directory PR is open: shadcn-ui/ui#13041. Left: spec markdown generated from the catalog.
+2. Every push to `revamp` deploys twice: Cloudflare Workers Builds to `gneiss.ronaodunjo.workers.dev`, and Vercel project `gneiss` to `gneiss-ui.vercel.app` (`VERCEL` switches `vite.config.ts` from the Cloudflare plugin to Nitro). Each host's registry at `/r` points at itself through `VITE_SITE_URL`, set in Vercel's production env; it defaults to the Cloudflare URL. The shadcn directory PR (shadcn-ui/ui#13041) is closed for now; David will say when to reopen it, pointed at the Vercel URL. Left: spec markdown generated from the catalog.
 3. The parity check across bases, with Vitest.
 4. The Gneiss lint rules (no `font-semibold`/`font-bold`, no `size="sm"`, Untitled icons only, a Tooltip on every icon-only button), then the skill, the A2UI catalog, the panel and canvas, then Expo via DOM components.
-5. Branches: `main` is still the old Gantry, with a copy on `legacy`; `revamp` is the product. PR #1 (`revamp` into `dev`) predates the rename and the code pass.
+5. Branches: `main` is still the old Gantry, with a copy on `legacy`; `revamp` is the product. PR #1 is closed; `dev` is unused.
 
 ## Traps
 
