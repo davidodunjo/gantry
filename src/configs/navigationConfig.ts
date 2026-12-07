@@ -96,3 +96,7 @@ export const componentLinks = [
     { name: "Tooltip", link: linkOptions({ to: "/components/tooltip" }) },
     { name: "Trace", link: linkOptions({ to: "/components/trace" }) },
 ];
+
+export function toComponentSlug(componentName: string) {
+    return componentName.toLowerCase().replaceAll(" ", "-");
+}

@@ -1,5 +1,5 @@
-import { AspectRatio as BaseAspectRatio } from "@registry/bases/base/ui/aspect-ratio";
-import { AspectRatio as UiSdkAspectRatio } from "@registry/bases/ui-sdk/ui/aspect-ratio";
+import * as BaseAspectRatio from "@registry/bases/base/ui/aspect-ratio";
+import * as UiSdkAspectRatio from "@registry/bases/ui-sdk/ui/aspect-ratio";
 import type { ComponentBase } from "@/configs/componentBases";
 
 export const aspectRatioDemoRatios = ["1:1", "4:3", "16:9"] as const;
@@ -12,7 +12,7 @@ type AspectRatioDemoPreviewProps = {
 };
 
 function AspectRatioDemoPreview({ base, ratio }: AspectRatioDemoPreviewProps) {
-    const AspectRatio = base === "base" ? BaseAspectRatio : UiSdkAspectRatio;
+    const { AspectRatio } = base === "base" ? BaseAspectRatio : UiSdkAspectRatio;
 
     return (
         <div className="w-80 max-w-full">

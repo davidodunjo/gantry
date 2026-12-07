@@ -2,9 +2,13 @@ import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
 import DocsHeader from "@/components/DocsHeader";
 import DocsSidebar from "@/components/DocsSidebar";
+import { validateBaseSearch } from "@/configs/componentBases";
 import ThemeProvider from "@/contexts/theme-context/ThemeProvider";
 
-export const Route = createFileRoute("/_docs")({ component: DocsLayout });
+export const Route = createFileRoute("/_docs")({
+    validateSearch: validateBaseSearch,
+    component: DocsLayout,
+});
 
 function DocsLayout() {
     return (

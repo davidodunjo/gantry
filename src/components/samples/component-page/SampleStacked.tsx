@@ -1,8 +1,8 @@
 import BaseSwitch from "@/components/BaseSwitch";
-import ButtonDemoControls from "@/components/button-demo/ButtonDemoControls";
 import ButtonDemoPreview from "@/components/button-demo/ButtonDemoPreview";
 import CodeBlock from "@/components/CodeBlock";
 import CommandBlock from "@/components/command-block/CommandBlock";
+import PlaygroundControls from "@/components/component-playground/PlaygroundControls";
 import SampleNavigation from "@/components/samples/component-page/SampleNavigation";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { ComponentBase } from "@/configs/componentBases";
@@ -39,10 +39,10 @@ function SampleStacked({ base }: SampleStackedProps) {
 
                 <section className="flex flex-col overflow-hidden rounded-xl ring-1 ring-border ring-inset">
                     <div className="grid min-h-64 place-items-center p-6">
-                        <ButtonDemoPreview demo={demo} base={base} />
+                        <ButtonDemoPreview base={base} {...demo.playground.values} />
                     </div>
 
-                    <ButtonDemoControls demo={demo} className="border-t p-4" />
+                    <PlaygroundControls playground={demo.playground} className="border-t p-4" />
 
                     <CodeBlock code={demo.file} className="rounded-none ring-0" />
                 </section>

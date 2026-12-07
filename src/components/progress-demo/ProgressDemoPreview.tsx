@@ -1,17 +1,5 @@
-import {
-    Progress as BaseProgress,
-    ProgressIndicator as BaseProgressIndicator,
-    ProgressLabel as BaseProgressLabel,
-    ProgressTrack as BaseProgressTrack,
-    ProgressValue as BaseProgressValue,
-} from "@registry/bases/base/ui/progress";
-import {
-    Progress as UiSdkProgress,
-    ProgressIndicator as UiSdkProgressIndicator,
-    ProgressLabel as UiSdkProgressLabel,
-    ProgressTrack as UiSdkProgressTrack,
-    ProgressValue as UiSdkProgressValue,
-} from "@registry/bases/ui-sdk/ui/progress";
+import * as BaseProgress from "@registry/bases/base/ui/progress";
+import * as UiSdkProgress from "@registry/bases/ui-sdk/ui/progress";
 import type { ComponentBase } from "@/configs/componentBases";
 
 export const progressDemoValues = ["0", "40", "75", "100", "unknown"] as const;
@@ -24,12 +12,8 @@ type ProgressDemoPreviewProps = {
 };
 
 function ProgressDemoPreview({ base, value, parts }: ProgressDemoPreviewProps) {
-    const isBase = base === "base";
-    const Progress = isBase ? BaseProgress : UiSdkProgress;
-    const ProgressIndicator = isBase ? BaseProgressIndicator : UiSdkProgressIndicator;
-    const ProgressLabel = isBase ? BaseProgressLabel : UiSdkProgressLabel;
-    const ProgressTrack = isBase ? BaseProgressTrack : UiSdkProgressTrack;
-    const ProgressValue = isBase ? BaseProgressValue : UiSdkProgressValue;
+    const { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } =
+        base === "base" ? BaseProgress : UiSdkProgress;
 
     return (
         <Progress

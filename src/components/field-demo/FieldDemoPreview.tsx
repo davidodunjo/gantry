@@ -6,30 +6,36 @@ import * as UiSdkField from "@registry/bases/ui-sdk/ui/field";
 import * as UiSdkInput from "@registry/bases/ui-sdk/ui/input";
 import type { InputSize } from "@registry/styles/input";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { FieldDemo } from "@/hooks/useFieldDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
 
-type FieldDemoPreviewProps = { demo: FieldDemo<InputSize>; base: ComponentBase };
+type FieldDemoPreviewProps = {
+    base: ComponentBase;
+    size: InputSize;
+    state: (typeof fieldDemoStates)[number];
+};
 
-function FieldDemoPreview({ demo, base }: FieldDemoPreviewProps) {
-    const { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } =
-        base === "base" ? BaseField : UiSdkField;
-    const { Input } = base === "base" ? BaseInput : UiSdkInput;
-    const { Checkbox } = base === "base" ? BaseCheckbox : UiSdkCheckbox;
-    const invalid = demo.state === "invalid";
-    const disabled = demo.state === "disabled";
-    const fieldProps = base === "base" ? {} : { disabled, invalid };
-    const labelProps = base === "base" ? { htmlFor: "field-demo-email" } : {};
-    const termsLabelProps = base === "base" ? { htmlFor: "field-demo-terms" } : {};
-    const inputProps = base === "base" ? { id: "field-demo-email" } : {};
-    const termsProps = base === "base" ? { id: "field-demo-terms" } : {};
+function FieldDemoPreview({ base, size, state }: FieldDemoPreviewProps) {
+    const isBase = base === "base";
+    const { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } = isBase
+        ? BaseField
+        : UiSdkField;
+    const { Input } = isBase ? BaseInput : UiSdkInput;
+    const { Checkbox } = isBase ? BaseCheckbox : UiSdkCheckbox;
+    const invalid = state === "invalid";
+    const disabled = state === "disabled";
+    const fieldProps = isBase ? {} : { disabled, invalid };
+    const emailLabelProps = isBase ? { htmlFor: "field-demo-email" } : {};
+    const emailProps = isBase ? { id: "field-demo-email" } : {};
+    const termsLabelProps = isBase ? { htmlFor: "field-demo-terms" } : {};
+    const termsProps = isBase ? { id: "field-demo-terms" } : {};
 
     return (
         <FieldGroup className="w-80 max-w-full">
             <Field {...fieldProps}>
-                <FieldLabel {...labelProps}>Email</FieldLabel>
+                <FieldLabel {...emailLabelProps}>Email</FieldLabel>
                 <Input
-                    {...inputProps}
-                    size={demo.size}
+                    {...emailProps}
+                    size={size}
                     type="email"
                     name="email"
                     placeholder="olivia@marklite.com"

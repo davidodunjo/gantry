@@ -1,5 +1,5 @@
-import { BackgroundPattern as BaseBackgroundPattern } from "@registry/bases/base/ui/background-pattern";
-import { BackgroundPattern as UiSdkBackgroundPattern } from "@registry/bases/ui-sdk/ui/background-pattern";
+import * as BaseBackgroundPattern from "@registry/bases/base/ui/background-pattern";
+import * as UiSdkBackgroundPattern from "@registry/bases/ui-sdk/ui/background-pattern";
 import type {
     backgroundPatternNames,
     backgroundPatternSizeNames,
@@ -13,7 +13,7 @@ type BackgroundPatternDemoPreviewProps = {
 };
 
 function BackgroundPatternDemoPreview({ base, pattern, size }: BackgroundPatternDemoPreviewProps) {
-    const BackgroundPattern = base === "base" ? BaseBackgroundPattern : UiSdkBackgroundPattern;
+    const { BackgroundPattern } = base === "base" ? BaseBackgroundPattern : UiSdkBackgroundPattern;
 
     return (
         <div className="relative flex h-64 w-xl max-w-full items-center justify-center overflow-hidden rounded-xl bg-card">

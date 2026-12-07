@@ -1,14 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import CommandBlock from "@/components/command-block/CommandBlock";
-import { componentLinks } from "@/configs/navigationConfig";
-import {
-    revealItemVariants as itemVariants,
-    revealContainerVariants as pageVariants,
-} from "@/lib/revealMotion";
+import { componentLinks, toComponentSlug } from "@/configs/navigationConfig";
+
+const pageVariants: Variants = {
+    visible: { transition: { staggerChildren: 0.07 } },
+};
+
+const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+};
 
 const installableComponentNames = componentLinks.map((componentLink) =>
-    componentLink.name.toLowerCase().replaceAll(" ", "-"),
+    toComponentSlug(componentLink.name),
 );
 
 export const Route = createFileRoute("/_docs/installation")({ component: InstallationPage });

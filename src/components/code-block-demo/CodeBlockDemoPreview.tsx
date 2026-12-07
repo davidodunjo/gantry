@@ -3,14 +3,14 @@ import * as UiSdkCodeBlock from "@registry/bases/ui-sdk/ui/code-block";
 import type { ComponentBase } from "@/configs/componentBases";
 
 export const codeBlockDemoLanguages = ["tsx", "bash", "json"] as const;
-export const codeBlockDemoTitles = ["file name", "none"] as const;
-export const codeBlockDemoNumbers = ["on", "off"] as const;
+export const codeBlockDemoHeaders = ["file name", "none"] as const;
+export const codeBlockDemoLineNumbers = ["on", "off"] as const;
 
 type CodeBlockDemoPreviewProps = {
     base: ComponentBase;
-    lang: (typeof codeBlockDemoLanguages)[number];
-    title: (typeof codeBlockDemoTitles)[number];
-    numbers: (typeof codeBlockDemoNumbers)[number];
+    language: (typeof codeBlockDemoLanguages)[number];
+    header: (typeof codeBlockDemoHeaders)[number];
+    lineNumbers: (typeof codeBlockDemoLineNumbers)[number];
 };
 
 const samples = {
@@ -22,17 +22,17 @@ const samples = {
     json: { file: "package.json", code: '{\n    "name": "gneiss",\n    "private": true\n}' },
 };
 
-function CodeBlockDemoPreview({ base, lang, title, numbers }: CodeBlockDemoPreviewProps) {
+function CodeBlockDemoPreview({ base, language, header, lineNumbers }: CodeBlockDemoPreviewProps) {
     const { CodeBlock } = base === "base" ? BaseCodeBlock : UiSdkCodeBlock;
-    const sample = samples[lang];
+    const sample = samples[language];
 
     return (
         <CodeBlock
             className="w-[28rem] max-w-full"
             code={sample.code}
-            lang={lang}
-            title={title === "none" ? undefined : sample.file}
-            lineNumbers={numbers === "on"}
+            lang={language}
+            title={header === "none" ? undefined : sample.file}
+            lineNumbers={lineNumbers === "on"}
         />
     );
 }

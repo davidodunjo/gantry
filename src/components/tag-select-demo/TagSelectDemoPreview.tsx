@@ -1,28 +1,30 @@
-import { TagSelect as BaseTagSelect } from "@registry/bases/base/ui/tag-select";
-import { TagSelect as UiSdkTagSelect } from "@registry/bases/ui-sdk/ui/tag-select";
+import * as BaseTagSelect from "@registry/bases/base/ui/tag-select";
+import * as UiSdkTagSelect from "@registry/bases/ui-sdk/ui/tag-select";
+import type { SelectSize } from "@registry/styles/select";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { FieldDemo } from "@/hooks/useFieldDemo";
-import { selectDemoPeople } from "@/hooks/useSelectDemo";
+import type { fieldDemoStates, onOffDemoValues } from "@/configs/demoOptions";
+import { demoPeople } from "@/configs/demoPeople";
 
 type TagSelectDemoPreviewProps = {
-    demo: FieldDemo<"default" | "md" | "lg">;
     base: ComponentBase;
-    avatars: boolean;
+    size: SelectSize;
+    state: (typeof fieldDemoStates)[number];
+    avatars: (typeof onOffDemoValues)[number];
 };
 
-function TagSelectDemoPreview({ demo, base, avatars }: TagSelectDemoPreviewProps) {
-    const TagSelect = base === "base" ? BaseTagSelect : UiSdkTagSelect;
+function TagSelectDemoPreview({ base, size, state, avatars }: TagSelectDemoPreviewProps) {
+    const { TagSelect } = base === "base" ? BaseTagSelect : UiSdkTagSelect;
 
     return (
         <TagSelect
             aria-label="Team members"
             placeholder="Search"
-            items={selectDemoPeople}
+            items={demoPeople}
             defaultValue={["phoenix", "olivia"]}
-            size={demo.size}
-            avatars={avatars}
-            disabled={demo.state === "disabled"}
-            aria-invalid={demo.state === "invalid"}
+            size={size}
+            avatars={avatars === "on"}
+            disabled={state === "disabled"}
+            aria-invalid={state === "invalid"}
             className="w-96 max-w-full"
         />
     );

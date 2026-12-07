@@ -1,31 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import ComponentPage from "@/components/ComponentPage";
-import DropdownMenuDemoControls from "@/components/dropdown-menu-demo/DropdownMenuDemoControls";
-import DropdownMenuDemoPreview from "@/components/dropdown-menu-demo/DropdownMenuDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
-import { useDropdownMenuDemo } from "@/hooks/useDropdownMenuDemo";
+import DropdownMenuDemoPreview, {
+    dropdownMenuDemoContents,
+} from "@/components/dropdown-menu-demo/DropdownMenuDemoPreview";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
 export const Route = createFileRoute("/_docs/components/dropdown-menu")({
-    validateSearch: validateBaseSearch,
     component: DropdownMenuPage,
 });
 
 function DropdownMenuPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const demo = useDropdownMenuDemo();
+    const base = useComponentBase();
+    const playground = usePlayground({
+        content: { options: dropdownMenuDemoContents, initial: "actions", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Dropdown Menu"
             description="Lists actions or options under a button, opened by pressing it."
+            playground={playground}
         >
-            <ComponentPlayground
-                stageKey={base}
-                controls={<DropdownMenuDemoControls demo={demo} />}
-            >
-                <DropdownMenuDemoPreview demo={demo} base={base} />
-            </ComponentPlayground>
+            <DropdownMenuDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

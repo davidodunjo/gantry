@@ -4,12 +4,12 @@ import type { CarouselOrientation } from "@registry/styles/carousel";
 import type { ComponentBase } from "@/configs/componentBases";
 
 export const carouselDemoOrientations = ["horizontal", "vertical"] as const;
-export const carouselDemoDots = ["dots", "none"] as const;
+export const carouselDemoIndicators = ["dots", "none"] as const;
 
 type CarouselDemoPreviewProps = {
     base: ComponentBase;
     orientation: CarouselOrientation;
-    dots: (typeof carouselDemoDots)[number];
+    indicators: (typeof carouselDemoIndicators)[number];
 };
 
 const slides = [
@@ -20,7 +20,7 @@ const slides = [
     { title: "Meadow", note: "Wildflowers in late June" },
 ];
 
-function CarouselDemoPreview({ base, orientation, dots }: CarouselDemoPreviewProps) {
+function CarouselDemoPreview({ base, orientation, indicators }: CarouselDemoPreviewProps) {
     const {
         Carousel,
         CarouselContent,
@@ -29,15 +29,15 @@ function CarouselDemoPreview({ base, orientation, dots }: CarouselDemoPreviewPro
         CarouselNext,
         CarouselPrevious,
     } = base === "base" ? BaseCarousel : UiSdkCarousel;
-    const vertical = orientation === "vertical";
+    const isVertical = orientation === "vertical";
 
     return (
         <Carousel
             aria-label="Photos"
             orientation={orientation}
-            className={vertical ? "h-56 w-80 max-w-full" : "w-96 max-w-full"}
+            className={isVertical ? "h-56 w-80 max-w-full" : "w-96 max-w-full"}
         >
-            <CarouselContent className={vertical ? "" : ""}>
+            <CarouselContent>
                 {slides.map((slide) => (
                     <CarouselItem key={slide.title}>
                         <div className="flex h-full min-h-44 flex-col justify-end gap-0.5 rounded-xl bg-muted p-4 ring-1 ring-border ring-inset">
@@ -49,7 +49,7 @@ function CarouselDemoPreview({ base, orientation, dots }: CarouselDemoPreviewPro
             </CarouselContent>
             <CarouselPrevious />
             <CarouselNext />
-            {!vertical && dots === "dots" && <CarouselIndicators count={slides.length} />}
+            {!isVertical && indicators === "dots" && <CarouselIndicators count={slides.length} />}
         </Carousel>
     );
 }

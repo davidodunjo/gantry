@@ -1,5 +1,5 @@
-import { Separator as BaseSeparator } from "@registry/bases/base/ui/separator";
-import { Separator as UiSdkSeparator } from "@registry/bases/ui-sdk/ui/separator";
+import * as BaseSeparator from "@registry/bases/base/ui/separator";
+import * as UiSdkSeparator from "@registry/bases/ui-sdk/ui/separator";
 import type { ComponentBase } from "@/configs/componentBases";
 
 export const separatorDemoOrientations = ["horizontal", "vertical"] as const;
@@ -10,7 +10,7 @@ type SeparatorDemoPreviewProps = {
 };
 
 function SeparatorDemoPreview({ base, orientation }: SeparatorDemoPreviewProps) {
-    const Separator = base === "base" ? BaseSeparator : UiSdkSeparator;
+    const { Separator } = base === "base" ? BaseSeparator : UiSdkSeparator;
 
     if (orientation === "vertical") {
         return (

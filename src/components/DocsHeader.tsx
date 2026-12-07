@@ -22,7 +22,7 @@ function DocsHeader() {
                 )}
             >
                 <DocsMobileMenu />
-                {currentComponent ? (
+                {currentComponent && (
                     <>
                         <span className="text-icon-hover">Components</span>
                         <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-input" />
@@ -30,7 +30,7 @@ function DocsHeader() {
                             {currentComponent.name}
                         </span>
                     </>
-                ) : null}
+                )}
             </nav>
 
             <div className="pointer-events-auto ms-auto flex shrink-0 items-center gap-2">

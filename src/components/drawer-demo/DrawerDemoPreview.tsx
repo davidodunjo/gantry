@@ -1,13 +1,17 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseDrawer from "@registry/bases/base/ui/drawer";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkDrawer from "@registry/bases/ui-sdk/ui/drawer";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { DrawerDemo } from "@/hooks/useDrawerDemo";
 
-type DrawerDemoPreviewProps = { demo: DrawerDemo; base: ComponentBase };
+export const drawerDemoDirections = ["down", "right", "left", "up"] as const;
 
-function DrawerDemoPreview({ demo, base }: DrawerDemoPreviewProps) {
+type DrawerDemoPreviewProps = {
+    base: ComponentBase;
+    swipeToClose: (typeof drawerDemoDirections)[number];
+};
+
+function DrawerDemoPreview({ base, swipeToClose }: DrawerDemoPreviewProps) {
     const {
         Drawer,
         DrawerClose,
@@ -18,11 +22,11 @@ function DrawerDemoPreview({ demo, base }: DrawerDemoPreviewProps) {
         DrawerTitle,
         DrawerTrigger,
     } = base === "base" ? BaseDrawer : UiSdkDrawer;
-    const Button = base === "base" ? BaseButton : UiSdkButton;
-    const isVertical = demo.direction === "down" || demo.direction === "up";
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
+    const isVertical = swipeToClose === "down" || swipeToClose === "up";
 
     return (
-        <Drawer key={demo.direction} swipeDirection={demo.direction} showSwipeHandle={isVertical}>
+        <Drawer key={swipeToClose} swipeDirection={swipeToClose} showSwipeHandle={isVertical}>
             <DrawerTrigger render={<Button variant="outline" />}>Share link</DrawerTrigger>
             <DrawerContent>
                 <DrawerHeader>

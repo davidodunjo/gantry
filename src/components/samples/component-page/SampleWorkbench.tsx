@@ -1,8 +1,8 @@
 import BaseSwitch from "@/components/BaseSwitch";
-import ButtonDemoControls from "@/components/button-demo/ButtonDemoControls";
 import ButtonDemoPreview from "@/components/button-demo/ButtonDemoPreview";
 import CodeBlock from "@/components/CodeBlock";
 import CommandBlock from "@/components/command-block/CommandBlock";
+import PlaygroundControls from "@/components/component-playground/PlaygroundControls";
 import SampleNavigation from "@/components/samples/component-page/SampleNavigation";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { ComponentBase } from "@/configs/componentBases";
@@ -35,12 +35,12 @@ function SampleWorkbench({ base }: SampleWorkbenchProps) {
 
                 <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
                     <div className="grid min-h-96 place-items-center rounded-xl bg-secondary p-6">
-                        <ButtonDemoPreview demo={demo} base={base} />
+                        <ButtonDemoPreview base={base} {...demo.playground.values} />
                     </div>
 
                     <div className="flex flex-col gap-5 rounded-xl p-4 ring-1 ring-border ring-inset">
                         <BaseSwitch />
-                        <ButtonDemoControls demo={demo} className="flex-col" />
+                        <PlaygroundControls playground={demo.playground} className="flex-col" />
                     </div>
                 </div>
 

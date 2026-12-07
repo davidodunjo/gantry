@@ -1,13 +1,5 @@
-import {
-    BadgeGroup as BaseBadgeGroup,
-    BadgeGroupAddon as BaseBadgeGroupAddon,
-    BadgeGroupArrow as BaseBadgeGroupArrow,
-} from "@registry/bases/base/ui/badge-group";
-import {
-    BadgeGroup as UiSdkBadgeGroup,
-    BadgeGroupAddon as UiSdkBadgeGroupAddon,
-    BadgeGroupArrow as UiSdkBadgeGroupArrow,
-} from "@registry/bases/ui-sdk/ui/badge-group";
+import * as BaseBadgeGroup from "@registry/bases/base/ui/badge-group";
+import * as UiSdkBadgeGroup from "@registry/bases/ui-sdk/ui/badge-group";
 import type {
     badgeGroupAlignNames,
     badgeGroupSizeNames,
@@ -24,10 +16,8 @@ type BadgeGroupDemoPreviewProps = {
 };
 
 function BadgeGroupDemoPreview({ base, variant, size, align }: BadgeGroupDemoPreviewProps) {
-    const isBase = base === "base";
-    const BadgeGroup = isBase ? BaseBadgeGroup : UiSdkBadgeGroup;
-    const BadgeGroupAddon = isBase ? BaseBadgeGroupAddon : UiSdkBadgeGroupAddon;
-    const BadgeGroupArrow = isBase ? BaseBadgeGroupArrow : UiSdkBadgeGroupArrow;
+    const { BadgeGroup, BadgeGroupAddon, BadgeGroupArrow } =
+        base === "base" ? BaseBadgeGroup : UiSdkBadgeGroup;
 
     if (align === "trailing") {
         return (

@@ -1,13 +1,17 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseSheet from "@registry/bases/base/ui/sheet";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkSheet from "@registry/bases/ui-sdk/ui/sheet";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { SheetDemo } from "@/hooks/useSheetDemo";
 
-type SheetDemoPreviewProps = { demo: SheetDemo; base: ComponentBase };
+export const sheetDemoSides = ["right", "left", "top", "bottom"] as const;
 
-function SheetDemoPreview({ demo, base }: SheetDemoPreviewProps) {
+type SheetDemoPreviewProps = {
+    base: ComponentBase;
+    side: (typeof sheetDemoSides)[number];
+};
+
+function SheetDemoPreview({ base, side }: SheetDemoPreviewProps) {
     const {
         Sheet,
         SheetClose,
@@ -18,12 +22,12 @@ function SheetDemoPreview({ demo, base }: SheetDemoPreviewProps) {
         SheetTitle,
         SheetTrigger,
     } = base === "base" ? BaseSheet : UiSdkSheet;
-    const Button = base === "base" ? BaseButton : UiSdkButton;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
 
     return (
         <Sheet>
             <SheetTrigger render={<Button variant="outline" />}>Edit profile</SheetTrigger>
-            <SheetContent side={demo.side}>
+            <SheetContent side={side}>
                 <SheetHeader>
                     <SheetTitle>Edit profile</SheetTitle>
                     <SheetDescription>Update your photo and personal details.</SheetDescription>

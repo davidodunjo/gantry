@@ -1,27 +1,33 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseQuestionnaire from "@registry/bases/base/ui/questionnaire";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkQuestionnaire from "@registry/bases/ui-sdk/ui/questionnaire";
 import { useState } from "react";
 import type { ComponentBase } from "@/configs/componentBases";
 
-export const questionnaireDemoModes = ["one", "several"] as const;
+export const questionnaireDemoAnswers = ["one", "several"] as const;
 export const questionnaireDemoHints = ["with hints", "labels only"] as const;
 
 type QuestionnaireDemoPreviewProps = {
     base: ComponentBase;
-    mode: (typeof questionnaireDemoModes)[number];
-    hint: (typeof questionnaireDemoHints)[number];
+    answers: (typeof questionnaireDemoAnswers)[number];
+    hints: (typeof questionnaireDemoHints)[number];
 };
 
-const options = [
+const environments = [
     { value: "staging", label: "Staging", hint: "Safe to break, resets nightly" },
     { value: "preview", label: "Preview branch", hint: "A temporary URL for review" },
     { value: "production", label: "Production", hint: "Live to every customer" },
 ];
 
-function QuestionnaireDemoPreview({ base, mode, hint }: QuestionnaireDemoPreviewProps) {
-    const isBase = base === "base";
+function describeResponse(response: string[] | null) {
+    if (response === null) return "Press 1 to 3 to pick a row.";
+    if (response.length === 0) return "Skipped";
+
+    return `Answered: ${response.join(", ")}`;
+}
+
+function QuestionnaireDemoPreview({ base, answers, hints }: QuestionnaireDemoPreviewProps) {
     const {
         Questionnaire,
         QuestionnaireDescription,
@@ -30,14 +36,14 @@ function QuestionnaireDemoPreview({ base, mode, hint }: QuestionnaireDemoPreview
         QuestionnaireOption,
         QuestionnaireOptions,
         QuestionnaireTitle,
-    } = isBase ? BaseQuestionnaire : UiSdkQuestionnaire;
-    const Button = isBase ? BaseButton : UiSdkButton;
-    const [answer, setAnswer] = useState<string[] | null>(null);
-    const isMultiple = mode === "several";
+    } = base === "base" ? BaseQuestionnaire : UiSdkQuestionnaire;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
+    const [response, setResponse] = useState<string[] | null>(null);
+    const isMultiple = answers === "several";
 
     return (
         <div className="flex w-96 max-w-full flex-col gap-3">
-            <Questionnaire multiple={isMultiple} onSubmit={setAnswer}>
+            <Questionnaire multiple={isMultiple} onSubmit={setResponse}>
                 <QuestionnaireHeader>
                     <QuestionnaireTitle>
                         {isMultiple ? "Where should I deploy?" : "Which environment?"}
@@ -47,17 +53,17 @@ function QuestionnaireDemoPreview({ base, mode, hint }: QuestionnaireDemoPreview
                     </QuestionnaireDescription>
                 </QuestionnaireHeader>
                 <QuestionnaireOptions>
-                    {options.map((option) => (
+                    {environments.map((environment) => (
                         <QuestionnaireOption
-                            key={option.value}
-                            value={option.value}
-                            label={option.label}
-                            hint={hint === "with hints" ? option.hint : undefined}
+                            key={environment.value}
+                            value={environment.value}
+                            label={environment.label}
+                            hint={hints === "with hints" ? environment.hint : undefined}
                         />
                     ))}
                 </QuestionnaireOptions>
                 <QuestionnaireFooter>
-                    <Button type="button" variant="ghost" size="xs" onClick={() => setAnswer([])}>
+                    <Button type="button" variant="ghost" size="xs" onClick={() => setResponse([])}>
                         Skip
                     </Button>
                     <Button type="submit" size="xs">
@@ -66,11 +72,7 @@ function QuestionnaireDemoPreview({ base, mode, hint }: QuestionnaireDemoPreview
                 </QuestionnaireFooter>
             </Questionnaire>
             <p className="text-xs text-muted-foreground" aria-live="polite">
-                {answer === null
-                    ? "Press 1 to 3 to pick a row."
-                    : answer.length
-                      ? `Answered: ${answer.join(", ")}`
-                      : "Skipped"}
+                {describeResponse(response)}
             </p>
         </div>
     );

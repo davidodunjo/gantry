@@ -1,50 +1,50 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseNavbar from "@registry/bases/base/ui/navbar";
 import * as BaseTooltip from "@registry/bases/base/ui/tooltip";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkNavbar from "@registry/bases/ui-sdk/ui/navbar";
 import * as UiSdkTooltip from "@registry/bases/ui-sdk/ui/tooltip";
 import { Bell01, SearchLg, Settings01 } from "@untitledui/icons";
 import { useState } from "react";
 import type { ComponentBase } from "@/configs/componentBases";
 
-export const navbarDemoSecondaries = ["none", "sub-navigation"] as const;
+export const navbarDemoSecondRows = ["none", "sub-navigation"] as const;
 
 type NavbarDemoPreviewProps = {
     base: ComponentBase;
-    secondary: (typeof navbarDemoSecondaries)[number];
+    secondRow: (typeof navbarDemoSecondRows)[number];
 };
 
-const items = ["Home", "Dashboard", "Projects", "Reports"];
+const mainItems = ["Home", "Dashboard", "Projects", "Reports"];
 const subItems = ["Overview", "Activity", "Members"];
+const actions = [
+    { label: "Search", Icon: SearchLg },
+    { label: "Settings", Icon: Settings01 },
+    { label: "Notifications", Icon: Bell01 },
+];
 
-function NavbarDemoPreview({ base, secondary }: NavbarDemoPreviewProps) {
-    const isBase = base === "base";
+function NavbarDemoPreview({ base, secondRow }: NavbarDemoPreviewProps) {
     const { Navbar, NavbarActions, NavbarBrand, NavbarItem, NavbarLink, NavbarNav, NavbarRow } =
-        isBase ? BaseNavbar : UiSdkNavbar;
-    const { Tooltip, TooltipContent, TooltipTrigger } = isBase ? BaseTooltip : UiSdkTooltip;
-    const Button = isBase ? BaseButton : UiSdkButton;
-    const [current, setCurrent] = useState("Dashboard");
-    const [sub, setSub] = useState("Overview");
-    const actions = [
-        { label: "Search", Icon: SearchLg },
-        { label: "Settings", Icon: Settings01 },
-        { label: "Notifications", Icon: Bell01 },
-    ];
+        base === "base" ? BaseNavbar : UiSdkNavbar;
+    const { Tooltip, TooltipContent, TooltipTrigger } =
+        base === "base" ? BaseTooltip : UiSdkTooltip;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
+    const [currentMainItem, setCurrentMainItem] = useState("Dashboard");
+    const [currentSubItem, setCurrentSubItem] = useState("Overview");
 
     return (
         <Navbar className="w-full overflow-hidden rounded-lg shadow-xs ring-1 ring-border">
-            <NavbarRow className={secondary === "none" ? "border-b-0" : undefined}>
+            <NavbarRow className={secondRow === "none" ? "border-b-0" : undefined}>
                 <NavbarBrand href="#">Gneiss</NavbarBrand>
                 <NavbarNav aria-label="Main">
-                    {items.map((item) => (
+                    {mainItems.map((item) => (
                         <NavbarItem key={item}>
                             <NavbarLink
                                 href="#"
-                                current={current === item}
+                                current={currentMainItem === item}
                                 onClick={(event) => {
                                     event.preventDefault();
-                                    setCurrent(item);
+                                    setCurrentMainItem(item);
                                 }}
                             >
                                 {item}
@@ -67,17 +67,17 @@ function NavbarDemoPreview({ base, secondary }: NavbarDemoPreviewProps) {
                     ))}
                 </NavbarActions>
             </NavbarRow>
-            {secondary === "sub-navigation" && (
+            {secondRow === "sub-navigation" && (
                 <NavbarRow row="secondary" className="border-b-0">
                     <NavbarNav aria-label="Section">
                         {subItems.map((item) => (
                             <NavbarItem key={item}>
                                 <NavbarLink
                                     href="#"
-                                    current={sub === item}
+                                    current={currentSubItem === item}
                                     onClick={(event) => {
                                         event.preventDefault();
-                                        setSub(item);
+                                        setCurrentSubItem(item);
                                     }}
                                 >
                                     {item}

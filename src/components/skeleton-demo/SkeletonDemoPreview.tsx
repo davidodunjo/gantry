@@ -1,5 +1,5 @@
-import { Skeleton as BaseSkeleton } from "@registry/bases/base/ui/skeleton";
-import { Skeleton as UiSdkSkeleton } from "@registry/bases/ui-sdk/ui/skeleton";
+import * as BaseSkeleton from "@registry/bases/base/ui/skeleton";
+import * as UiSdkSkeleton from "@registry/bases/ui-sdk/ui/skeleton";
 import type { ComponentBase } from "@/configs/componentBases";
 
 export const skeletonDemoLayouts = ["profile", "card", "text"] as const;
@@ -10,7 +10,7 @@ type SkeletonDemoPreviewProps = {
 };
 
 function SkeletonDemoPreview({ base, layout }: SkeletonDemoPreviewProps) {
-    const Skeleton = base === "base" ? BaseSkeleton : UiSdkSkeleton;
+    const { Skeleton } = base === "base" ? BaseSkeleton : UiSdkSkeleton;
 
     if (layout === "card") {
         return (

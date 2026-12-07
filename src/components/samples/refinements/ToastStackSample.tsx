@@ -97,8 +97,8 @@ function ToastStackSample() {
             setHeights((current) => {
                 const next = { ...current };
                 for (const record of records) {
-                    const target = record.target as HTMLElement;
-                    next[Number(target.dataset.toastId)] = target.offsetHeight;
+                    if (!(record.target instanceof HTMLElement)) continue;
+                    next[Number(record.target.dataset.toastId)] = record.target.offsetHeight;
                 }
                 return next;
             });
@@ -187,10 +187,9 @@ function ToastStackSample() {
                         if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
                     }}
                     onKeyDown={(event) => {
-                        const id = (event.target as HTMLElement).closest<HTMLElement>(
-                            "[data-toast]",
-                        )?.dataset.toast;
-                        if (event.key === "Escape" && id) dismiss(Number(id));
+                        if (event.key !== "Escape" || !(event.target instanceof Element)) return;
+                        const id = event.target.closest<HTMLElement>("[data-toast]")?.dataset.toast;
+                        if (id) dismiss(Number(id));
                     }}
                     className="size-full"
                 >

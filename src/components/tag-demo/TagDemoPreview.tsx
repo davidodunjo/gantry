@@ -1,8 +1,9 @@
-import { Tag as BaseTag, TagGroup as BaseTagGroup } from "@registry/bases/base/ui/tag";
-import { Tag as UiSdkTag, TagGroup as UiSdkTagGroup } from "@registry/bases/ui-sdk/ui/tag";
+import * as BaseTag from "@registry/bases/base/ui/tag";
+import * as UiSdkTag from "@registry/bases/ui-sdk/ui/tag";
 import type { TagSize } from "@registry/styles/tag";
 import { useState } from "react";
 import type { ComponentBase } from "@/configs/componentBases";
+import { demoAvatarSrcs } from "@/configs/demoPeople";
 
 export const tagDemoContents = ["text", "dot", "avatar", "count"] as const;
 export const tagDemoSelections = ["none", "single", "multiple"] as const;
@@ -17,35 +18,17 @@ type TagDemoPreviewProps = {
 };
 
 const allTags = [
-    {
-        value: "design",
-        label: "Design",
-        count: 12,
-        avatarSrc: "https://www.untitledui.com/images/avatars/olivia-rhye?fm=webp&q=80",
-    },
-    {
-        value: "product",
-        label: "Product",
-        count: 8,
-        avatarSrc: "https://www.untitledui.com/images/avatars/phoenix-baker?fm=webp&q=80",
-    },
-    {
-        value: "research",
-        label: "Research",
-        count: 3,
-        avatarSrc: "https://www.untitledui.com/images/avatars/lana-steiner?fm=webp&q=80",
-    },
+    { value: "design", label: "Design", count: 12, avatarSrc: demoAvatarSrcs.olivia },
+    { value: "product", label: "Product", count: 8, avatarSrc: demoAvatarSrcs.phoenix },
+    { value: "research", label: "Research", count: 3, avatarSrc: demoAvatarSrcs.lana },
 ];
 
 function TagDemoPreview({ base, size, content, selection, removable }: TagDemoPreviewProps) {
-    const isBase = base === "base";
-    const Tag = isBase ? BaseTag : UiSdkTag;
-    const TagGroup = isBase ? BaseTagGroup : UiSdkTagGroup;
+    const { Tag, TagGroup } = base === "base" ? BaseTag : UiSdkTag;
     const [removed, setRemoved] = useState<string[]>([]);
 
     return (
         <TagGroup
-            key={selection}
             size={size}
             selectionMode={selection}
             defaultValue={selection === "none" ? [] : ["design"]}

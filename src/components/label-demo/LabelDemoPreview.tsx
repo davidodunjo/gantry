@@ -1,25 +1,32 @@
-import { Input as BaseInput } from "@registry/bases/base/ui/input";
-import { Label as BaseLabel } from "@registry/bases/base/ui/label";
-import { Input as UiSdkInput } from "@registry/bases/ui-sdk/ui/input";
-import { Label as UiSdkLabel } from "@registry/bases/ui-sdk/ui/label";
+import * as BaseInput from "@registry/bases/base/ui/input";
+import * as BaseLabel from "@registry/bases/base/ui/label";
+import * as UiSdkInput from "@registry/bases/ui-sdk/ui/input";
+import * as UiSdkLabel from "@registry/bases/ui-sdk/ui/label";
 import type { ComponentBase } from "@/configs/componentBases";
 
-type LabelDemoPreviewProps = { required: boolean; base: ComponentBase };
+export const labelDemoRequirements = ["optional", "required"] as const;
 
-function LabelDemoPreview({ required, base }: LabelDemoPreviewProps) {
-    const Label = base === "base" ? BaseLabel : UiSdkLabel;
-    const Input = base === "base" ? BaseInput : UiSdkInput;
+type LabelDemoPreviewProps = {
+    base: ComponentBase;
+    required: (typeof labelDemoRequirements)[number];
+};
+
+function LabelDemoPreview({ base, required }: LabelDemoPreviewProps) {
+    const { Label } = base === "base" ? BaseLabel : UiSdkLabel;
+    const { Input } = base === "base" ? BaseInput : UiSdkInput;
+    const inputId = `label-demo-${base}`;
+    const isRequired = required === "required";
 
     return (
         <div className="flex w-80 max-w-full flex-col gap-1.5">
-            <Label htmlFor={`label-demo-${base}`} required={required}>
+            <Label htmlFor={inputId} required={isRequired}>
                 Email
             </Label>
             <Input
-                id={`label-demo-${base}`}
+                id={inputId}
                 type="email"
                 placeholder="olivia@marklite.com"
-                required={required}
+                required={isRequired}
             />
         </div>
     );

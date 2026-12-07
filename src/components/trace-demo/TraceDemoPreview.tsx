@@ -9,6 +9,8 @@ type TraceDemoPreviewProps = {
     run: (typeof traceDemoRuns)[number];
 };
 
+const reminderStatuses = { finished: "done", running: "running", failed: "error" } as const;
+
 function TraceDemoPreview({ base, run }: TraceDemoPreviewProps) {
     const { Trace, TraceStep } = base === "base" ? BaseTrace : UiSdkTrace;
 
@@ -21,7 +23,7 @@ function TraceDemoPreview({ base, run }: TraceDemoPreviewProps) {
             <TraceStep
                 title="Sent reminder emails"
                 duration={run === "running" ? undefined : "1.4s"}
-                status={run === "running" ? "running" : run === "failed" ? "error" : "done"}
+                status={reminderStatuses[run]}
             >
                 {run === "failed"
                     ? "smtp: 550 mailbox unavailable\nretried 2 times"

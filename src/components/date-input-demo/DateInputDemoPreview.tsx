@@ -1,28 +1,28 @@
-import { DateInput as BaseDateInput } from "@registry/bases/base/ui/date-input";
-import { DateInput as UiSdkDateInput } from "@registry/bases/ui-sdk/ui/date-input";
+import * as BaseDateInput from "@registry/bases/base/ui/date-input";
+import * as UiSdkDateInput from "@registry/bases/ui-sdk/ui/date-input";
 import type { DateInputSize } from "@registry/styles/date-input";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { OptionDemo } from "@/hooks/useOptionDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
 
 export const dateInputDemoIcons = ["none", "leading"] as const;
 
-export type DateInputDemoIcon = (typeof dateInputDemoIcons)[number];
-
 type DateInputDemoPreviewProps = {
-    demo: OptionDemo<DateInputSize, DateInputDemoIcon>;
     base: ComponentBase;
+    size: DateInputSize;
+    state: (typeof fieldDemoStates)[number];
+    icon: (typeof dateInputDemoIcons)[number];
 };
 
-function DateInputDemoPreview({ demo, base }: DateInputDemoPreviewProps) {
-    const DateInput = base === "base" ? BaseDateInput : UiSdkDateInput;
+function DateInputDemoPreview({ base, size, state, icon }: DateInputDemoPreviewProps) {
+    const { DateInput } = base === "base" ? BaseDateInput : UiSdkDateInput;
 
     return (
         <DateInput
             aria-label="Start date"
-            size={demo.size}
-            icon={demo.option === "leading"}
-            disabled={demo.state === "disabled"}
-            aria-invalid={demo.state === "invalid"}
+            size={size}
+            icon={icon === "leading"}
+            disabled={state === "disabled"}
+            aria-invalid={state === "invalid"}
             className="w-64 max-w-full"
         />
     );

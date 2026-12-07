@@ -1,27 +1,34 @@
 import * as BaseSelect from "@registry/bases/base/ui/select";
 import * as UiSdkSelect from "@registry/bases/ui-sdk/ui/select";
+import type { SelectSize } from "@registry/styles/select";
 import type { ComponentBase } from "@/configs/componentBases";
-import { type SelectDemo, selectDemoPeople } from "@/hooks/useSelectDemo";
+import type { disabledDemoStates } from "@/configs/demoOptions";
+import { demoPeople } from "@/configs/demoPeople";
 
-type SelectDemoPreviewProps = { demo: SelectDemo; base: ComponentBase };
+type SelectDemoPreviewProps = {
+    base: ComponentBase;
+    size: SelectSize;
+    state: (typeof disabledDemoStates)[number];
+};
 
-function SelectDemoPreview({ demo, base }: SelectDemoPreviewProps) {
-    const disabled = demo.state === "disabled";
-    const items = selectDemoPeople.map((person) => (
-        <BaseSelect.SelectItem key={person.value} value={person.value}>
-            {person.label}
-        </BaseSelect.SelectItem>
-    ));
+function SelectDemoPreview({ base, size, state }: SelectDemoPreviewProps) {
+    const disabled = state === "disabled";
 
     if (base === "base") {
-        const { Select, SelectContent, SelectTrigger, SelectValue } = BaseSelect;
+        const { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } = BaseSelect;
 
         return (
-            <Select size={demo.size} items={selectDemoPeople} disabled={disabled}>
+            <Select size={size} items={demoPeople} disabled={disabled}>
                 <SelectTrigger className="w-80 max-w-full" aria-label="Team member">
                     <SelectValue placeholder="Select team member" />
                 </SelectTrigger>
-                <SelectContent>{items}</SelectContent>
+                <SelectContent>
+                    {demoPeople.map((person) => (
+                        <SelectItem key={person.value} value={person.value}>
+                            {person.label}
+                        </SelectItem>
+                    ))}
+                </SelectContent>
             </Select>
         );
     }
@@ -29,12 +36,12 @@ function SelectDemoPreview({ demo, base }: SelectDemoPreviewProps) {
     const { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } = UiSdkSelect;
 
     return (
-        <Select size={demo.size} disabled={disabled}>
+        <Select size={size} disabled={disabled}>
             <SelectTrigger className="w-80 max-w-full" aria-label="Team member">
                 <SelectValue placeholder="Select team member" />
             </SelectTrigger>
             <SelectContent>
-                {selectDemoPeople.map((person) => (
+                {demoPeople.map((person) => (
                     <SelectItem key={person.value} value={person.value}>
                         {person.label}
                     </SelectItem>

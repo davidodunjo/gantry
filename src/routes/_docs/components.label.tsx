@@ -1,42 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
-import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
-import LabelDemoPreview from "@/components/label-demo/LabelDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
+import LabelDemoPreview, { labelDemoRequirements } from "@/components/label-demo/LabelDemoPreview";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
-export const Route = createFileRoute("/_docs/components/label")({
-    validateSearch: validateBaseSearch,
-    component: LabelPage,
-});
-
-const requiredOptions = ["optional", "required"] as const;
+export const Route = createFileRoute("/_docs/components/label")({ component: LabelPage });
 
 function LabelPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const [required, setRequired] = useState<(typeof requiredOptions)[number]>("optional");
+    const base = useComponentBase();
+    const playground = usePlayground({
+        required: { options: labelDemoRequirements, initial: "optional", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Label"
             description="Names a form control, and passes a press on it to the control."
+            playground={playground}
         >
-            <ComponentPlayground
-                stageKey={base}
-                controls={
-                    <div className="flex flex-wrap gap-x-5 gap-y-4">
-                        <PlaygroundControl
-                            label="Required"
-                            options={requiredOptions}
-                            value={required}
-                            onChange={setRequired}
-                        />
-                    </div>
-                }
-            >
-                <LabelDemoPreview required={required === "required"} base={base} />
-            </ComponentPlayground>
+            <LabelDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

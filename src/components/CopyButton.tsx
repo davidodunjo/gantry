@@ -1,17 +1,23 @@
 import { Button } from "@registry/bases/ui-sdk/ui/button";
 import { Check, Copy01 } from "@untitledui/icons";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const copiedMilliseconds = 1500;
 
 type CopyButtonProps = { text: string; className?: string };
 
 function CopyButton({ text, className }: CopyButtonProps) {
     const [isCopied, setIsCopied] = useState(false);
+    const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+    useEffect(() => () => clearTimeout(resetTimer.current), []);
 
     async function handleCopy() {
         await navigator.clipboard.writeText(text);
         setIsCopied(true);
-        setTimeout(() => setIsCopied(false), 1500);
+        clearTimeout(resetTimer.current);
+        resetTimer.current = setTimeout(() => setIsCopied(false), copiedMilliseconds);
     }
 
     return (

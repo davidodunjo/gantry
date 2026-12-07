@@ -1,10 +1,10 @@
-import { Label as BaseLabel } from "@registry/bases/base/ui/label";
+import * as BaseLabel from "@registry/bases/base/ui/label";
 import * as BaseRadioGroup from "@registry/bases/base/ui/radio-group";
-import { Label as UiSdkLabel } from "@registry/bases/ui-sdk/ui/label";
+import * as UiSdkLabel from "@registry/bases/ui-sdk/ui/label";
 import * as UiSdkRadioGroup from "@registry/bases/ui-sdk/ui/radio-group";
 import type { CheckboxSize } from "@registry/styles/checkbox";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { FieldDemo } from "@/hooks/useFieldDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
 
 const plans = [
     { value: "free", label: "Free", hint: "For personal projects." },
@@ -12,35 +12,44 @@ const plans = [
     { value: "scale", label: "Scale", hint: "For companies with many teams." },
 ];
 
-type RadioGroupDemoPreviewProps = { demo: FieldDemo<CheckboxSize>; base: ComponentBase };
+type RadioGroupDemoPreviewProps = {
+    base: ComponentBase;
+    size: CheckboxSize;
+    state: (typeof fieldDemoStates)[number];
+};
 
-function RadioGroupDemoPreview({ demo, base }: RadioGroupDemoPreviewProps) {
+function RadioGroupDemoPreview({ base, size, state }: RadioGroupDemoPreviewProps) {
     const { RadioGroup, RadioGroupItem } = base === "base" ? BaseRadioGroup : UiSdkRadioGroup;
-    const Label = base === "base" ? BaseLabel : UiSdkLabel;
+    const { Label } = base === "base" ? BaseLabel : UiSdkLabel;
+    const isInvalid = state === "invalid" || undefined;
 
     return (
         <RadioGroup
             aria-label="Plan"
             defaultValue="pro"
-            disabled={demo.state === "disabled"}
-            aria-invalid={demo.state === "invalid" || undefined}
+            disabled={state === "disabled"}
+            aria-invalid={isInvalid}
             className="w-72 max-w-full"
         >
-            {plans.map((plan) => (
-                <div key={plan.value} className="flex items-start gap-2">
-                    <RadioGroupItem
-                        id={`plan-${base}-${plan.value}`}
-                        value={plan.value}
-                        size={demo.size}
-                        className="mt-0.5"
-                        aria-invalid={demo.state === "invalid" || undefined}
-                    />
-                    <div className="flex flex-col gap-0.5">
-                        <Label htmlFor={`plan-${base}-${plan.value}`}>{plan.label}</Label>
-                        <p className="text-sm text-muted-foreground">{plan.hint}</p>
+            {plans.map((plan) => {
+                const itemId = `plan-${base}-${plan.value}`;
+
+                return (
+                    <div key={plan.value} className="flex items-start gap-2">
+                        <RadioGroupItem
+                            id={itemId}
+                            value={plan.value}
+                            size={size}
+                            className="mt-0.5"
+                            aria-invalid={isInvalid}
+                        />
+                        <div className="flex flex-col gap-0.5">
+                            <Label htmlFor={itemId}>{plan.label}</Label>
+                            <p className="text-sm text-muted-foreground">{plan.hint}</p>
+                        </div>
                     </div>
-                </div>
-            ))}
+                );
+            })}
         </RadioGroup>
     );
 }

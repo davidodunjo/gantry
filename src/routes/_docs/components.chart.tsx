@@ -1,38 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import ChartDemoPreview, { chartDemoSeries } from "@/components/chart-demo/ChartDemoPreview";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
-import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
-import { validateBaseSearch } from "@/configs/componentBases";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
-export const Route = createFileRoute("/_docs/components/chart")({
-    validateSearch: validateBaseSearch,
-    component: ChartPage,
-});
+export const Route = createFileRoute("/_docs/components/chart")({ component: ChartPage });
 
 function ChartPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const [series, setSeries] = useState<(typeof chartDemoSeries)[number]>("two");
+    const base = useComponentBase();
+    const playground = usePlayground({
+        series: { options: chartDemoSeries, initial: "two" },
+    });
 
     return (
         <ComponentPage
             name="Chart"
             description="A recharts chart in Gneiss's frame, colours, legend and tooltip."
+            playground={playground}
         >
-            <ComponentPlayground
-                stageKey={`${base}-${series}`}
-                controls={
-                    <PlaygroundControl
-                        label="Series"
-                        options={chartDemoSeries}
-                        value={series}
-                        onChange={setSeries}
-                    />
-                }
-            >
-                <ChartDemoPreview base={base} series={series} />
-            </ComponentPlayground>
+            <ChartDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

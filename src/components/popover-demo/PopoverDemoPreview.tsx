@@ -1,13 +1,19 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BasePopover from "@registry/bases/base/ui/popover";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkPopover from "@registry/bases/ui-sdk/ui/popover";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { PopoverDemo } from "@/hooks/usePopoverDemo";
+import type { demoSides } from "@/configs/demoOptions";
 
-type PopoverDemoPreviewProps = { demo: PopoverDemo; base: ComponentBase };
+export const popoverDemoAligns = ["start", "center", "end"] as const;
 
-function PopoverDemoPreview({ demo, base }: PopoverDemoPreviewProps) {
+type PopoverDemoPreviewProps = {
+    base: ComponentBase;
+    side: (typeof demoSides)[number];
+    align: (typeof popoverDemoAligns)[number];
+};
+
+function PopoverDemoPreview({ base, side, align }: PopoverDemoPreviewProps) {
     const {
         Popover,
         PopoverContent,
@@ -16,12 +22,12 @@ function PopoverDemoPreview({ demo, base }: PopoverDemoPreviewProps) {
         PopoverTitle,
         PopoverTrigger,
     } = base === "base" ? BasePopover : UiSdkPopover;
-    const Button = base === "base" ? BaseButton : UiSdkButton;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
 
     return (
         <Popover>
             <PopoverTrigger render={<Button variant="outline" />}>Share</PopoverTrigger>
-            <PopoverContent side={demo.side} align={demo.align}>
+            <PopoverContent side={side} align={align}>
                 <PopoverHeader>
                     <PopoverTitle>Share this file</PopoverTitle>
                     <PopoverDescription>

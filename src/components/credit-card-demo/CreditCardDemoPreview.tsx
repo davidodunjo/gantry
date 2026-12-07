@@ -1,22 +1,24 @@
-import { CreditCard as BaseCreditCard } from "@registry/bases/base/ui/credit-card";
-import { CreditCard as UiSdkCreditCard } from "@registry/bases/ui-sdk/ui/credit-card";
+import * as BaseCreditCard from "@registry/bases/base/ui/credit-card";
+import * as UiSdkCreditCard from "@registry/bases/ui-sdk/ui/credit-card";
 import type { creditCardVariantNames } from "@registry/styles/credit-card";
 import type { ComponentBase } from "@/configs/componentBases";
 
-export const creditCardDemoWidths = ["default", "small", "large"] as const;
-const widths = { default: undefined, small: 240, large: 360 };
+export const creditCardDemoSizes = ["default", "small", "large"] as const;
+
+const creditCardDemoWidths = { default: undefined, small: 240, large: 360 };
 
 type CreditCardDemoPreviewProps = {
     base: ComponentBase;
     variant: (typeof creditCardVariantNames)[number];
-    width: (typeof creditCardDemoWidths)[number];
+    size: (typeof creditCardDemoSizes)[number];
 };
 
-function CreditCardDemoPreview({ base, variant, width }: CreditCardDemoPreviewProps) {
-    const CreditCard = base === "base" ? BaseCreditCard : UiSdkCreditCard;
+function CreditCardDemoPreview({ base, variant, size }: CreditCardDemoPreviewProps) {
+    const { CreditCard } = base === "base" ? BaseCreditCard : UiSdkCreditCard;
+
     return (
         <div className="rounded-2xl bg-linear-to-br from-foreground/40 to-foreground/70 p-6">
-            <CreditCard variant={variant} width={widths[width]} />
+            <CreditCard variant={variant} width={creditCardDemoWidths[size]} />
         </div>
     );
 }
