@@ -7,7 +7,8 @@
     },
     "scripts": {
         "dev": "vite dev --port 3000",
-        "build": "vite build",
+        "registry:build": "bun scripts/buildRegistry.ts && shadcn build .registry-build/ui-sdk/registry.json -o public/r && shadcn build .registry-build/base/registry.json -o public/r/base",
+        "build": "bun run registry:build && vite build",
         "preview": "vite preview",
         "fmt": "oxfmt --write .",
         "lint": "oxlint",
@@ -48,6 +49,7 @@
         "@vitejs/plugin-react": "^6.0.1",
         "oxfmt": "^0.81.0",
         "oxlint": "^1.96.0",
+        "shadcn": "^4.24.1",
         "typescript": "^6.0.2",
         "vite": "^8.0.0"
     },
