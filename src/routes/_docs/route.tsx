@@ -6,18 +6,18 @@ import ThemeProvider from "@/contexts/theme-context/ThemeProvider";
 
 export const Route = createFileRoute("/_docs")({ component: DocsLayout });
 
-// The approved Docs sample: a top bar with the path, a bordered sidebar, and one reading column.
+// A bordered sidebar, then the reading column with the floating header above it.
 function DocsLayout() {
     return (
         <ThemeProvider>
             <MotionConfig reducedMotion="user">
-                <div className="min-h-dvh">
-                    <DocsHeader />
+                <div className="flex min-h-dvh">
+                    <DocsSidebar />
 
-                    <div className="flex">
-                        <DocsSidebar />
+                    <div className="flex min-w-0 flex-1 flex-col">
+                        <DocsHeader />
 
-                        <main className="mx-auto w-full max-w-3xl min-w-0 px-4 py-10 lg:px-10">
+                        <main className="mx-auto w-full max-w-3xl min-w-0 px-4 pt-6 pb-10 lg:px-10">
                             <Outlet />
                         </main>
                     </div>
