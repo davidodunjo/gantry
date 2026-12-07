@@ -1,16 +1,20 @@
-import { useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import CommandBlock from "@/components/command-block/CommandBlock";
+import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
+import { toComponentSlug } from "@/configs/navigationConfig";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import type { Playground } from "@/hooks/usePlayground";
 
 type ComponentPageProps = {
     name: string;
     description: string;
+    playground?: Playground;
     children: ReactNode;
 };
 
-function ComponentPage({ name, description, children }: ComponentPageProps) {
-    const { base } = useSearch({ strict: false });
-    const slug = name.toLowerCase().replaceAll(" ", "-");
+function ComponentPage({ name, description, playground, children }: ComponentPageProps) {
+    const base = useComponentBase();
+    const slug = toComponentSlug(name);
     const registryName = base === "base" ? `base/${slug}` : slug;
 
     return (
@@ -20,7 +24,7 @@ function ComponentPage({ name, description, children }: ComponentPageProps) {
                 <p className="text-base text-muted-foreground">{description}</p>
             </header>
 
-            {children}
+            <ComponentPlayground playground={playground}>{children}</ComponentPlayground>
 
             <section className="flex flex-col gap-3">
                 <h2 className="text-lg font-medium text-foreground">Installation</h2>

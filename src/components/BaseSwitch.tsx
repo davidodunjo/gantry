@@ -1,13 +1,13 @@
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import { type ComponentBase, componentBases } from "@/configs/componentBases";
+import { useComponentBase } from "@/hooks/useComponentBase";
 
 const baseLabels: Record<ComponentBase, string> = { "ui-sdk": "UI SDK", base: "Base UI" };
 
 function BaseSwitch() {
-    const { base } = useSearch({ strict: false });
+    const base = useComponentBase();
     const navigate = useNavigate();
-    const activeBase: ComponentBase = base === "base" ? "base" : "ui-sdk";
 
     function handleBaseChange(nextBase: ComponentBase) {
         void navigate({
@@ -22,7 +22,7 @@ function BaseSwitch() {
         <PlaygroundControl
             label="Base"
             options={componentBases}
-            value={activeBase}
+            value={base}
             onChange={handleBaseChange}
             optionLabels={baseLabels}
         />

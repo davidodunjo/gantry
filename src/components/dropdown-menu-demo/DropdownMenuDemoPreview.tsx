@@ -1,14 +1,19 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseDropdownMenu from "@registry/bases/base/ui/dropdown-menu";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkDropdownMenu from "@registry/bases/ui-sdk/ui/dropdown-menu";
 import { ChevronDown, LogOut01, Settings01, User01, Users01 } from "@untitledui/icons";
+import { useState } from "react";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { DropdownMenuDemo } from "@/hooks/useDropdownMenuDemo";
 
-type DropdownMenuDemoPreviewProps = { demo: DropdownMenuDemo; base: ComponentBase };
+export const dropdownMenuDemoContents = ["actions", "checkboxes", "radios"] as const;
 
-function DropdownMenuDemoPreview({ demo, base }: DropdownMenuDemoPreviewProps) {
+type DropdownMenuDemoPreviewProps = {
+    base: ComponentBase;
+    content: (typeof dropdownMenuDemoContents)[number];
+};
+
+function DropdownMenuDemoPreview({ base, content }: DropdownMenuDemoPreviewProps) {
     const {
         DropdownMenu,
         DropdownMenuCheckboxItem,
@@ -25,7 +30,10 @@ function DropdownMenuDemoPreview({ demo, base }: DropdownMenuDemoPreviewProps) {
         DropdownMenuSubTrigger,
         DropdownMenuTrigger,
     } = base === "base" ? BaseDropdownMenu : UiSdkDropdownMenu;
-    const Button = base === "base" ? BaseButton : UiSdkButton;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
+    const [showStatusBar, setShowStatusBar] = useState(true);
+    const [showActivityBar, setShowActivityBar] = useState(false);
+    const [panelPosition, setPanelPosition] = useState("bottom");
 
     return (
         <DropdownMenu>
@@ -34,7 +42,7 @@ function DropdownMenuDemoPreview({ demo, base }: DropdownMenuDemoPreviewProps) {
                 <ChevronDown data-icon="inline-end" />
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-                {demo.content === "actions" && (
+                {content === "actions" && (
                     <>
                         <DropdownMenuGroup>
                             <DropdownMenuItem>
@@ -67,29 +75,29 @@ function DropdownMenuDemoPreview({ demo, base }: DropdownMenuDemoPreviewProps) {
                         </DropdownMenuItem>
                     </>
                 )}
-                {demo.content === "checkboxes" && (
+                {content === "checkboxes" && (
                     <DropdownMenuGroup>
                         <DropdownMenuLabel>Appearance</DropdownMenuLabel>
                         <DropdownMenuCheckboxItem
-                            checked={demo.showStatusBar}
-                            onCheckedChange={demo.setShowStatusBar}
+                            checked={showStatusBar}
+                            onCheckedChange={setShowStatusBar}
                         >
                             Status bar
                         </DropdownMenuCheckboxItem>
                         <DropdownMenuCheckboxItem
-                            checked={demo.showActivity}
-                            onCheckedChange={demo.setShowActivity}
+                            checked={showActivityBar}
+                            onCheckedChange={setShowActivityBar}
                         >
                             Activity bar
                         </DropdownMenuCheckboxItem>
                     </DropdownMenuGroup>
                 )}
-                {demo.content === "radios" && (
+                {content === "radios" && (
                     <DropdownMenuGroup>
                         <DropdownMenuLabel>Panel position</DropdownMenuLabel>
                         <DropdownMenuRadioGroup
-                            value={demo.position}
-                            onValueChange={(value) => demo.setPosition(String(value))}
+                            value={panelPosition}
+                            onValueChange={(value) => setPanelPosition(String(value))}
                         >
                             <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>

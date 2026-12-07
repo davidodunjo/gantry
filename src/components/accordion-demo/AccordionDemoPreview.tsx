@@ -1,23 +1,14 @@
-import {
-    Accordion as BaseAccordion,
-    AccordionContent as BaseAccordionContent,
-    AccordionItem as BaseAccordionItem,
-    AccordionTrigger as BaseAccordionTrigger,
-} from "@registry/bases/base/ui/accordion";
-import {
-    Accordion as UiSdkAccordion,
-    AccordionContent as UiSdkAccordionContent,
-    AccordionItem as UiSdkAccordionItem,
-    AccordionTrigger as UiSdkAccordionTrigger,
-} from "@registry/bases/ui-sdk/ui/accordion";
+import * as BaseAccordion from "@registry/bases/base/ui/accordion";
+import * as UiSdkAccordion from "@registry/bases/ui-sdk/ui/accordion";
 import type { ComponentBase } from "@/configs/componentBases";
+import type { disabledDemoStates } from "@/configs/demoOptions";
 
 export const accordionDemoSelections = ["single", "multiple"] as const;
 
 type AccordionDemoPreviewProps = {
     base: ComponentBase;
     selection: (typeof accordionDemoSelections)[number];
-    disabled: boolean;
+    state: (typeof disabledDemoStates)[number];
 };
 
 const items = [
@@ -38,18 +29,15 @@ const items = [
     },
 ] as const;
 
-function AccordionDemoPreview({ base, selection, disabled }: AccordionDemoPreviewProps) {
-    const isBase = base === "base";
-    const Accordion = isBase ? BaseAccordion : UiSdkAccordion;
-    const AccordionItem = isBase ? BaseAccordionItem : UiSdkAccordionItem;
-    const AccordionTrigger = isBase ? BaseAccordionTrigger : UiSdkAccordionTrigger;
-    const AccordionContent = isBase ? BaseAccordionContent : UiSdkAccordionContent;
+function AccordionDemoPreview({ base, selection, state }: AccordionDemoPreviewProps) {
+    const { Accordion, AccordionContent, AccordionItem, AccordionTrigger } =
+        base === "base" ? BaseAccordion : UiSdkAccordion;
 
     return (
         <Accordion
             multiple={selection === "multiple"}
             defaultValue={["shipping"]}
-            disabled={disabled}
+            disabled={state === "disabled"}
             className="w-96 max-w-full"
         >
             {items.map(({ value, question, answer }) => (

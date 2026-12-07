@@ -1,32 +1,29 @@
-import { type DatePickerSize, datePickerSizeNames } from "@registry/styles/date-picker";
+import { datePickerSizeNames } from "@registry/styles/date-picker";
 import { createFileRoute } from "@tanstack/react-router";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import ComponentPage from "@/components/ComponentPage";
 import DatePickerDemoPreview from "@/components/date-picker-demo/DatePickerDemoPreview";
-import FieldDemoControls from "@/components/field-demo/FieldDemoControls";
-import { validateBaseSearch } from "@/configs/componentBases";
-import { useFieldDemo } from "@/hooks/useFieldDemo";
+import { fieldDemoStates } from "@/configs/demoOptions";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
 export const Route = createFileRoute("/_docs/components/date-picker")({
-    validateSearch: validateBaseSearch,
     component: DatePickerPage,
 });
 
 function DatePickerPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const demo = useFieldDemo<DatePickerSize>("default");
+    const base = useComponentBase();
+    const playground = usePlayground({
+        size: { options: datePickerSizeNames, initial: "default" },
+        state: { options: fieldDemoStates, initial: "idle", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Date Picker"
             description="Picks one date from a calendar that opens under a button."
+            playground={playground}
         >
-            <ComponentPlayground
-                stageKey={`${base}-${demo.size}`}
-                controls={<FieldDemoControls demo={demo} sizes={datePickerSizeNames} />}
-            >
-                <DatePickerDemoPreview demo={demo} base={base} />
-            </ComponentPlayground>
+            <DatePickerDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

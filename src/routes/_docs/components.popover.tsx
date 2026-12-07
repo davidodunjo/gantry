@@ -1,28 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import ComponentPage from "@/components/ComponentPage";
-import PopoverDemoControls from "@/components/popover-demo/PopoverDemoControls";
-import PopoverDemoPreview from "@/components/popover-demo/PopoverDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
-import { usePopoverDemo } from "@/hooks/usePopoverDemo";
+import PopoverDemoPreview, {
+    popoverDemoAligns,
+} from "@/components/popover-demo/PopoverDemoPreview";
+import { demoSides } from "@/configs/demoOptions";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
-export const Route = createFileRoute("/_docs/components/popover")({
-    validateSearch: validateBaseSearch,
-    component: PopoverPage,
-});
+export const Route = createFileRoute("/_docs/components/popover")({ component: PopoverPage });
 
 function PopoverPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const demo = usePopoverDemo();
+    const base = useComponentBase();
+    const playground = usePlayground({
+        side: { options: demoSides, initial: "bottom", restage: false },
+        align: { options: popoverDemoAligns, initial: "center", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Popover"
             description="Shows rich content in a floating panel next to the control that opened it."
+            playground={playground}
         >
-            <ComponentPlayground stageKey={base} controls={<PopoverDemoControls demo={demo} />}>
-                <PopoverDemoPreview demo={demo} base={base} />
-            </ComponentPlayground>
+            <PopoverDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

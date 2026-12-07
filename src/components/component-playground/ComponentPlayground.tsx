@@ -1,14 +1,21 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import BaseSwitch from "@/components/BaseSwitch";
+import PlaygroundControls from "@/components/component-playground/PlaygroundControls";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import type { Playground } from "@/hooks/usePlayground";
 
-type ComponentPlaygroundProps = {
-    stageKey: string;
-    controls: ReactNode;
-    children: ReactNode;
-};
+type ComponentPlaygroundProps = { playground?: Playground; children: ReactNode };
 
-function ComponentPlayground({ stageKey, controls, children }: ComponentPlaygroundProps) {
+function ComponentPlayground({ playground, children }: ComponentPlaygroundProps) {
+    const base = useComponentBase();
+    const restagingValues = playground
+        ? Object.entries(playground.options)
+              .filter(([, option]) => option.restage !== false)
+              .map(([name]) => playground.values[name])
+        : [];
+    const stageKey = [base, ...restagingValues].join("-");
+
     return (
         <div data-slot="playground" className="flex flex-col gap-4">
             <BaseSwitch />
@@ -25,7 +32,7 @@ function ComponentPlayground({ stageKey, controls, children }: ComponentPlaygrou
                 </motion.div>
             </div>
 
-            {controls}
+            {playground && <PlaygroundControls playground={playground} />}
         </div>
     );
 }

@@ -1,19 +1,19 @@
-import { Slider as BaseSlider } from "@registry/bases/base/ui/slider";
-import { Slider as UiSdkSlider } from "@registry/bases/ui-sdk/ui/slider";
+import * as BaseSlider from "@registry/bases/base/ui/slider";
+import * as UiSdkSlider from "@registry/bases/ui-sdk/ui/slider";
 import type { ComponentBase } from "@/configs/componentBases";
+import type { disabledDemoStates } from "@/configs/demoOptions";
 
 export const sliderDemoValues = ["single", "range"] as const;
 
-export type SliderDemoValue = (typeof sliderDemoValues)[number];
-
 type SliderDemoPreviewProps = {
-    value: SliderDemoValue;
-    disabled: boolean;
     base: ComponentBase;
+    value: (typeof sliderDemoValues)[number];
+    state: (typeof disabledDemoStates)[number];
 };
 
-function SliderDemoPreview({ value, disabled, base }: SliderDemoPreviewProps) {
-    const Slider = base === "base" ? BaseSlider : UiSdkSlider;
+function SliderDemoPreview({ base, value, state }: SliderDemoPreviewProps) {
+    const { Slider } = base === "base" ? BaseSlider : UiSdkSlider;
+    const disabled = state === "disabled";
 
     return (
         <div className="w-72 max-w-full">

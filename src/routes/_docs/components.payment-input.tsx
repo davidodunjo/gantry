@@ -1,33 +1,29 @@
-import type { InputSize } from "@registry/styles/input";
 import { paymentInputSizeNames } from "@registry/styles/payment-input";
 import { createFileRoute } from "@tanstack/react-router";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import ComponentPage from "@/components/ComponentPage";
-import FieldDemoControls from "@/components/field-demo/FieldDemoControls";
 import PaymentInputDemoPreview from "@/components/payment-input-demo/PaymentInputDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
-import { useFieldDemo } from "@/hooks/useFieldDemo";
+import { fieldDemoStates } from "@/configs/demoOptions";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
 export const Route = createFileRoute("/_docs/components/payment-input")({
-    validateSearch: validateBaseSearch,
     component: PaymentInputPage,
 });
 
 function PaymentInputPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const demo = useFieldDemo<InputSize>("default");
+    const base = useComponentBase();
+    const playground = usePlayground({
+        size: { options: paymentInputSizeNames, initial: "default" },
+        state: { options: fieldDemoStates, initial: "idle", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Payment Input"
             description="Takes a card number, grouped in fours, and shows the card's brand as it is recognised."
+            playground={playground}
         >
-            <ComponentPlayground
-                stageKey={`${base}-${demo.size}`}
-                controls={<FieldDemoControls demo={demo} sizes={paymentInputSizeNames} />}
-            >
-                <PaymentInputDemoPreview demo={demo} base={base} />
-            </ComponentPlayground>
+            <PaymentInputDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

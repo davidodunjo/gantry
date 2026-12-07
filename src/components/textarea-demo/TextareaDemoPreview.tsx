@@ -1,21 +1,25 @@
-import { Textarea as BaseTextarea } from "@registry/bases/base/ui/textarea";
-import { Textarea as UiSdkTextarea } from "@registry/bases/ui-sdk/ui/textarea";
+import * as BaseTextarea from "@registry/bases/base/ui/textarea";
+import * as UiSdkTextarea from "@registry/bases/ui-sdk/ui/textarea";
 import type { TextareaSize } from "@registry/styles/input";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { FieldDemo } from "@/hooks/useFieldDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
 
-type TextareaDemoPreviewProps = { demo: FieldDemo<TextareaSize>; base: ComponentBase };
+type TextareaDemoPreviewProps = {
+    base: ComponentBase;
+    size: TextareaSize;
+    state: (typeof fieldDemoStates)[number];
+};
 
-function TextareaDemoPreview({ demo, base }: TextareaDemoPreviewProps) {
-    const Textarea = base === "base" ? BaseTextarea : UiSdkTextarea;
+function TextareaDemoPreview({ base, size, state }: TextareaDemoPreviewProps) {
+    const { Textarea } = base === "base" ? BaseTextarea : UiSdkTextarea;
 
     return (
         <Textarea
-            size={demo.size}
+            size={size}
             placeholder="Leave a comment..."
             aria-label="Comment"
-            disabled={demo.state === "disabled"}
-            aria-invalid={demo.state === "invalid" || undefined}
+            disabled={state === "disabled"}
+            aria-invalid={state === "invalid" || undefined}
             className="w-80 max-w-full"
         />
     );

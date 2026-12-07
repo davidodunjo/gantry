@@ -1,31 +1,27 @@
+import { selectSizeNames } from "@registry/styles/select";
 import { createFileRoute } from "@tanstack/react-router";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import ComponentPage from "@/components/ComponentPage";
-import SelectDemoControls from "@/components/select-demo/SelectDemoControls";
 import SelectDemoPreview from "@/components/select-demo/SelectDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
-import { useSelectDemo } from "@/hooks/useSelectDemo";
+import { disabledDemoStates } from "@/configs/demoOptions";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
-export const Route = createFileRoute("/_docs/components/select")({
-    validateSearch: validateBaseSearch,
-    component: SelectPage,
-});
+export const Route = createFileRoute("/_docs/components/select")({ component: SelectPage });
 
 function SelectPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const demo = useSelectDemo();
+    const base = useComponentBase();
+    const playground = usePlayground({
+        size: { options: selectSizeNames, initial: "default" },
+        state: { options: disabledDemoStates, initial: "idle", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Select"
             description="Picks one value from a list that opens below the field."
+            playground={playground}
         >
-            <ComponentPlayground
-                stageKey={`${base}-${demo.size}`}
-                controls={<SelectDemoControls demo={demo} />}
-            >
-                <SelectDemoPreview demo={demo} base={base} />
-            </ComponentPlayground>
+            <SelectDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

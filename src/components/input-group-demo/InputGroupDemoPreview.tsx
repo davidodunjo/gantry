@@ -5,30 +5,27 @@ import * as UiSdkTooltip from "@registry/bases/ui-sdk/ui/tooltip";
 import type { InputSize } from "@registry/styles/input";
 import { Copy01, SearchLg } from "@untitledui/icons";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { FieldDemo } from "@/hooks/useFieldDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
 
 export const inputGroupDemoAddons = ["icon", "text", "attached", "button"] as const;
 
-export type InputGroupDemoAddon = (typeof inputGroupDemoAddons)[number];
-
 type InputGroupDemoPreviewProps = {
-    demo: FieldDemo<InputSize>;
-    addon: InputGroupDemoAddon;
     base: ComponentBase;
+    size: InputSize;
+    state: (typeof fieldDemoStates)[number];
+    addon: (typeof inputGroupDemoAddons)[number];
 };
 
-function InputGroupDemoPreview({ demo, addon, base }: InputGroupDemoPreviewProps) {
+function InputGroupDemoPreview({ base, size, state, addon }: InputGroupDemoPreviewProps) {
     const { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } =
         base === "base" ? BaseInputGroup : UiSdkInputGroup;
     const { Tooltip, TooltipContent, TooltipTrigger } =
         base === "base" ? BaseTooltip : UiSdkTooltip;
-    const controlProps = {
-        disabled: demo.state === "disabled",
-        "aria-invalid": demo.state === "invalid" || undefined,
-    };
+    const disabled = state === "disabled";
+    const controlProps = { disabled, "aria-invalid": state === "invalid" || undefined };
 
     return (
-        <InputGroup size={demo.size} className="w-80 max-w-full">
+        <InputGroup size={size} className="w-80 max-w-full">
             {addon === "icon" && (
                 <>
                     <InputGroupAddon>
@@ -74,7 +71,7 @@ function InputGroupDemoPreview({ demo, addon, base }: InputGroupDemoPreviewProps
                                     <InputGroupButton
                                         size="icon-xs"
                                         aria-label="Copy link"
-                                        disabled={demo.state === "disabled"}
+                                        disabled={disabled}
                                     />
                                 }
                             >

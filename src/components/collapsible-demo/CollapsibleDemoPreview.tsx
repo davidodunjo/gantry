@@ -1,24 +1,17 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
-import {
-    Collapsible as BaseCollapsible,
-    CollapsibleContent as BaseCollapsibleContent,
-    CollapsibleTrigger as BaseCollapsibleTrigger,
-} from "@registry/bases/base/ui/collapsible";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
-import {
-    Collapsible as UiSdkCollapsible,
-    CollapsibleContent as UiSdkCollapsibleContent,
-    CollapsibleTrigger as UiSdkCollapsibleTrigger,
-} from "@registry/bases/ui-sdk/ui/collapsible";
+import * as BaseButton from "@registry/bases/base/ui/button";
+import * as BaseCollapsible from "@registry/bases/base/ui/collapsible";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkCollapsible from "@registry/bases/ui-sdk/ui/collapsible";
 import { ChevronDown } from "@untitledui/icons";
 import type { ComponentBase } from "@/configs/componentBases";
+import type { disabledDemoStates } from "@/configs/demoOptions";
 
 export const collapsibleDemoStarts = ["closed", "open"] as const;
 
 type CollapsibleDemoPreviewProps = {
     base: ComponentBase;
     start: (typeof collapsibleDemoStarts)[number];
-    disabled: boolean;
+    state: (typeof disabledDemoStates)[number];
 };
 
 const items = [
@@ -27,15 +20,19 @@ const items = [
     { name: "Wool socks", price: "$18.00" },
 ] as const;
 
-function CollapsibleDemoPreview({ base, start, disabled }: CollapsibleDemoPreviewProps) {
+function CollapsibleDemoPreview({ base, start, state }: CollapsibleDemoPreviewProps) {
     const isBase = base === "base";
-    const Collapsible = isBase ? BaseCollapsible : UiSdkCollapsible;
-    const CollapsibleTrigger = isBase ? BaseCollapsibleTrigger : UiSdkCollapsibleTrigger;
-    const CollapsibleContent = isBase ? BaseCollapsibleContent : UiSdkCollapsibleContent;
-    const Button = isBase ? BaseButton : UiSdkButton;
+    const { Collapsible, CollapsibleContent, CollapsibleTrigger } = isBase
+        ? BaseCollapsible
+        : UiSdkCollapsible;
+    const { Button } = isBase ? BaseButton : UiSdkButton;
 
     return (
-        <Collapsible defaultOpen={start === "open"} disabled={disabled} className="w-72 max-w-full">
+        <Collapsible
+            defaultOpen={start === "open"}
+            disabled={state === "disabled"}
+            className="w-72 max-w-full"
+        >
             <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-medium text-foreground">Order #4189, 3 items</p>
                 <CollapsibleTrigger

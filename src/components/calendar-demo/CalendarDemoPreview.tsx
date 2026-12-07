@@ -1,39 +1,32 @@
-import { Calendar as BaseCalendar } from "@registry/bases/base/ui/calendar";
-import { Calendar as UiSdkCalendar } from "@registry/bases/ui-sdk/ui/calendar";
+import * as BaseCalendar from "@registry/bases/base/ui/calendar";
+import * as UiSdkCalendar from "@registry/bases/ui-sdk/ui/calendar";
 import type { CalendarSize } from "@registry/styles/calendar";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { OptionDemo } from "@/hooks/useOptionDemo";
+import type { disabledDemoStates } from "@/configs/demoOptions";
 
 export const calendarDemoModes = ["single", "range", "multiple"] as const;
 
-export type CalendarDemoMode = (typeof calendarDemoModes)[number];
-
 type CalendarDemoPreviewProps = {
-    demo: OptionDemo<CalendarSize, CalendarDemoMode>;
     base: ComponentBase;
+    size: CalendarSize;
+    state: (typeof disabledDemoStates)[number];
+    mode: (typeof calendarDemoModes)[number];
 };
 
-function CalendarDemoPreview({ demo, base }: CalendarDemoPreviewProps) {
-    const Calendar = base === "base" ? BaseCalendar : UiSdkCalendar;
-    const range = demo.option === "range";
+function CalendarDemoPreview({ base, size, state, mode }: CalendarDemoPreviewProps) {
+    const { Calendar } = base === "base" ? BaseCalendar : UiSdkCalendar;
+    const isDisabled = state === "disabled";
 
     return (
         <>
             <Calendar
-                key={demo.option}
-                mode={demo.option}
-                size={demo.size}
-                disabled={demo.state === "disabled"}
-                numberOfMonths={range ? 2 : 1}
+                mode={mode}
+                size={size}
+                disabled={isDisabled}
+                numberOfMonths={mode === "range" ? 2 : 1}
                 className="max-md:hidden"
             />
-            <Calendar
-                key={`${demo.option}-phone`}
-                mode={demo.option}
-                size={demo.size}
-                disabled={demo.state === "disabled"}
-                className="md:hidden"
-            />
+            <Calendar mode={mode} size={size} disabled={isDisabled} className="md:hidden" />
         </>
     );
 }

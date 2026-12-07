@@ -1,28 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import ComponentPage from "@/components/ComponentPage";
-import SheetDemoControls from "@/components/sheet-demo/SheetDemoControls";
-import SheetDemoPreview from "@/components/sheet-demo/SheetDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
-import { useSheetDemo } from "@/hooks/useSheetDemo";
+import SheetDemoPreview, { sheetDemoSides } from "@/components/sheet-demo/SheetDemoPreview";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
-export const Route = createFileRoute("/_docs/components/sheet")({
-    validateSearch: validateBaseSearch,
-    component: SheetPage,
-});
+export const Route = createFileRoute("/_docs/components/sheet")({ component: SheetPage });
 
 function SheetPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const demo = useSheetDemo();
+    const base = useComponentBase();
+    const playground = usePlayground({
+        side: { options: sheetDemoSides, initial: "right", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Sheet"
             description="Slides a panel in from an edge of the screen for details or a longer task beside the page."
+            playground={playground}
         >
-            <ComponentPlayground stageKey={base} controls={<SheetDemoControls demo={demo} />}>
-                <SheetDemoPreview demo={demo} base={base} />
-            </ComponentPlayground>
+            <SheetDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

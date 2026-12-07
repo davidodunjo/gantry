@@ -19,10 +19,10 @@ export const sidebarDemoStates = ["expanded", "collapsed"] as const;
 
 type SidebarDemoPreviewProps = {
     base: ComponentBase;
-    collapsed: boolean;
+    state: (typeof sidebarDemoStates)[number];
 };
 
-const main: { label: string; Icon: ElementType; badge?: string }[] = [
+const mainRows: { label: string; Icon: ElementType; badge?: string }[] = [
     { label: "Home", Icon: Home01 },
     { label: "Dashboard", Icon: BarChart01 },
     { label: "Projects", Icon: Grid01 },
@@ -30,10 +30,10 @@ const main: { label: string; Icon: ElementType; badge?: string }[] = [
     { label: "Team", Icon: Users01 },
 ];
 
-const projectLinks = ["Overview", "Files", "Activity"];
+const reportLinks = ["Overview", "Files", "Activity"];
 
-function SidebarDemoPreview({ base, collapsed }: SidebarDemoPreviewProps) {
-    const isBase = base === "base";
+function SidebarDemoPreview({ base, state }: SidebarDemoPreviewProps) {
+    const collapsed = state === "collapsed";
     const {
         Sidebar,
         SidebarContent,
@@ -51,12 +51,13 @@ function SidebarDemoPreview({ base, collapsed }: SidebarDemoPreviewProps) {
         SidebarMenuSubButton,
         SidebarMenuSubItem,
         SidebarProvider,
-    } = isBase ? BaseSidebar : UiSdkSidebar;
-    const { Tooltip, TooltipContent, TooltipTrigger } = isBase ? BaseTooltip : UiSdkTooltip;
+    } = base === "base" ? BaseSidebar : UiSdkSidebar;
+    const { Tooltip, TooltipContent, TooltipTrigger } =
+        base === "base" ? BaseTooltip : UiSdkTooltip;
     const [current, setCurrent] = useState("Dashboard");
-    const [open, setOpen] = useState(true);
+    const [reportsOpen, setReportsOpen] = useState(true);
 
-    function renderRow({ label, Icon, badge }: (typeof main)[number]) {
+    function renderRow({ label, Icon, badge }: (typeof mainRows)[number]) {
         const button = (
             <SidebarMenuButton
                 isActive={current === label}
@@ -94,20 +95,20 @@ function SidebarDemoPreview({ base, collapsed }: SidebarDemoPreviewProps) {
                         <SidebarGroup>
                             <SidebarGroupContent>
                                 <SidebarMenu>
-                                    {main.map((item) => renderRow(item))}
+                                    {mainRows.map(renderRow)}
                                     <SidebarMenuItem>
                                         <SidebarMenuButton
                                             hasSubmenu
-                                            aria-expanded={open}
-                                            onClick={() => setOpen((value) => !value)}
+                                            aria-expanded={reportsOpen}
+                                            onClick={() => setReportsOpen((value) => !value)}
                                             aria-label={collapsed ? "Reports" : undefined}
                                         >
                                             <File05 />
                                             <span>Reports</span>
                                         </SidebarMenuButton>
-                                        {open && (
+                                        {reportsOpen && (
                                             <SidebarMenuSub>
-                                                {projectLinks.map((link) => (
+                                                {reportLinks.map((link) => (
                                                     <SidebarMenuSubItem key={link}>
                                                         <SidebarMenuSubButton
                                                             href="#"

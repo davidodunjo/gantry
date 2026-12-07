@@ -1,40 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
-import PlaygroundControl from "@/components/component-playground/PlaygroundControl";
 import ComponentPage from "@/components/ComponentPage";
 import NavbarDemoPreview, {
-    navbarDemoSecondaries,
+    navbarDemoSecondRows,
 } from "@/components/navbar-demo/NavbarDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
-export const Route = createFileRoute("/_docs/components/navbar")({
-    validateSearch: validateBaseSearch,
-    component: NavbarPage,
-});
+export const Route = createFileRoute("/_docs/components/navbar")({ component: NavbarPage });
 
 function NavbarPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const [secondary, setSecondary] = useState<(typeof navbarDemoSecondaries)[number]>("none");
+    const base = useComponentBase();
+    const playground = usePlayground({
+        secondRow: { options: navbarDemoSecondRows, initial: "none" },
+    });
 
     return (
         <ComponentPage
             name="Navbar"
             description="The top bar of an app: a brand, the main links and icon actions, with an optional second row."
+            playground={playground}
         >
-            <ComponentPlayground
-                stageKey={`${base}-${secondary}`}
-                controls={
-                    <PlaygroundControl
-                        label="Second row"
-                        options={navbarDemoSecondaries}
-                        value={secondary}
-                        onChange={setSecondary}
-                    />
-                }
-            >
-                <NavbarDemoPreview base={base} secondary={secondary} />
-            </ComponentPlayground>
+            <NavbarDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

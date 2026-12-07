@@ -1,20 +1,24 @@
-import { DateRangePicker as BaseDateRangePicker } from "@registry/bases/base/ui/date-range-picker";
-import { DateRangePicker as UiSdkDateRangePicker } from "@registry/bases/ui-sdk/ui/date-range-picker";
+import * as BaseDateRangePicker from "@registry/bases/base/ui/date-range-picker";
+import * as UiSdkDateRangePicker from "@registry/bases/ui-sdk/ui/date-range-picker";
 import type { DatePickerSize } from "@registry/styles/date-picker";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { FieldDemo } from "@/hooks/useFieldDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
 
-type DateRangePickerDemoPreviewProps = { demo: FieldDemo<DatePickerSize>; base: ComponentBase };
+type DateRangePickerDemoPreviewProps = {
+    base: ComponentBase;
+    size: DatePickerSize;
+    state: (typeof fieldDemoStates)[number];
+};
 
-function DateRangePickerDemoPreview({ demo, base }: DateRangePickerDemoPreviewProps) {
-    const DateRangePicker = base === "base" ? BaseDateRangePicker : UiSdkDateRangePicker;
+function DateRangePickerDemoPreview({ base, size, state }: DateRangePickerDemoPreviewProps) {
+    const { DateRangePicker } = base === "base" ? BaseDateRangePicker : UiSdkDateRangePicker;
 
     return (
         <DateRangePicker
             aria-label="Report period"
-            size={demo.size}
-            disabled={demo.state === "disabled"}
-            aria-invalid={demo.state === "invalid"}
+            size={size}
+            disabled={state === "disabled"}
+            aria-invalid={state === "invalid"}
         />
     );
 }

@@ -1,8 +1,10 @@
-import * as BaseUpload from "@registry/bases/base/ui/file-upload";
-import * as UiSdkUpload from "@registry/bases/ui-sdk/ui/file-upload";
-import type { FileUploadItemVariant } from "@registry/styles/file-upload";
+import * as BaseFileUpload from "@registry/bases/base/ui/file-upload";
+import * as UiSdkFileUpload from "@registry/bases/ui-sdk/ui/file-upload";
 import { useEffect, useState } from "react";
 import type { ComponentBase } from "@/configs/componentBases";
+import type { disabledDemoStates } from "@/configs/demoOptions";
+
+export const fileUploadDemoItems = ["bar", "fill"] as const;
 
 type DemoFile = { id: number; name: string; size: number; progress: number; failed?: boolean };
 
@@ -14,13 +16,13 @@ const initialFiles: DemoFile[] = [
 
 type FileUploadDemoPreviewProps = {
     base: ComponentBase;
-    variant: FileUploadItemVariant;
-    disabled: boolean;
+    item: (typeof fileUploadDemoItems)[number];
+    state: (typeof disabledDemoStates)[number];
 };
 
-function FileUploadDemoPreview({ base, variant, disabled }: FileUploadDemoPreviewProps) {
+function FileUploadDemoPreview({ base, item, state }: FileUploadDemoPreviewProps) {
     const { FileUpload, FileUploadDropZone, FileUploadItem, FileUploadList } =
-        base === "base" ? BaseUpload : UiSdkUpload;
+        base === "base" ? BaseFileUpload : UiSdkFileUpload;
     const [files, setFiles] = useState(initialFiles);
 
     useEffect(() => {
@@ -33,13 +35,14 @@ function FileUploadDemoPreview({ base, variant, disabled }: FileUploadDemoPrevie
                 ),
             );
         }, 400);
+
         return () => clearInterval(timer);
     }, []);
 
     return (
         <FileUpload className="w-full max-w-md">
             <FileUploadDropZone
-                disabled={disabled}
+                disabled={state === "disabled"}
                 accept="image/*,.pdf,.zip,.fig"
                 maxSize={5 * 1024 * 1024}
                 hint="PDF, ZIP, FIG or images (max. 5 MB)"
@@ -63,14 +66,16 @@ function FileUploadDemoPreview({ base, variant, disabled }: FileUploadDemoPrevie
                         size={file.size}
                         progress={file.progress}
                         failed={file.failed}
-                        variant={variant}
+                        variant={item}
                         onDelete={() =>
-                            setFiles((current) => current.filter((f) => f.id !== file.id))
+                            setFiles((current) => current.filter(({ id }) => id !== file.id))
                         }
                         onRetry={() =>
                             setFiles((current) =>
-                                current.map((f) =>
-                                    f.id === file.id ? { ...f, failed: false, progress: 0 } : f,
+                                current.map((entry) =>
+                                    entry.id === file.id
+                                        ? { ...entry, failed: false, progress: 0 }
+                                        : entry,
                                 ),
                             )
                         }

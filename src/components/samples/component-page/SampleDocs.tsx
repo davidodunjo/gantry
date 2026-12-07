@@ -1,4 +1,3 @@
-import ButtonDemoControls from "@/components/button-demo/ButtonDemoControls";
 import ButtonDemoPreview from "@/components/button-demo/ButtonDemoPreview";
 import CommandBlock from "@/components/command-block/CommandBlock";
 import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
@@ -40,11 +39,8 @@ function SampleDocs({ base }: SampleDocsProps) {
                         </p>
                     </header>
 
-                    <ComponentPlayground
-                        stageKey={`${base}-${demo.variant}-${demo.buttonSize}-${demo.icon}`}
-                        controls={<ButtonDemoControls demo={demo} />}
-                    >
-                        <ButtonDemoPreview demo={demo} base={base} />
+                    <ComponentPlayground playground={demo.playground}>
+                        <ButtonDemoPreview base={base} {...demo.playground.values} />
                     </ComponentPlayground>
 
                     <section className="flex flex-col gap-3">

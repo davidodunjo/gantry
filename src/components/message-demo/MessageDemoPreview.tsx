@@ -1,11 +1,11 @@
 import * as BaseAvatar from "@registry/bases/base/ui/avatar";
 import * as BaseBubble from "@registry/bases/base/ui/bubble";
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseMessage from "@registry/bases/base/ui/message";
 import * as BaseTooltip from "@registry/bases/base/ui/tooltip";
 import * as UiSdkAvatar from "@registry/bases/ui-sdk/ui/avatar";
 import * as UiSdkBubble from "@registry/bases/ui-sdk/ui/bubble";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkMessage from "@registry/bases/ui-sdk/ui/message";
 import * as UiSdkTooltip from "@registry/bases/ui-sdk/ui/tooltip";
 import type { messageRoleNames } from "@registry/styles/message";
@@ -27,14 +27,13 @@ const actions = [
 ];
 
 function MessageDemoPreview({ base, role, meta }: MessageDemoPreviewProps) {
-    const isBase = base === "base";
-    const { Bubble } = isBase ? BaseBubble : UiSdkBubble;
-    const { Message, MessageActions, MessageAvatar, MessageContent, MessageMeta } = isBase
-        ? BaseMessage
-        : UiSdkMessage;
-    const { Avatar, AvatarFallback } = isBase ? BaseAvatar : UiSdkAvatar;
-    const { Tooltip, TooltipContent, TooltipTrigger } = isBase ? BaseTooltip : UiSdkTooltip;
-    const Button = isBase ? BaseButton : UiSdkButton;
+    const { Bubble } = base === "base" ? BaseBubble : UiSdkBubble;
+    const { Message, MessageActions, MessageAvatar, MessageContent, MessageMeta } =
+        base === "base" ? BaseMessage : UiSdkMessage;
+    const { Avatar, AvatarFallback } = base === "base" ? BaseAvatar : UiSdkAvatar;
+    const { Tooltip, TooltipContent, TooltipTrigger } =
+        base === "base" ? BaseTooltip : UiSdkTooltip;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
     const isUser = role === "user";
 
     return (

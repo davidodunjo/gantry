@@ -1,6 +1,6 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseToast from "@registry/bases/base/ui/toast";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkToast from "@registry/bases/ui-sdk/ui/toast";
 import type { ComponentBase } from "@/configs/componentBases";
 
@@ -8,7 +8,7 @@ type ToastDemoPreviewProps = { base: ComponentBase };
 
 function ToastDemoPreview({ base }: ToastDemoPreviewProps) {
     const { Toaster, toast } = base === "base" ? BaseToast : UiSdkToast;
-    const Button = base === "base" ? BaseButton : UiSdkButton;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
 
     return (
         <Toaster>

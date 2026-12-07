@@ -1,32 +1,29 @@
-import { type SelectSize, selectSizeNames } from "@registry/styles/select";
+import { selectSizeNames } from "@registry/styles/select";
 import { createFileRoute } from "@tanstack/react-router";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import ComponentPage from "@/components/ComponentPage";
-import FieldDemoControls from "@/components/field-demo/FieldDemoControls";
 import MultiSelectDemoPreview from "@/components/multi-select-demo/MultiSelectDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
-import { useFieldDemo } from "@/hooks/useFieldDemo";
+import { fieldDemoStates } from "@/configs/demoOptions";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
 export const Route = createFileRoute("/_docs/components/multi-select")({
-    validateSearch: validateBaseSearch,
     component: MultiSelectPage,
 });
 
 function MultiSelectPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const demo = useFieldDemo<SelectSize>("default");
+    const base = useComponentBase();
+    const playground = usePlayground({
+        size: { options: selectSizeNames, initial: "default" },
+        state: { options: fieldDemoStates, initial: "idle", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Multi Select"
             description="Picks several options from a searchable list and shows how many are chosen."
+            playground={playground}
         >
-            <ComponentPlayground
-                stageKey={`${base}-${demo.size}`}
-                controls={<FieldDemoControls demo={demo} sizes={selectSizeNames} />}
-            >
-                <MultiSelectDemoPreview demo={demo} base={base} />
-            </ComponentPlayground>
+            <MultiSelectDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

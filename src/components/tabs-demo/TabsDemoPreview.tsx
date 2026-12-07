@@ -1,15 +1,5 @@
-import {
-    Tabs as BaseTabs,
-    TabsContent as BaseTabsContent,
-    TabsList as BaseTabsList,
-    TabsTrigger as BaseTabsTrigger,
-} from "@registry/bases/base/ui/tabs";
-import {
-    Tabs as UiSdkTabs,
-    TabsContent as UiSdkTabsContent,
-    TabsList as UiSdkTabsList,
-    TabsTrigger as UiSdkTabsTrigger,
-} from "@registry/bases/ui-sdk/ui/tabs";
+import * as BaseTabs from "@registry/bases/base/ui/tabs";
+import * as UiSdkTabs from "@registry/bases/ui-sdk/ui/tabs";
 import type { TabsSize, TabsVariant } from "@registry/styles/tabs";
 import { Bell01, Settings01, User01 } from "@untitledui/icons";
 import type { ComponentBase } from "@/configs/componentBases";
@@ -42,11 +32,7 @@ const tabs = [
 ] as const;
 
 function TabsDemoPreview({ base, variant, size, orientation, content }: TabsDemoPreviewProps) {
-    const isBase = base === "base";
-    const Tabs = isBase ? BaseTabs : UiSdkTabs;
-    const TabsList = isBase ? BaseTabsList : UiSdkTabsList;
-    const TabsTrigger = isBase ? BaseTabsTrigger : UiSdkTabsTrigger;
-    const TabsContent = isBase ? BaseTabsContent : UiSdkTabsContent;
+    const { Tabs, TabsContent, TabsList, TabsTrigger } = base === "base" ? BaseTabs : UiSdkTabs;
 
     return (
         <Tabs defaultValue="account" orientation={orientation} className="w-80 max-w-full">

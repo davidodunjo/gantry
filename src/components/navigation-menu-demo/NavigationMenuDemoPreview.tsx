@@ -2,11 +2,11 @@ import * as BaseNavigationMenu from "@registry/bases/base/ui/navigation-menu";
 import * as UiSdkNavigationMenu from "@registry/bases/ui-sdk/ui/navigation-menu";
 import type { ComponentBase } from "@/configs/componentBases";
 
-export const navigationMenuDemoContents = ["hints", "plain"] as const;
+export const navigationMenuDemoPanelRows = ["hints", "plain"] as const;
 
 type NavigationMenuDemoPreviewProps = {
     base: ComponentBase;
-    content: (typeof navigationMenuDemoContents)[number];
+    panelRows: (typeof navigationMenuDemoPanelRows)[number];
 };
 
 const sections = [
@@ -29,7 +29,7 @@ const sections = [
     },
 ];
 
-function NavigationMenuDemoPreview({ base, content }: NavigationMenuDemoPreviewProps) {
+function NavigationMenuDemoPreview({ base, panelRows }: NavigationMenuDemoPreviewProps) {
     const {
         NavigationMenu,
         NavigationMenuContent,
@@ -52,7 +52,7 @@ function NavigationMenuDemoPreview({ base, content }: NavigationMenuDemoPreviewP
                                     <li key={link.title}>
                                         <NavigationMenuLink href="#">
                                             {link.title}
-                                            {content === "hints" && (
+                                            {panelRows === "hints" && (
                                                 <NavigationMenuLinkHint>
                                                     {link.hint}
                                                 </NavigationMenuLinkHint>

@@ -3,6 +3,7 @@ import { MotionConfig } from "motion/react";
 import SampleDocs from "@/components/samples/component-page/SampleDocs";
 import SampleStacked from "@/components/samples/component-page/SampleStacked";
 import SampleWorkbench from "@/components/samples/component-page/SampleWorkbench";
+import { validateBaseSearch } from "@/configs/componentBases";
 import ThemeProvider from "@/contexts/theme-context/ThemeProvider";
 
 const samples = [
@@ -15,10 +16,8 @@ type SampleId = (typeof samples)[number]["id"];
 
 export const Route = createFileRoute("/samples/component-page")({
     validateSearch: (search): { sample: SampleId; base?: "base" } => ({
-        sample: samples.some((sample) => sample.id === search.sample)
-            ? (search.sample as SampleId)
-            : "docs",
-        ...(search.base === "base" ? { base: "base" as const } : {}),
+        sample: samples.find((sample) => sample.id === search.sample)?.id ?? "docs",
+        ...validateBaseSearch(search),
     }),
     component: ComponentPageSamples,
 });

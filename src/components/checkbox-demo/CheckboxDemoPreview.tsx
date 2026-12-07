@@ -1,37 +1,36 @@
-import { Checkbox as BaseCheckbox } from "@registry/bases/base/ui/checkbox";
-import { Label as BaseLabel } from "@registry/bases/base/ui/label";
-import { Checkbox as UiSdkCheckbox } from "@registry/bases/ui-sdk/ui/checkbox";
-import { Label as UiSdkLabel } from "@registry/bases/ui-sdk/ui/label";
+import * as BaseCheckbox from "@registry/bases/base/ui/checkbox";
+import * as BaseLabel from "@registry/bases/base/ui/label";
+import * as UiSdkCheckbox from "@registry/bases/ui-sdk/ui/checkbox";
+import * as UiSdkLabel from "@registry/bases/ui-sdk/ui/label";
 import type { CheckboxSize } from "@registry/styles/checkbox";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { FieldDemo } from "@/hooks/useFieldDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
 
 export const checkboxDemoValues = ["unchecked", "checked", "mixed"] as const;
 
-export type CheckboxDemoValue = (typeof checkboxDemoValues)[number];
-
 type CheckboxDemoPreviewProps = {
-    demo: FieldDemo<CheckboxSize>;
-    value: CheckboxDemoValue;
     base: ComponentBase;
+    size: CheckboxSize;
+    state: (typeof fieldDemoStates)[number];
+    value: (typeof checkboxDemoValues)[number];
 };
 
-function CheckboxDemoPreview({ demo, value, base }: CheckboxDemoPreviewProps) {
-    const Checkbox = base === "base" ? BaseCheckbox : UiSdkCheckbox;
-    const Label = base === "base" ? BaseLabel : UiSdkLabel;
+function CheckboxDemoPreview({ base, size, state, value }: CheckboxDemoPreviewProps) {
+    const isBase = base === "base";
+    const { Checkbox } = isBase ? BaseCheckbox : UiSdkCheckbox;
+    const { Label } = isBase ? BaseLabel : UiSdkLabel;
     const id = `checkbox-demo-${base}`;
 
     return (
         <div className="flex items-start gap-2">
             <Checkbox
-                key={value}
                 id={id}
-                size={demo.size}
+                size={size}
                 className="mt-0.5"
                 defaultChecked={value === "checked"}
                 indeterminate={value === "mixed"}
-                disabled={demo.state === "disabled"}
-                aria-invalid={demo.state === "invalid" || undefined}
+                disabled={state === "disabled"}
+                aria-invalid={state === "invalid" || undefined}
             />
             <div className="flex flex-col gap-0.5">
                 <Label htmlFor={id}>Remember me</Label>

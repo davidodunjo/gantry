@@ -1,6 +1,6 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseSonner from "@registry/bases/base/ui/sonner";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkSonner from "@registry/bases/ui-sdk/ui/sonner";
 import type { ComponentBase } from "@/configs/componentBases";
 
@@ -10,7 +10,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function SonnerDemoPreview({ base }: SonnerDemoPreviewProps) {
     const { Toaster, toast } = base === "base" ? BaseSonner : UiSdkSonner;
-    const Button = base === "base" ? BaseButton : UiSdkButton;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
 
     return (
         <>

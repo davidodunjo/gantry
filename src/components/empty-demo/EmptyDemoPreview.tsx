@@ -1,32 +1,32 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseEmpty from "@registry/bases/base/ui/empty";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkEmpty from "@registry/bases/ui-sdk/ui/empty";
 import type { emptySizeNames } from "@registry/styles/empty";
 import { Plus, SearchLg } from "@untitledui/icons";
 import type { ComponentBase } from "@/configs/componentBases";
 
-export const emptyDemoMedia = ["icon", "none"] as const;
+export const emptyDemoIcons = ["icon", "none"] as const;
 export const emptyDemoActions = ["none", "one", "two"] as const;
 
 type EmptyDemoPreviewProps = {
     base: ComponentBase;
     size: (typeof emptySizeNames)[number];
-    media: (typeof emptyDemoMedia)[number];
+    icon: (typeof emptyDemoIcons)[number];
     actions: (typeof emptyDemoActions)[number];
 };
 
-function EmptyDemoPreview({ base, size, media, actions }: EmptyDemoPreviewProps) {
+function EmptyDemoPreview({ base, size, icon, actions }: EmptyDemoPreviewProps) {
     const isBase = base === "base";
     const { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } = isBase
         ? BaseEmpty
         : UiSdkEmpty;
-    const Button = isBase ? BaseButton : UiSdkButton;
+    const { Button } = isBase ? BaseButton : UiSdkButton;
 
     return (
         <Empty size={size}>
             <EmptyHeader>
-                {media === "icon" && (
+                {icon === "icon" && (
                     <EmptyMedia variant="icon">
                         <SearchLg />
                     </EmptyMedia>

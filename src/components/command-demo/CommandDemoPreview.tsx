@@ -1,6 +1,6 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseCommand from "@registry/bases/base/ui/command";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkCommand from "@registry/bases/ui-sdk/ui/command";
 import { File06, Grid01 } from "@untitledui/icons";
 import { useState } from "react";
@@ -33,7 +33,7 @@ const groups = [
 function CommandDemoPreview({ base }: CommandDemoPreviewProps) {
     const parts = base === "base" ? BaseCommand : UiSdkCommand;
     const { CommandDialog } = parts;
-    const Button = base === "base" ? BaseButton : UiSdkButton;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
     const [isOpen, setIsOpen] = useState(false);
 
     return (

@@ -1,8 +1,8 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
-import { ButtonGroup as BaseButtonGroup } from "@registry/bases/base/ui/button-group";
+import * as BaseButton from "@registry/bases/base/ui/button";
+import * as BaseButtonGroup from "@registry/bases/base/ui/button-group";
 import * as BaseTooltip from "@registry/bases/base/ui/tooltip";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
-import { ButtonGroup as UiSdkButtonGroup } from "@registry/bases/ui-sdk/ui/button-group";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButtonGroup from "@registry/bases/ui-sdk/ui/button-group";
 import * as UiSdkTooltip from "@registry/bases/ui-sdk/ui/tooltip";
 import type {
     buttonGroupOrientationNames,
@@ -33,14 +33,11 @@ function ButtonGroupDemoPreview({
     content,
 }: ButtonGroupDemoPreviewProps) {
     const isBase = base === "base";
-    const Button = isBase ? BaseButton : UiSdkButton;
-    const ButtonGroup = isBase ? BaseButtonGroup : UiSdkButtonGroup;
+    const { Button } = isBase ? BaseButton : UiSdkButton;
+    const { ButtonGroup } = isBase ? BaseButtonGroup : UiSdkButtonGroup;
     const { Tooltip, TooltipContent, TooltipTrigger } = isBase ? BaseTooltip : UiSdkTooltip;
-    const isPill = variant === "pill";
-    const buttonVariant = isPill ? "ghost" : "outline";
-    const buttonSize = isPill ? "xs" : "default";
 
-    if (isPill) {
+    if (variant === "pill") {
         return (
             <ButtonGroup variant="pill" orientation={orientation} aria-label="Composer">
                 {content === "icons" ? (
@@ -48,11 +45,7 @@ function ButtonGroupDemoPreview({
                         <Tooltip key={label}>
                             <TooltipTrigger
                                 render={
-                                    <Button
-                                        variant={buttonVariant}
-                                        size="icon-xs"
-                                        aria-label={label}
-                                    />
+                                    <Button variant="ghost" size="icon-xs" aria-label={label} />
                                 }
                             >
                                 <Icon className="size-4" />
@@ -62,15 +55,15 @@ function ButtonGroupDemoPreview({
                     ))
                 ) : (
                     <>
-                        <Button variant={buttonVariant} size={buttonSize}>
+                        <Button variant="ghost" size="xs">
                             <Plus data-icon="inline-start" />
                             Attach
                         </Button>
-                        <Button variant={buttonVariant} size={buttonSize}>
+                        <Button variant="ghost" size="xs">
                             <Stars02 data-icon="inline-start" />
                             Model
                         </Button>
-                        <Button variant={buttonVariant} size={buttonSize}>
+                        <Button variant="ghost" size="xs">
                             <Lightning01 data-icon="inline-start" />
                             Auto
                         </Button>
@@ -86,9 +79,7 @@ function ButtonGroupDemoPreview({
                 alignments.map(({ label, Icon }) => (
                     <Tooltip key={label}>
                         <TooltipTrigger
-                            render={
-                                <Button variant={buttonVariant} size="icon" aria-label={label} />
-                            }
+                            render={<Button variant="outline" size="icon" aria-label={label} />}
                         >
                             <Icon />
                         </TooltipTrigger>
@@ -97,9 +88,9 @@ function ButtonGroupDemoPreview({
                 ))
             ) : (
                 <>
-                    <Button variant={buttonVariant}>Months</Button>
-                    <Button variant={buttonVariant}>Years</Button>
-                    <Button variant={buttonVariant}>All time</Button>
+                    <Button variant="outline">Months</Button>
+                    <Button variant="outline">Years</Button>
+                    <Button variant="outline">All time</Button>
                 </>
             )}
         </ButtonGroup>

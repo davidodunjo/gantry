@@ -1,8 +1,8 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
-import { Kbd as BaseKbd, KbdGroup as BaseKbdGroup } from "@registry/bases/base/ui/kbd";
+import * as BaseButton from "@registry/bases/base/ui/button";
+import * as BaseKbd from "@registry/bases/base/ui/kbd";
 import * as BaseTooltip from "@registry/bases/base/ui/tooltip";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
-import { Kbd as UiSdkKbd, KbdGroup as UiSdkKbdGroup } from "@registry/bases/ui-sdk/ui/kbd";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkKbd from "@registry/bases/ui-sdk/ui/kbd";
 import * as UiSdkTooltip from "@registry/bases/ui-sdk/ui/tooltip";
 import type { kbdVariantNames } from "@registry/styles/kbd";
 import { Save01 } from "@untitledui/icons";
@@ -19,9 +19,8 @@ type KbdDemoPreviewProps = {
 
 function KbdDemoPreview({ base, variant, content }: KbdDemoPreviewProps) {
     const isBase = base === "base";
-    const Kbd = isBase ? BaseKbd : UiSdkKbd;
-    const KbdGroup = isBase ? BaseKbdGroup : UiSdkKbdGroup;
-    const Button = isBase ? BaseButton : UiSdkButton;
+    const { Kbd, KbdGroup } = isBase ? BaseKbd : UiSdkKbd;
+    const { Button } = isBase ? BaseButton : UiSdkButton;
     const { Tooltip, TooltipContent, TooltipTrigger } = isBase ? BaseTooltip : UiSdkTooltip;
 
     if (content === "in tooltip") {

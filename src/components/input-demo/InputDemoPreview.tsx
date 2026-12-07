@@ -1,22 +1,26 @@
-import { Input as BaseInput } from "@registry/bases/base/ui/input";
-import { Input as UiSdkInput } from "@registry/bases/ui-sdk/ui/input";
+import * as BaseInput from "@registry/bases/base/ui/input";
+import * as UiSdkInput from "@registry/bases/ui-sdk/ui/input";
 import type { InputSize } from "@registry/styles/input";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { FieldDemo } from "@/hooks/useFieldDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
 
-type InputDemoPreviewProps = { demo: FieldDemo<InputSize>; base: ComponentBase };
+type InputDemoPreviewProps = {
+    base: ComponentBase;
+    size: InputSize;
+    state: (typeof fieldDemoStates)[number];
+};
 
-function InputDemoPreview({ demo, base }: InputDemoPreviewProps) {
-    const Input = base === "base" ? BaseInput : UiSdkInput;
+function InputDemoPreview({ base, size, state }: InputDemoPreviewProps) {
+    const { Input } = base === "base" ? BaseInput : UiSdkInput;
 
     return (
         <Input
-            size={demo.size}
+            size={size}
             type="email"
             placeholder="olivia@marklite.com"
             aria-label="Email"
-            disabled={demo.state === "disabled"}
-            aria-invalid={demo.state === "invalid" || undefined}
+            disabled={state === "disabled"}
+            aria-invalid={state === "invalid" || undefined}
             className="w-80 max-w-full"
         />
     );

@@ -1,28 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import ComponentPage from "@/components/ComponentPage";
-import DrawerDemoControls from "@/components/drawer-demo/DrawerDemoControls";
-import DrawerDemoPreview from "@/components/drawer-demo/DrawerDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
-import { useDrawerDemo } from "@/hooks/useDrawerDemo";
+import DrawerDemoPreview, {
+    drawerDemoDirections,
+} from "@/components/drawer-demo/DrawerDemoPreview";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
-export const Route = createFileRoute("/_docs/components/drawer")({
-    validateSearch: validateBaseSearch,
-    component: DrawerPage,
-});
+export const Route = createFileRoute("/_docs/components/drawer")({ component: DrawerPage });
 
 function DrawerPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const demo = useDrawerDemo();
+    const base = useComponentBase();
+    const playground = usePlayground({
+        swipeToClose: { options: drawerDemoDirections, initial: "down", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Drawer"
             description="A sheet that slides in from an edge and closes with a swipe, for quick tasks on touch screens."
+            playground={playground}
         >
-            <ComponentPlayground stageKey={base} controls={<DrawerDemoControls demo={demo} />}>
-                <DrawerDemoPreview demo={demo} base={base} />
-            </ComponentPlayground>
+            <DrawerDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

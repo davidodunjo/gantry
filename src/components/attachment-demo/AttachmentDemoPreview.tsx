@@ -5,21 +5,21 @@ import { File05, Image01 } from "@untitledui/icons";
 import { useState } from "react";
 import type { ComponentBase } from "@/configs/componentBases";
 
-export const attachmentDemoKinds = ["document", "image", "uploading"] as const;
+export const attachmentDemoFiles = ["document", "image", "uploading"] as const;
 
 type AttachmentDemoPreviewProps = {
     base: ComponentBase;
     variant: (typeof attachmentVariantNames)[number];
-    kind: (typeof attachmentDemoKinds)[number];
+    file: (typeof attachmentDemoFiles)[number];
 };
 
-const files = {
+const fileDetails = {
     document: { name: "Q3 report.pdf", meta: "2.4 MB", Icon: File05 },
     image: { name: "receipt-4021.png", meta: "340 KB", Icon: Image01 },
     uploading: { name: "export.csv", meta: "Uploading 62%", Icon: File05 },
 };
 
-function AttachmentDemoPreview({ base, variant, kind }: AttachmentDemoPreviewProps) {
+function AttachmentDemoPreview({ base, variant, file }: AttachmentDemoPreviewProps) {
     const {
         Attachment,
         AttachmentContent,
@@ -30,7 +30,7 @@ function AttachmentDemoPreview({ base, variant, kind }: AttachmentDemoPreviewPro
         AttachmentRemove,
     } = base === "base" ? BaseAttachment : UiSdkAttachment;
     const [isRemoved, setIsRemoved] = useState(false);
-    const { name, meta, Icon } = files[kind];
+    const { name, meta, Icon } = fileDetails[file];
 
     if (isRemoved) {
         return (
@@ -54,7 +54,7 @@ function AttachmentDemoPreview({ base, variant, kind }: AttachmentDemoPreviewPro
                 <AttachmentMeta>{meta}</AttachmentMeta>
             </AttachmentContent>
             <AttachmentRemove label={`Remove ${name}`} onClick={() => setIsRemoved(true)} />
-            {kind === "uploading" && <AttachmentProgress value={62} aria-label="Uploading" />}
+            {file === "uploading" && <AttachmentProgress value={62} aria-label="Uploading" />}
         </Attachment>
     );
 }

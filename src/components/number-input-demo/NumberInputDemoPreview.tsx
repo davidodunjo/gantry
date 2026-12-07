@@ -1,16 +1,18 @@
-import { NumberInput as BaseNumberInput } from "@registry/bases/base/ui/number-input";
-import { NumberInput as UiSdkNumberInput } from "@registry/bases/ui-sdk/ui/number-input";
+import * as BaseNumberInput from "@registry/bases/base/ui/number-input";
+import * as UiSdkNumberInput from "@registry/bases/ui-sdk/ui/number-input";
 import type { NumberInputOrientation, NumberInputSize } from "@registry/styles/number-input";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { OptionDemo } from "@/hooks/useOptionDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
 
 type NumberInputDemoPreviewProps = {
-    demo: OptionDemo<NumberInputSize, NumberInputOrientation>;
     base: ComponentBase;
+    size: NumberInputSize;
+    state: (typeof fieldDemoStates)[number];
+    steppers: NumberInputOrientation;
 };
 
-function NumberInputDemoPreview({ demo, base }: NumberInputDemoPreviewProps) {
-    const NumberInput = base === "base" ? BaseNumberInput : UiSdkNumberInput;
+function NumberInputDemoPreview({ base, size, state, steppers }: NumberInputDemoPreviewProps) {
+    const { NumberInput } = base === "base" ? BaseNumberInput : UiSdkNumberInput;
 
     return (
         <NumberInput
@@ -18,10 +20,10 @@ function NumberInputDemoPreview({ demo, base }: NumberInputDemoPreviewProps) {
             defaultValue={4}
             min={1}
             max={99}
-            size={demo.size}
-            orientation={demo.option}
-            disabled={demo.state === "disabled"}
-            aria-invalid={demo.state === "invalid"}
+            size={size}
+            orientation={steppers}
+            disabled={state === "disabled"}
+            aria-invalid={state === "invalid"}
             className="w-40"
         />
     );

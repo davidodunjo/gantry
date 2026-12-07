@@ -1,7 +1,7 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
-import { Spinner as BaseSpinner } from "@registry/bases/base/ui/spinner";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
-import { Spinner as UiSdkSpinner } from "@registry/bases/ui-sdk/ui/spinner";
+import * as BaseButton from "@registry/bases/base/ui/button";
+import * as BaseSpinner from "@registry/bases/base/ui/spinner";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkSpinner from "@registry/bases/ui-sdk/ui/spinner";
 import type { spinnerSizeNames } from "@registry/styles/spinner";
 import type { ComponentBase } from "@/configs/componentBases";
 
@@ -14,9 +14,8 @@ type SpinnerDemoPreviewProps = {
 };
 
 function SpinnerDemoPreview({ base, size, content }: SpinnerDemoPreviewProps) {
-    const isBase = base === "base";
-    const Spinner = isBase ? BaseSpinner : UiSdkSpinner;
-    const Button = isBase ? BaseButton : UiSdkButton;
+    const { Spinner } = base === "base" ? BaseSpinner : UiSdkSpinner;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
 
     if (content === "in button") {
         return (

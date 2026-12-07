@@ -1,13 +1,19 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
+import * as BaseButton from "@registry/bases/base/ui/button";
 import * as BaseDialog from "@registry/bases/base/ui/dialog";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
 import * as UiSdkDialog from "@registry/bases/ui-sdk/ui/dialog";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { DialogDemo } from "@/hooks/useDialogDemo";
 
-type DialogDemoPreviewProps = { demo: DialogDemo; base: ComponentBase };
+export const dialogDemoFooters = ["actions", "none"] as const;
+export const dialogDemoCloseButtons = ["shown", "hidden"] as const;
 
-function DialogDemoPreview({ demo, base }: DialogDemoPreviewProps) {
+type DialogDemoPreviewProps = {
+    base: ComponentBase;
+    footer: (typeof dialogDemoFooters)[number];
+    closeButton: (typeof dialogDemoCloseButtons)[number];
+};
+
+function DialogDemoPreview({ base, footer, closeButton }: DialogDemoPreviewProps) {
     const {
         Dialog,
         DialogClose,
@@ -18,12 +24,12 @@ function DialogDemoPreview({ demo, base }: DialogDemoPreviewProps) {
         DialogTitle,
         DialogTrigger,
     } = base === "base" ? BaseDialog : UiSdkDialog;
-    const Button = base === "base" ? BaseButton : UiSdkButton;
+    const { Button } = base === "base" ? BaseButton : UiSdkButton;
 
     return (
         <Dialog>
             <DialogTrigger render={<Button variant="outline" />}>Publish post</DialogTrigger>
-            <DialogContent showCloseButton={demo.closeButton === "shown"}>
+            <DialogContent showCloseButton={closeButton === "shown"}>
                 <DialogHeader>
                     <DialogTitle>Publish this post?</DialogTitle>
                     <DialogDescription>
@@ -31,7 +37,7 @@ function DialogDemoPreview({ demo, base }: DialogDemoPreviewProps) {
                         later.
                     </DialogDescription>
                 </DialogHeader>
-                {demo.footer === "actions" && (
+                {footer === "actions" && (
                     <DialogFooter>
                         <DialogClose render={<Button variant="outline" size="xs" />}>
                             Cancel

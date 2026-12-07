@@ -1,9 +1,9 @@
-import { Button as BaseButton } from "@registry/bases/base/ui/button";
-import { DirectionProvider as BaseDirectionProvider } from "@registry/bases/base/ui/direction";
+import * as BaseButton from "@registry/bases/base/ui/button";
+import * as BaseDirection from "@registry/bases/base/ui/direction";
 import * as BaseItem from "@registry/bases/base/ui/item";
 import * as BaseTabs from "@registry/bases/base/ui/tabs";
-import { Button as UiSdkButton } from "@registry/bases/ui-sdk/ui/button";
-import { DirectionProvider as UiSdkDirectionProvider } from "@registry/bases/ui-sdk/ui/direction";
+import * as UiSdkButton from "@registry/bases/ui-sdk/ui/button";
+import * as UiSdkDirection from "@registry/bases/ui-sdk/ui/direction";
 import * as UiSdkItem from "@registry/bases/ui-sdk/ui/item";
 import * as UiSdkTabs from "@registry/bases/ui-sdk/ui/tabs";
 import { ArrowRight, Mail01 } from "@untitledui/icons";
@@ -18,12 +18,12 @@ type DirectionDemoPreviewProps = {
 
 function DirectionDemoPreview({ base, direction }: DirectionDemoPreviewProps) {
     const isBase = base === "base";
-    const DirectionProvider = isBase ? BaseDirectionProvider : UiSdkDirectionProvider;
+    const { DirectionProvider } = isBase ? BaseDirection : UiSdkDirection;
     const { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } = isBase
         ? BaseItem
         : UiSdkItem;
     const { Tabs, TabsList, TabsTrigger } = isBase ? BaseTabs : UiSdkTabs;
-    const Button = isBase ? BaseButton : UiSdkButton;
+    const { Button } = isBase ? BaseButton : UiSdkButton;
 
     return (
         <DirectionProvider direction={direction}>

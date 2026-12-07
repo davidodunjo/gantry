@@ -1,32 +1,27 @@
-import { type TextareaSize, textareaSizeNames } from "@registry/styles/input";
+import { textareaSizeNames } from "@registry/styles/input";
 import { createFileRoute } from "@tanstack/react-router";
-import ComponentPlayground from "@/components/component-playground/ComponentPlayground";
 import ComponentPage from "@/components/ComponentPage";
-import FieldDemoControls from "@/components/field-demo/FieldDemoControls";
 import TextareaDemoPreview from "@/components/textarea-demo/TextareaDemoPreview";
-import { validateBaseSearch } from "@/configs/componentBases";
-import { useFieldDemo } from "@/hooks/useFieldDemo";
+import { fieldDemoStates } from "@/configs/demoOptions";
+import { useComponentBase } from "@/hooks/useComponentBase";
+import { usePlayground } from "@/hooks/usePlayground";
 
-export const Route = createFileRoute("/_docs/components/textarea")({
-    validateSearch: validateBaseSearch,
-    component: TextareaPage,
-});
+export const Route = createFileRoute("/_docs/components/textarea")({ component: TextareaPage });
 
 function TextareaPage() {
-    const { base = "ui-sdk" } = Route.useSearch();
-    const demo = useFieldDemo<TextareaSize>("default");
+    const base = useComponentBase();
+    const playground = usePlayground({
+        size: { options: textareaSizeNames, initial: "default" },
+        state: { options: fieldDemoStates, initial: "idle", restage: false },
+    });
 
     return (
         <ComponentPage
             name="Textarea"
             description="Enters several lines of text that grow with their content."
+            playground={playground}
         >
-            <ComponentPlayground
-                stageKey={`${base}-${demo.size}`}
-                controls={<FieldDemoControls demo={demo} sizes={textareaSizeNames} />}
-            >
-                <TextareaDemoPreview demo={demo} base={base} />
-            </ComponentPlayground>
+            <TextareaDemoPreview base={base} {...playground.values} />
         </ComponentPage>
     );
 }

@@ -1,24 +1,28 @@
-import { MultiSelect as BaseMultiSelect } from "@registry/bases/base/ui/multi-select";
-import { MultiSelect as UiSdkMultiSelect } from "@registry/bases/ui-sdk/ui/multi-select";
+import * as BaseMultiSelect from "@registry/bases/base/ui/multi-select";
+import * as UiSdkMultiSelect from "@registry/bases/ui-sdk/ui/multi-select";
 import type { SelectSize } from "@registry/styles/select";
 import type { ComponentBase } from "@/configs/componentBases";
-import type { FieldDemo } from "@/hooks/useFieldDemo";
-import { selectDemoPeople } from "@/hooks/useSelectDemo";
+import type { fieldDemoStates } from "@/configs/demoOptions";
+import { demoPeople } from "@/configs/demoPeople";
 
-type MultiSelectDemoPreviewProps = { demo: FieldDemo<SelectSize>; base: ComponentBase };
+type MultiSelectDemoPreviewProps = {
+    base: ComponentBase;
+    size: SelectSize;
+    state: (typeof fieldDemoStates)[number];
+};
 
-function MultiSelectDemoPreview({ demo, base }: MultiSelectDemoPreviewProps) {
-    const MultiSelect = base === "base" ? BaseMultiSelect : UiSdkMultiSelect;
+function MultiSelectDemoPreview({ base, size, state }: MultiSelectDemoPreviewProps) {
+    const { MultiSelect } = base === "base" ? BaseMultiSelect : UiSdkMultiSelect;
 
     return (
         <MultiSelect
             aria-label="Team members"
-            items={selectDemoPeople}
+            items={demoPeople}
             placeholder="Select team members"
-            supportingText={`of ${selectDemoPeople.length}`}
-            size={demo.size}
-            disabled={demo.state === "disabled"}
-            aria-invalid={demo.state === "invalid"}
+            supportingText={`of ${demoPeople.length}`}
+            size={size}
+            disabled={state === "disabled"}
+            aria-invalid={state === "invalid"}
             className="w-80 max-w-full"
         />
     );

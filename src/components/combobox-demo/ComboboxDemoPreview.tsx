@@ -1,14 +1,20 @@
 import * as BaseCombobox from "@registry/bases/base/ui/combobox";
 import * as UiSdkCombobox from "@registry/bases/ui-sdk/ui/combobox";
+import type { SelectSize } from "@registry/styles/select";
 import type { ComponentBase } from "@/configs/componentBases";
-import { type SelectDemo, selectDemoPeople } from "@/hooks/useSelectDemo";
+import type { disabledDemoStates } from "@/configs/demoOptions";
+import { demoPeople } from "@/configs/demoPeople";
 
-const names = selectDemoPeople.map((person) => person.label);
+const names = demoPeople.map((person) => person.label);
 
-type ComboboxDemoPreviewProps = { demo: SelectDemo; base: ComponentBase };
+type ComboboxDemoPreviewProps = {
+    base: ComponentBase;
+    size: SelectSize;
+    state: (typeof disabledDemoStates)[number];
+};
 
-function ComboboxDemoPreview({ demo, base }: ComboboxDemoPreviewProps) {
-    const disabled = demo.state === "disabled";
+function ComboboxDemoPreview({ base, size, state }: ComboboxDemoPreviewProps) {
+    const isDisabled = state === "disabled";
 
     if (base === "base") {
         const {
@@ -21,7 +27,7 @@ function ComboboxDemoPreview({ demo, base }: ComboboxDemoPreviewProps) {
         } = BaseCombobox;
 
         return (
-            <Combobox size={demo.size} items={names} disabled={disabled}>
+            <Combobox size={size} items={names} disabled={isDisabled}>
                 <ComboboxInput
                     placeholder="Search"
                     aria-label="Team member"
@@ -45,7 +51,7 @@ function ComboboxDemoPreview({ demo, base }: ComboboxDemoPreviewProps) {
         UiSdkCombobox;
 
     return (
-        <Combobox size={demo.size} disabled={disabled}>
+        <Combobox size={size} disabled={isDisabled}>
             <ComboboxInput
                 placeholder="Search"
                 aria-label="Team member"

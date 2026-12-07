@@ -1,5 +1,5 @@
-import { Pagination as BasePagination } from "@registry/bases/base/ui/pagination";
-import { Pagination as UiSdkPagination } from "@registry/bases/ui-sdk/ui/pagination";
+import * as BasePagination from "@registry/bases/base/ui/pagination";
+import * as UiSdkPagination from "@registry/bases/ui-sdk/ui/pagination";
 import type { PaginationLayout } from "@registry/styles/pagination";
 import type { ComponentBase } from "@/configs/componentBases";
 
@@ -12,7 +12,7 @@ type PaginationDemoPreviewProps = {
 };
 
 function PaginationDemoPreview({ base, layout, shape }: PaginationDemoPreviewProps) {
-    const Pagination = base === "base" ? BasePagination : UiSdkPagination;
+    const { Pagination } = base === "base" ? BasePagination : UiSdkPagination;
 
     return (
         <Pagination

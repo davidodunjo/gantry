@@ -1,8 +1,8 @@
-import { Badge as BaseBadge } from "@registry/bases/base/ui/badge";
-import { Checkbox as BaseCheckbox } from "@registry/bases/base/ui/checkbox";
+import * as BaseBadge from "@registry/bases/base/ui/badge";
+import * as BaseCheckbox from "@registry/bases/base/ui/checkbox";
 import * as BaseTable from "@registry/bases/base/ui/table";
-import { Badge as UiSdkBadge } from "@registry/bases/ui-sdk/ui/badge";
-import { Checkbox as UiSdkCheckbox } from "@registry/bases/ui-sdk/ui/checkbox";
+import * as UiSdkBadge from "@registry/bases/ui-sdk/ui/badge";
+import * as UiSdkCheckbox from "@registry/bases/ui-sdk/ui/checkbox";
 import * as UiSdkTable from "@registry/bases/ui-sdk/ui/table";
 import type { TableSize } from "@registry/styles/table";
 import { useState } from "react";
@@ -55,7 +55,6 @@ const people = [
 ];
 
 function TableDemoPreview({ base, size, selection }: TableDemoPreviewProps) {
-    const isBase = base === "base";
     const {
         Table,
         TableBody,
@@ -66,9 +65,9 @@ function TableDemoPreview({ base, size, selection }: TableDemoPreviewProps) {
         TableHeader,
         TableRow,
         TableSortButton,
-    } = isBase ? BaseTable : UiSdkTable;
-    const Badge = isBase ? BaseBadge : UiSdkBadge;
-    const Checkbox = isBase ? BaseCheckbox : UiSdkCheckbox;
+    } = base === "base" ? BaseTable : UiSdkTable;
+    const { Badge } = base === "base" ? BaseBadge : UiSdkBadge;
+    const { Checkbox } = base === "base" ? BaseCheckbox : UiSdkCheckbox;
     const [descending, setDescending] = useState(false);
     const [selected, setSelected] = useState<string[]>(["2"]);
     const rows = [...people].sort((a, b) =>
