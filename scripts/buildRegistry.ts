@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import type { CatalogEntry } from "../registry/catalog/schema";
 import { siteUrl as defaultSiteUrl } from "../src/lib/registry";
 
@@ -16,6 +16,17 @@ const bases = [
     { name: "ui-sdk", registryName: "gneiss", outputPath: "" },
     { name: "base", registryName: "gneiss-base", outputPath: "/base" },
 ] as const;
+
+const radiusVariables = {
+    "radius-xs": "0.125rem",
+    "radius-sm": "0.25rem",
+    "radius-md": "0.375rem",
+    "radius-lg": "0.5rem",
+    "radius-xl": "0.75rem",
+    "radius-2xl": "1rem",
+    "radius-3xl": "1.5rem",
+    "radius-4xl": "2rem",
+};
 
 type CssTree = { [key: string]: string | CssTree };
 type CssNode =
@@ -44,12 +55,7 @@ function parseCss(source: string) {
             } else if (chunk.startsWith("@")) {
                 nodes.push({ kind: "statement", text: chunk });
             } else if (chunk) {
-                const colon = chunk.indexOf(":");
-                nodes.push({
-                    kind: "declaration",
-                    property: chunk.slice(0, colon).trim(),
-                    value: chunk.slice(colon + 1).trim(),
-                });
+                nodes.push(parseDeclaration(chunk));
             }
             if (delimiter === "}") break;
         }
@@ -57,6 +63,16 @@ function parseCss(source: string) {
     }
 
     return parseNodes();
+}
+
+function parseDeclaration(chunk: string): CssNode {
+    const colon = chunk.indexOf(":");
+    if (colon === -1) throw new Error(`Cannot parse the CSS declaration "${chunk}".`);
+    return {
+        kind: "declaration",
+        property: chunk.slice(0, colon).trim(),
+        value: chunk.slice(colon + 1).trim(),
+    };
 }
 
 function convertCssNodesToTree(nodes: CssNode[], tree: CssTree = {}) {
@@ -75,16 +91,7 @@ function convertCssNodesToTree(nodes: CssNode[], tree: CssTree = {}) {
 }
 
 function buildThemeItem(baseName: string) {
-    const themeVariables: Record<string, string> = {
-        "radius-xs": "0.125rem",
-        "radius-sm": "0.25rem",
-        "radius-md": "0.375rem",
-        "radius-lg": "0.5rem",
-        "radius-xl": "0.75rem",
-        "radius-2xl": "1rem",
-        "radius-3xl": "1.5rem",
-        "radius-4xl": "2rem",
-    };
+    const themeVariables: Record<string, string> = { ...radiusVariables };
     const css: CssTree = baseName === "ui-sdk" ? { "@layer ui-sdk": {} } : {};
     const dependencies = new Set<string>();
 
@@ -134,6 +141,14 @@ function getPinnedPackage(packageName: string) {
     return `${packageName}@${version}`;
 }
 
+function toPosixPath(path: string) {
+    return path.replaceAll("\\", "/");
+}
+
+function isInside(directory: string, path: string) {
+    return path.startsWith(directory + sep);
+}
+
 function resolveSourceFile(pathWithoutExtension: string) {
     const sourcePath = [".ts", ".tsx"]
         .map((extension) => pathWithoutExtension + extension)
@@ -142,76 +157,75 @@ function resolveSourceFile(pathWithoutExtension: string) {
     return sourcePath;
 }
 
+function readCatalogEntry(componentName: string) {
+    const catalogPath = `registry/catalog/${componentName}.ts`;
+    const catalogModule: Record<string, CatalogEntry> = require(resolve(catalogPath));
+    const catalogEntry = Object.values(catalogModule).find((entry) => entry.name === componentName);
+    if (!catalogEntry) throw new Error(`${catalogPath} exports no entry named ${componentName}.`);
+    return catalogEntry;
+}
+
 function buildComponentItem(baseName: string, componentName: string, registryUrl: string) {
     const componentsDirectory = resolve(`registry/bases/${baseName}/ui`);
-    const catalogEntry = Object.values(
-        require(resolve(`registry/catalog/${componentName}.ts`)) as Record<string, CatalogEntry>,
-    )[0];
+    const catalogEntry = readCatalogEntry(componentName);
     const dependencies = new Set<string>();
     const registryDependencies = new Set([`${registryUrl}/theme.json`]);
     const files: { path: string; type: string; target: string }[] = [];
-    const pendingPaths = [join(componentsDirectory, `${componentName}.tsx`)];
-    const visitedPaths = new Set<string>();
+    const sourcePaths = new Set([join(componentsDirectory, `${componentName}.tsx`)]);
 
-    while (pendingPaths.length > 0) {
-        const sourcePath = pendingPaths.pop()!;
-        if (visitedPaths.has(sourcePath)) continue;
-        visitedPaths.add(sourcePath);
+    function installSpecifier(specifier: string, sourcePath: string) {
+        if (specifier === "@/lib/utils") {
+            registryDependencies.add("utils");
+            return specifier;
+        }
+        if (specifier.startsWith(".") || specifier.startsWith("@registry/")) {
+            return installLocalSpecifier(specifier, sourcePath);
+        }
+        if (/^[@#]\//.test(specifier)) {
+            throw new Error(`${sourcePath} imports ${specifier}, which the registry cannot ship.`);
+        }
+        const packageName = getPackageName(specifier);
+        if (!providedPackages.has(packageName)) dependencies.add(getPinnedPackage(packageName));
+        return specifier;
+    }
 
-        const isComponent = sourcePath.startsWith(componentsDirectory);
-        const target = isComponent
-            ? `components/ui/${relative(componentsDirectory, sourcePath)}`
-            : `lib/gneiss/${relative(stylesDirectory, sourcePath)}`;
+    function installLocalSpecifier(specifier: string, sourcePath: string) {
+        const importedPath = specifier.startsWith(".")
+            ? resolve(dirname(sourcePath), specifier)
+            : resolve(specifier.replace(/^@registry\//, "registry/"));
+
+        if (isInside(stylesDirectory, importedPath)) {
+            sourcePaths.add(resolveSourceFile(importedPath));
+            return `@/lib/gneiss/${toPosixPath(relative(stylesDirectory, importedPath))}`;
+        }
+        if (dirname(importedPath) === componentsDirectory) {
+            const dependencyName = basename(importedPath);
+            registryDependencies.add(`${registryUrl}/${dependencyName}.json`);
+            return `@/components/ui/${dependencyName}`;
+        }
+        throw new Error(`${sourcePath} imports ${specifier} from outside the ${baseName} base.`);
+    }
+
+    for (const sourcePath of sourcePaths) {
+        const isComponent = isInside(componentsDirectory, sourcePath);
+        const target = toPosixPath(
+            isComponent
+                ? `components/ui/${relative(componentsDirectory, sourcePath)}`
+                : `lib/gneiss/${relative(stylesDirectory, sourcePath)}`,
+        );
         const content = readFileSync(sourcePath, "utf8").replace(
             importPattern,
-            (statement, keyword: string, quote: string, specifier: string) => {
-                if (specifier === "@/lib/utils") {
-                    registryDependencies.add("utils");
-                    return statement;
-                }
-                const isLocal = specifier.startsWith(".") || specifier.startsWith("@registry/");
-                if (!isLocal && /^[@#]\//.test(specifier)) {
-                    throw new Error(
-                        `${sourcePath} imports ${specifier}, which the registry cannot ship.`,
-                    );
-                }
-                if (!isLocal) {
-                    const packageName = getPackageName(specifier);
-                    if (!providedPackages.has(packageName))
-                        dependencies.add(getPinnedPackage(packageName));
-                    return statement;
-                }
-
-                const importedPath = specifier.startsWith(".")
-                    ? resolve(dirname(sourcePath), specifier)
-                    : resolve(specifier.replace(/^@registry\//, "registry/"));
-                const rewrite = (installedSpecifier: string) =>
-                    `${keyword}${quote}${installedSpecifier}${quote}`;
-
-                if (importedPath.startsWith(stylesDirectory)) {
-                    pendingPaths.push(resolveSourceFile(importedPath));
-                    return rewrite(
-                        `@/lib/gneiss/${relative(stylesDirectory, importedPath).replaceAll("\\", "/")}`,
-                    );
-                }
-                if (dirname(importedPath) === componentsDirectory) {
-                    const dependencyName = relative(componentsDirectory, importedPath);
-                    registryDependencies.add(`${registryUrl}/${dependencyName}.json`);
-                    return rewrite(`@/components/ui/${dependencyName}`);
-                }
-                throw new Error(
-                    `${sourcePath} imports ${specifier} from outside the ${baseName} base.`,
-                );
-            },
+            (_statement, keyword: string, quote: string, specifier: string) =>
+                `${keyword}${quote}${installSpecifier(specifier, sourcePath)}${quote}`,
         );
 
         const outputPath = join(buildDirectory, baseName, target);
         mkdirSync(dirname(outputPath), { recursive: true });
         writeFileSync(outputPath, content);
         files.push({
-            path: outputPath.replaceAll("\\", "/"),
+            path: toPosixPath(outputPath),
             type: isComponent ? "registry:ui" : "registry:lib",
-            target: target.replaceAll("\\", "/"),
+            target,
         });
     }
 
@@ -233,7 +247,7 @@ for (const base of bases) {
     const registryUrl = `${siteUrl}/r${base.outputPath}`;
     const componentNames = readdirSync(`registry/bases/${base.name}/ui`)
         .filter((fileName) => fileName.endsWith(".tsx"))
-        .map((fileName) => fileName.slice(0, -".tsx".length));
+        .map((fileName) => basename(fileName, ".tsx"));
     const registry = {
         $schema: "https://ui.shadcn.com/schema/registry.json",
         name: base.registryName,
