@@ -98,7 +98,9 @@ function ComboboxChipsSample() {
                 searchIconWidth -
                 8 -
                 inputRoom;
-            const widths = [...measure.children].map((chip) => (chip as HTMLElement).offsetWidth);
+            const widths = [...measure.querySelectorAll<HTMLElement>(":scope > *")].map(
+                (chip) => chip.offsetWidth,
+            );
             let used = 0;
             let fits = 0;
             for (const [index, width] of widths.entries()) {

@@ -122,7 +122,8 @@ function AimMenu({
 
     useEffect(() => {
         function handlePointerDown(event: PointerEvent) {
-            const target = event.target as Node;
+            const target = event.target;
+            if (!(target instanceof Node)) return;
             if (rootRef.current?.contains(target) || subRef.current?.contains(target)) return;
             if (anchorRef.current?.contains(target)) return;
             onClose();

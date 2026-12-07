@@ -6,7 +6,6 @@ import { linkOptions, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, CornerDownLeft, SearchLg } from "@untitledui/icons";
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { componentLinks } from "@/configs/navigationConfig";
-import { cn } from "@/lib/utils";
 
 const searchGroups = [
     {
@@ -115,7 +114,7 @@ function DocsSearch() {
                                             <ComboboxPrimitive.Item
                                                 key={entry.name}
                                                 value={entry}
-                                                className={cn(menuItemClassName)}
+                                                className={menuItemClassName}
                                             >
                                                 <ArrowRight />
                                                 {entry.name}
