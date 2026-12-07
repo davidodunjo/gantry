@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 import CommandBlockName from "@/components/command-block/CommandBlockName";
 import CopyButton from "@/components/CopyButton";
 import { useStoredValue } from "@/hooks/useStoredValue";
+// The full URL installs with no setup, unlike @gantry/<name>, which needs a components.json entry.
+import { registryUrl } from "@/lib/registry";
 
 const packageManagers = [
     { name: "bun", runner: "bunx" },
     { name: "npm", runner: "npx" },
 ] as const;
-// The full URL installs with no setup, unlike @gantry/<name>, which needs a components.json entry.
-const registryUrl = "https://gantry.ronaodunjo.workers.dev/r";
 const packageManagerStorageKey = "package-manager";
 const nameCycleMilliseconds = 2800;
 const runnerTransition = { type: "spring", bounce: 0.2, duration: 0.4 } as const;
