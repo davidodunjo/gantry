@@ -31,12 +31,15 @@ function DocsMobileMenu() {
 
             <DrawerBackdrop className="bg-black/30" />
 
-            <DrawerContent className="flex h-full w-72 max-w-[85vw] flex-col gap-6 border-r bg-background px-3 pt-5 pb-8 shadow-xl">
+            <DrawerContent className="flex h-full w-72 max-w-[85vw] flex-col gap-6 border-r bg-background px-3 pt-5 shadow-xl">
                 <DrawerTitle className="px-3 text-sm font-medium text-foreground">
                     Gantry
                 </DrawerTitle>
 
-                <DocsNavigation onNavigate={() => setIsOpen(false)} />
+                {/* The list scrolls on its own so the drawer keeps its title in place. */}
+                <div className="-mx-3 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-8">
+                    <DocsNavigation onNavigate={() => setIsOpen(false)} />
+                </div>
             </DrawerContent>
         </Drawer>
     );
