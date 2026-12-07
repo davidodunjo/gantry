@@ -16,8 +16,6 @@ import {
     itemVariants,
 } from "./item";
 
-// Item has no behaviour to swap, so both bases share this markup. `render` makes the row a link or
-// a button: `<Item render={<a href="/x" />}>`.
 function Item({
     className,
     variant = "default",
@@ -82,7 +80,6 @@ function ItemTitle({ className, ...props }: ComponentProps<"div">) {
     return <div data-slot="item-title" className={cn(itemTitleClassName, className)} {...props} />;
 }
 
-// The optional hint: one muted line under the title.
 function ItemDescription({ className, ...props }: ComponentProps<"p">) {
     return (
         <p

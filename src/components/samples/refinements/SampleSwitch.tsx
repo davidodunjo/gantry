@@ -6,7 +6,6 @@ type SampleSwitchProps = {
     onCheckedChange: (checked: boolean) => void;
 };
 
-// A small on/off switch, so each sample can compare the refinement with the plain default.
 function SampleSwitch({ label, checked, onCheckedChange }: SampleSwitchProps) {
     return (
         <button

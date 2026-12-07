@@ -16,7 +16,6 @@ import { cn } from "@/lib/utils";
 
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// shadcn names the group's layout `direction`; UI SDK calls it `orientation`.
 function ResizablePanelGroup({
     className,
     direction = "horizontal",

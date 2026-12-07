@@ -16,7 +16,6 @@ type CreditCardProps = Omit<ComponentProps<"div">, "children"> & {
     cardHolder?: string;
     cardExpiration?: string;
     variant?: (typeof creditCardVariantNames)[number];
-    // Width in px. The card is drawn at 316x190 and scaled, so type and spacing scale with it.
     width?: number;
 };
 
@@ -25,8 +24,6 @@ const originalHeight = 190;
 
 const includes = (list: readonly string[], value: string) => list.includes(value);
 
-// Untitled's credit card, scaled with a CSS transform. Weights are 500 (Untitled's 600) per Gantry's
-// rule. No behaviour, so both bases re-export this markup.
 function CreditCard({
     company = "Untitled.",
     cardNumber = "1234 1234 1234 1234",
@@ -108,7 +105,6 @@ function CreditCard({
                             )}
                         >
                             {cardNumber}
-                            {/* Keeps the line's height when there is no number yet. */}
                             <span className="pointer-events-none invisible inline-block w-0 max-w-0 opacity-0">
                                 1
                             </span>

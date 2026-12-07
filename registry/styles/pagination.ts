@@ -1,8 +1,3 @@
-// Pagination's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's
-// pagination ("page default"): a border-secondary rule above, Previous and Next as bordered
-// buttons with an arrow, page numbers in a row of 14px medium squares in text-quaternary that
-// take a bg-primary_hover fill on hover and on the current page, and "Page 2 of 10" on phones.
-// Spacing is Tight: 32px page squares and steps, 12px above the rule's content.
 import { buttonVariants } from "@registry/styles/button";
 
 export const paginationLayoutNames = ["default", "compact"] as const;
@@ -32,8 +27,6 @@ export function paginationPageClassName(rounded: boolean) {
 export const paginationEllipsisClassName =
     "flex size-8 shrink-0 items-center justify-center text-muted-foreground";
 
-// The pages to show: the first and last, the current with `siblings` either side, and an
-// ellipsis for each gap, as UI SDK's pagination computes them.
 export type PaginationItemValue = number | "ellipsis-start" | "ellipsis-end";
 
 export function getPaginationItems(page: number, pageCount: number, siblings = 1) {

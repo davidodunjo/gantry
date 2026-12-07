@@ -12,8 +12,6 @@ const tools = [
     { label: "Code", Icon: Code01 },
 ];
 
-// UI SDK already hands an open tooltip straight to the next trigger, so this is the real
-// component: the first tooltip waits 300ms, its neighbours open at once.
 function TooltipHandoffSample() {
     return (
         <SampleSection

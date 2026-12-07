@@ -1,4 +1,3 @@
-// A labelled set of options, styled as Untitled UI's "button-border" tabs.
 const optionLabelOverrides: Record<string, string> = {
     xs: "Extra small",
     md: "Medium",

@@ -4,19 +4,8 @@ import { useId } from "react";
 import { cn as cx } from "@/lib/utils";
 
 interface IPhoneMockupProps extends SVGProps<SVGSVGElement> {
-    /**
-     * The image to display on the phone.
-     */
     image: string;
-    /**
-     * The dark mode image to display in dark mode.
-     * If not provided, the light mode image will be used in dark mode.
-     */
     imageDark?: string;
-    /**
-     * The theme of the phone.
-     * @default auto, which follows the page theme
-     */
     theme?: "auto" | "light" | "dark";
 }
 
@@ -27,8 +16,6 @@ export const IPhoneMockup = ({
     className,
     ...svgProps
 }: IPhoneMockupProps) => {
-    // We need to use a unique ID because there might be
-    // multiple instances of this element in the same page.
     const id = useId();
 
     return (
@@ -78,7 +65,6 @@ export const IPhoneMockup = ({
                     />
                 </clipPath>
 
-                {/* Light mode image (hidden in dark mode) */}
                 <image
                     id={`screen-image-${id}`}
                     width="750"
@@ -86,7 +72,6 @@ export const IPhoneMockup = ({
                     xlinkHref={image}
                     className={cx(imageDark && "dark:hidden")}
                 />
-                {/* Dark mode image (hidden in light mode) */}
                 {imageDark && (
                     <image
                         id={`screen-image-dark-${id}`}
@@ -98,7 +83,6 @@ export const IPhoneMockup = ({
                 )}
             </defs>
 
-            {/* Status bar */}
             <g clipPath="url(#status-bar-box)">
                 <rect
                     width="281.69"
@@ -112,7 +96,6 @@ export const IPhoneMockup = ({
                               : "fill-black",
                     )}
                 />
-                {/* The screen */}
                 <rect
                     width="281.69"
                     height="609.953"

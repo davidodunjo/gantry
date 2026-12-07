@@ -16,7 +16,6 @@ import {
     tableSortButtonClassName,
 } from "./table";
 
-// Table has no behaviour to swap, so the UI SDK and Base UI versions are the same markup.
 function Table({
     className,
     size = "default",
@@ -34,7 +33,6 @@ function Table({
     );
 }
 
-// The bordered, shadowed card that holds a table; give it a header, the table and a footer.
 function TableCard({ className, ...props }: ComponentProps<"div">) {
     return <div data-slot="table-card" className={cn(tableCardClassName, className)} {...props} />;
 }
@@ -91,7 +89,6 @@ type TableSortButtonProps = ComponentProps<"button"> & {
     direction?: "ascending" | "descending" | null;
 };
 
-// A sortable column label: put it inside a TableHead and set `aria-sort` on that head.
 function TableSortButton({
     className,
     direction = null,

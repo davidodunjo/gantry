@@ -35,7 +35,6 @@ type PaginationProps = Omit<
     bordered?: boolean;
 };
 
-// UI SDK's pagination keeps the page and the range; Gantry lays out Previous, the pages and Next.
 function Pagination({
     className,
     pageCount,

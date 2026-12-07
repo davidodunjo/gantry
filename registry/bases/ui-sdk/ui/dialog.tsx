@@ -21,7 +21,6 @@ import { XClose } from "@untitledui/icons";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 function Dialog(props: ComponentProps<typeof DialogPrimitive>) {
@@ -32,7 +31,6 @@ function DialogTrigger(props: ComponentProps<typeof DialogTriggerPrimitive>) {
     return <DialogTriggerPrimitive {...props} />;
 }
 
-// UI SDK puts the dialog above the page itself, so the portal only passes its children through.
 function DialogPortal({ children }: { children?: ReactNode }) {
     return children;
 }

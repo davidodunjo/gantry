@@ -10,8 +10,6 @@ import { useButtonDemo } from "@/hooks/useButtonDemo";
 
 type SampleWorkbenchProps = { base: ComponentBase };
 
-// Bets on a tool, not a document: a large stage with an inspector beside it, the way the
-// config panel will work later, and the full code always open underneath.
 function SampleWorkbench({ base }: SampleWorkbenchProps) {
     const demo = useButtonDemo();
 

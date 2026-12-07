@@ -10,7 +10,6 @@ const actions = [
     { id: "archive", label: "Archive", keys: [], Icon: Archive },
 ] as const;
 
-// Every icon-only button names itself in a tooltip above it, with its shortcut as keys.
 function ShortcutTooltipSample() {
     return (
         <SampleSection

@@ -5,8 +5,6 @@ import { componentLinks } from "@/configs/navigationConfig";
 
 type DocsNavigationProps = { onNavigate?: () => void };
 
-// The sidebar: Installation, then the collapsible Components section, whose title reads exactly
-// like Installation. Items get a soft fill on hover and on the current page.
 function DocsNavigation({ onNavigate }: DocsNavigationProps) {
     return (
         <nav className="flex flex-col gap-4">
@@ -23,8 +21,6 @@ function DocsNavigation({ onNavigate }: DocsNavigationProps) {
                     Components
                     <ChevronRight
                         aria-hidden="true"
-                        // Folded, the chevron waits for hover or focus; unfolded it stays. Touch
-                        // screens have no hover, so there it always shows.
                         className="size-3.5 transition-[rotate,opacity] duration-150 ease-out group-data-open/section:rotate-90 pointer-fine:not-group-data-open/section:not-group-hover/section:not-group-focus-visible/section:opacity-0"
                     />
                 </CollapsibleTrigger>

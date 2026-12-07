@@ -2,7 +2,6 @@ import { type ReactNode, useEffect } from "react";
 import { type Theme, ThemeContext } from "@/contexts/theme-context/ThemeContext";
 import { useStoredValue } from "@/hooks/useStoredValue";
 
-// The same key the inline script in __root.tsx reads before first paint.
 const themeStorageKey = "theme";
 
 type ThemeProviderProps = { children: ReactNode };

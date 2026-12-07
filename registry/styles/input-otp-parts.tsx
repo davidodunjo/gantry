@@ -1,5 +1,3 @@
-// The parts of Input OTP that have no behaviour to swap, shared by the UI SDK and Base UI versions:
-// the size and invalid state the slots read from the root, the group, the dash and the caret.
 import {
     inputOtpCaretClassName,
     inputOtpCaretLineClassName,

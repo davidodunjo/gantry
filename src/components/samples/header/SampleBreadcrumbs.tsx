@@ -4,13 +4,9 @@ import { cn } from "@/lib/utils";
 const trail = ["Components", "Select"] as const;
 
 type SampleBreadcrumbsProps = {
-    // text: Untitled's text breadcrumbs. button: each crumb a small button, the current one filled.
-    // workspace: a logo tile and the site name lead, as in Untitled's account breadcrumbs.
     variant: "text" | "button" | "workspace";
 };
 
-// Untitled UI's breadcrumbs: chevron dividers in the input grey, quiet 14px links that darken on
-// hover, and the current page in the foreground colour.
 function SampleBreadcrumbs({ variant }: SampleBreadcrumbsProps) {
     const isButton = variant === "button";
     const crumbClassName = cn(

@@ -33,7 +33,6 @@ type SocialButtonProps = Omit<ComponentProps<typeof Button>, "variant" | "size">
     size?: "md" | "lg";
 };
 
-// Sign in with a network. No children makes it a square icon button (give it an aria-label).
 function SocialButton({
     social,
     theme = "brand",
@@ -45,7 +44,6 @@ function SocialButton({
     const isBrand = theme === "brand";
     const isIconOnly = !children;
     const Logo = social === "figma" && theme === "gray" ? FigmaLogoOutlined : logos[social];
-    // Google stays a white button in the brand theme, so its logo is coloured there.
     const isColourful =
         (isBrand && (social === "google" || social === "figma")) ||
         (theme === "color" && social !== "apple" && social !== "twitter");

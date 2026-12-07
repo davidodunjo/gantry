@@ -25,13 +25,11 @@ import { XClose } from "@untitledui/icons";
 import { type ComponentProps, type MouseEvent, type ReactNode, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 type Toaster = ReturnType<typeof createToaster<ReactNode>>;
 type ToastType = "default" | "success" | "error" | "info" | "warning" | "loading";
 
-// The options shadcn's Base UI toast takes, so the same `toast.add(...)` call works on both bases.
 type ToastAddOptions = {
     id?: string;
     title?: ReactNode;
@@ -67,7 +65,6 @@ function toToasterOptions({
     };
 }
 
-// Wraps a UI SDK toaster in the manager shape of shadcn's Base UI toast: add, close, update, promise.
 function createToastManager(toaster: Toaster = createToaster<ReactNode>()) {
     return {
         toaster,
@@ -93,7 +90,6 @@ function createToastManager(toaster: Toaster = createToaster<ReactNode>()) {
 
 type ToastManager = ReturnType<typeof createToastManager>;
 
-// The app's toasts: `toast.add({ title, description, type })` from anywhere, shown by <Toaster />.
 const toast = createToastManager();
 
 function useToastManager(manager: ToastManager = toast) {
@@ -105,12 +101,9 @@ function useToastManager(manager: ToastManager = toast) {
     return { ...manager, toasts };
 }
 
-// UI SDK's documented stack: the newest toast in front, older ones peeking 12px above it and 5%
-// smaller, spreading out while the pointer or focus is in the region.
 const toastMotionClassName =
     "absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] h-(--toast-height) overflow-hidden [--y:calc(var(--toast-index)*-12px)] [scale:calc(1-var(--toast-index)*0.05)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] transition-[translate,scale,opacity,height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] not-data-front:not-data-expanded:h-(--toast-front-height) data-expanded:[--y:calc(-1*(var(--toast-offset)+var(--toast-index)*12px))] data-expanded:[scale:1] data-starting-style:transition-none data-starting-style:not-data-front:opacity-0 data-starting-style:data-front:[--y:100%] data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity";
 
-// UI SDK has no separate provider or portal: the region holds the queue and sits above the page.
 function ToastProvider({ children }: { children?: ReactNode }) {
     return children;
 }

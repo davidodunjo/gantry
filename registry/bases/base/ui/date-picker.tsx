@@ -5,7 +5,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "@registry/bases/base/ui
 import type { DatePickerProps } from "@registry/styles/date-picker";
 import { createDatePicker } from "@registry/styles/date-picker-parts";
 
-// An outline button that opens a calendar with a date field and a Today button. Apply commits.
 const DatePicker = createDatePicker({
     Popover,
     PopoverTrigger,

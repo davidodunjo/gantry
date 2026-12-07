@@ -1,9 +1,5 @@
 import { cva } from "class-variance-authority";
 
-// Alert's look. Untitled UI has no alert, so it wears Untitled's notification surface (see toast.ts):
-// a 12px radius, bg-card, a 1px border-secondary ring, shadow-xs, a 20px icon, a 14px medium title
-// over a 14px secondary description 4px apart. Tight padding is 12px 16px. `destructive` turns the
-// ring, icon and title red, the one red in the system.
 export const alertVariantNames = ["default", "destructive"] as const;
 
 export const alertVariants = cva(

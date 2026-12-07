@@ -9,7 +9,6 @@ export type HeaderDirectionId = "floating" | "search" | "title" | "bare";
 
 const navItems = ["Popover", "Radio Group", "Select", "Separator", "Sheet"];
 
-// A search box that opens the command palette: it looks like a field so it reads as "type here".
 function SearchBox({ className = "" }: { className?: string }) {
     return (
         <button
@@ -114,11 +113,8 @@ function PageTitle() {
     );
 }
 
-// One header direction, drawn inside a slice of the docs page so its relation to the sidebar and
-// the title shows.
 function HeaderDirection({ direction }: { direction: HeaderDirectionId }) {
     if (direction === "floating") {
-        // No bar: the path and the tools float as two small pills over the page.
         return (
             <div className="flex h-72 overflow-hidden rounded-xl bg-background ring-1 ring-border">
                 <Sidebar top={<Mark />} />
@@ -142,7 +138,6 @@ function HeaderDirection({ direction }: { direction: HeaderDirectionId }) {
     }
 
     if (direction === "search") {
-        // Search is the header: one field in the middle, the place stays in the sidebar.
         return (
             <div className="flex h-72 flex-col overflow-hidden rounded-xl bg-background ring-1 ring-border">
                 <header className="grid h-14 shrink-0 grid-cols-[1fr_minmax(0,20rem)_1fr] items-center gap-3 border-b px-4">
@@ -166,7 +161,6 @@ function HeaderDirection({ direction }: { direction: HeaderDirectionId }) {
     }
 
     if (direction === "title") {
-        // The header is the page's toolbar: its title and its own control, nothing else.
         return (
             <div className="flex h-72 overflow-hidden rounded-xl bg-background ring-1 ring-border">
                 <Sidebar top={<Mark />} bottom={<ThemeToggle />} />
@@ -194,8 +188,6 @@ function HeaderDirection({ direction }: { direction: HeaderDirectionId }) {
         );
     }
 
-    // Bare: no top bar on desktop. The sidebar holds the mark, search and theme; the page starts
-    // with its title. Phones get a thin bar with the menu and the page name.
     return (
         <div className="flex h-72 overflow-hidden rounded-xl bg-background ring-1 ring-border">
             <Sidebar

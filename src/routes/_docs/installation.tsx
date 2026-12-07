@@ -13,8 +13,6 @@ const installableComponentNames = componentLinks.map((componentLink) =>
 
 export const Route = createFileRoute("/_docs/installation")({ component: InstallationPage });
 
-// The landing page, from the old Gantry: one statement, one line on what it is, and the command
-// that installs everything.
 function InstallationPage() {
     return (
         <motion.article

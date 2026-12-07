@@ -9,7 +9,6 @@ import { useButtonDemo } from "@/hooks/useButtonDemo";
 
 type SampleDocsProps = { base: ComponentBase };
 
-// Bets on Untitled's own docs: a top bar with the path, a bordered sidebar, and one reading column.
 function SampleDocs({ base }: SampleDocsProps) {
     const demo = useButtonDemo();
 

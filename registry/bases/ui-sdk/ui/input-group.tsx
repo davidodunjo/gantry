@@ -20,7 +20,6 @@ type InputGroupButtonProps = Omit<ComponentProps<typeof Button>, "size" | "type"
     type?: "button" | "submit" | "reset";
 };
 
-// A quiet 24px action inside the field.
 function InputGroupButton({
     className,
     type = "button",

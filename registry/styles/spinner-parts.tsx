@@ -5,7 +5,6 @@ import { spinnerVariants } from "./spinner";
 
 type SpinnerProps = ComponentProps<"svg"> & VariantProps<typeof spinnerVariants>;
 
-// Spinner has no behaviour to swap, so both bases share this markup.
 function Spinner({ className, size = "default", ...props }: SpinnerProps) {
     return (
         <svg

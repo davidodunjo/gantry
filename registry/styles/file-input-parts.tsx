@@ -8,8 +8,6 @@ import {
     fileInputSpinnerClassName,
 } from "./file-input";
 
-// File Input has no behaviour a base could swap: a hidden native file input behind a read-only
-// field and a button, so both bases share this markup.
 function FileInput({
     size = "default",
     placeholder = "Choose a file",

@@ -1,18 +1,11 @@
-// Menu look shared by Dropdown Menu and Context Menu, on both bases. Copied from Untitled UI's
-// Dropdown: the popover surface at 248px with 4px of vertical padding, items inset 6px with an
-// 8px/10px padding and a 6px radius, 14px medium text-secondary that darkens on a bg-primary_hover
-// highlight, 16px fg-quaternary icons, a check for selection, 12px shortcuts on the right, a full-
-// width border-secondary separator, and submenus 200px wide that overlap their trigger by 6px.
 import { popupMotionClassName, popupSurfaceClassName } from "@registry/styles/popover";
 
 export const menuSubmenuSideOffset = -6;
 
 export const menuContentClassName = `z-50 flex max-h-(--available-height) w-56 flex-col gap-px min-w-(--anchor-width) overflow-x-hidden overflow-y-auto p-1 select-none ${popupSurfaceClassName} ${popupMotionClassName}`;
 
-// Flex columns, so the 1px margins between items add up to 2px as Untitled's do instead of collapsing.
 export const menuGroupClassName = "flex flex-col gap-px";
 
-// Untitled's context menus are narrower, 216px, and open at the pointer.
 export const contextMenuContentClassName = "w-54";
 
 export const contextMenuTriggerClassName = "select-none";
@@ -28,7 +21,6 @@ export const menuSubTriggerClassName = `${menuItemBaseClassName} data-open:bg-ac
 
 export const menuSubTriggerIconClassName = "ms-auto rtl:rotate-180";
 
-// Checkbox and radio items keep the check's space when unchecked, as Untitled does.
 export const menuCheckItemClassName = menuItemBaseClassName;
 
 export const menuItemIndicatorClassName =

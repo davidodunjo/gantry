@@ -29,8 +29,6 @@ import { cn } from "@/lib/utils";
 
 const phoneQuery = "(max-width: 639px)";
 
-// Below 640px the dialog docks to the bottom edge as a sheet with a grab handle, slides up instead
-// of scaling in, and follows a downward swipe. Desktop keeps the centred dialog.
 const phoneSheetClassName =
     "max-sm:bottom-0 max-sm:w-full max-sm:max-h-[calc(100dvh-24px)] max-sm:touch-none max-sm:rounded-b-none max-sm:rounded-t-2xl max-sm:pt-3 max-sm:pb-[max(16px,env(safe-area-inset-bottom))] max-sm:transition-[opacity,translate] max-sm:data-starting-style:translate-y-full max-sm:data-starting-style:scale-100 max-sm:data-starting-style:opacity-100 max-sm:data-ending-style:translate-y-full max-sm:data-ending-style:scale-100 max-sm:data-ending-style:opacity-100";
 

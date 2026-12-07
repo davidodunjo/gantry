@@ -2,9 +2,6 @@ import {
     selectScrollDownButtonClassName,
     selectScrollUpButtonClassName,
 } from "@registry/styles/select";
-// Scroll arrows with shadcn's pacing, for the UI SDK Select. Base UI's arrows (which shadcn uses)
-// move one row every 40ms once the pointer moves on them; UI SDK's glide at a constant 0.5px/ms,
-// which reads slower and vaguer. These replace UI SDK's arrows so both bases scroll alike.
 import { ChevronDown, ChevronUp } from "@untitledui/icons";
 import {
     createContext,
@@ -23,7 +20,6 @@ export const SelectScrollListContext = createContext<RefObject<HTMLDivElement | 
 
 type Direction = "up" | "down";
 
-// The scrollTop that brings the next row past the arrow fully into view, as Base UI computes it.
 function getNextScrollTop(list: HTMLElement, direction: Direction, arrowHeight: number) {
     const items = [...list.querySelectorAll<HTMLElement>("[role=option]")];
     const maxScrollTop = list.scrollHeight - list.clientHeight;

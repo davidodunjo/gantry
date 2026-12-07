@@ -5,7 +5,6 @@ type DotIconProps = Omit<SVGProps<SVGSVGElement>, "size"> & {
     size?: (typeof dotIconSizeNames)[number];
 };
 
-// A small status dot that takes the text colour. Both bases share this markup.
 function DotIcon({ size = "default", ...props }: DotIconProps) {
     const { box, center, radius } = dotIconSizes[size];
     return (

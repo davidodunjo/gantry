@@ -3,13 +3,11 @@ import type { ReactNode } from "react";
 import BaseSwitch from "@/components/BaseSwitch";
 
 type ComponentPlaygroundProps = {
-    // Remounts the preview when it changes, so a new variant enters fresh.
     stageKey: string;
     controls: ReactNode;
     children: ReactNode;
 };
 
-// The base switch, the live preview and its controls. People install components, so there is no code view.
 function ComponentPlayground({ stageKey, controls, children }: ComponentPlaygroundProps) {
     return (
         <div data-slot="playground" className="flex flex-col gap-4">

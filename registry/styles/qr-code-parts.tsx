@@ -9,9 +9,7 @@ import {
 } from "./qr-code";
 
 type QRCodeProps = Omit<ComponentProps<"div">, "children"> & {
-    // The text or URL to encode.
     value: string;
-    // Passed to qr-code-styling: dot shapes, colours, a centre image.
     options?: Options;
     size?: (typeof qrCodeSizeNames)[number];
 };
@@ -22,7 +20,6 @@ function FrameHandle({ className }: { className: string }) {
     );
 }
 
-// The scanning animation that sits over a QR code while it is being read.
 function QRCodeScan({ className, ...props }: ComponentProps<"div">) {
     return (
         <div
@@ -34,10 +31,6 @@ function QRCodeScan({ className, ...props }: ComponentProps<"div">) {
     );
 }
 
-// QR Code draws with qr-code-styling, loaded on the client only (the library reads `window`), and
-// shows the result as an SVG image so React keeps owning the markup. The code sits on white in both
-// themes because scanners need dark modules on a light ground. No behaviour to swap, so both bases
-// re-export this component.
 function QRCode({ value, options, size = "default", className, ...props }: QRCodeProps) {
     const [src, setSrc] = useState<string>();
     const { px, root, box } = qrCodeSizes[size];

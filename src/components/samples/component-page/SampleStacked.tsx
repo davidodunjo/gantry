@@ -10,8 +10,6 @@ import { useButtonDemo } from "@/hooks/useButtonDemo";
 
 type SampleStackedProps = { base: ComponentBase };
 
-// Bets on shadcn's reading order: install first, then one card holding the preview with its
-// code directly below, so the code never hides behind a tab.
 function SampleStacked({ base }: SampleStackedProps) {
     const demo = useButtonDemo();
 

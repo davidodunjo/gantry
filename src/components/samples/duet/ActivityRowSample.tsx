@@ -9,7 +9,6 @@ const steps = [
     { id: "edit", verb: "Edited", detail: "select.ts +8 −1" },
 ] as const;
 
-// What an agent did, folded into one muted line that opens to each step.
 function ActivityRowSample() {
     const [isOpen, setIsOpen] = useState(false);
 

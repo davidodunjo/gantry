@@ -17,7 +17,6 @@ import ThemeProvider from "@/contexts/theme-context/ThemeProvider";
 
 export const Route = createFileRoute("/samples/duet-ideas")({ component: DuetIdeasSamples });
 
-// Ideas taken from davidodunjo/duet, one sample each, for David to keep or drop.
 function DuetIdeasSamples() {
     return (
         <ThemeProvider>

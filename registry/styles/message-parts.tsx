@@ -11,7 +11,6 @@ import {
 
 type MessageProps = ComponentProps<"div"> & { role?: (typeof messageRoleNames)[number] };
 
-// Message has no behaviour to swap, so both bases share this markup. `role` is who sent it.
 function Message({ className, role = "assistant", ...props }: MessageProps) {
     return (
         <div
@@ -43,7 +42,6 @@ function MessageContent({ className, ...props }: ComponentProps<"div">) {
     );
 }
 
-// A name and a time over the bubble. Wrap the name in `<span data-name>`.
 function MessageMeta({ className, ...props }: ComponentProps<"div">) {
     return (
         <div data-slot="message-meta" className={cn(messageMetaClassName, className)} {...props} />

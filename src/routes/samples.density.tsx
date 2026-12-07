@@ -31,7 +31,6 @@ const samples = [
 
 export const Route = createFileRoute("/samples/density")({ component: DensitySamples });
 
-// Batch 1's popups at three densities, drawn open side by side. Kept after David picks one.
 function DensitySamples() {
     return (
         <ThemeProvider>

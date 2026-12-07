@@ -1,7 +1,3 @@
-// Payment Input's look and card logic, shared by both bases. Copied from Untitled UI's PaymentInput:
-// Input's field with the card brand's 34x24 mark inset on the start edge (6, 8 or 10px in, by
-// size), the number grouped in fours as it is typed, numeric keyboard on phones, and the digits
-// alone handed back. An unknown number shows the Mastercard mark, as Untitled's does.
 import type { InputSize } from "@registry/styles/input";
 import { AmexIcon, DiscoverIcon, MastercardIcon, VisaIcon } from "@registry/styles/payment-icons";
 
@@ -20,7 +16,6 @@ export function detectCard(digits: string) {
     return cardTypes.find((card) => card.pattern.test(digits)) ?? unknownCard;
 }
 
-// "4242424242424242" becomes "4242 4242 4242 4242".
 export function formatCardNumber(digits: string) {
     return digits.match(/\d{1,4}/g)?.join(" ") ?? "";
 }
@@ -48,7 +43,6 @@ export function paymentInputControlClassName(size: InputSize) {
 }
 
 export type PaymentInputProps = {
-    // The card number's digits, without spaces.
     value?: string;
     defaultValue?: string;
     onValueChange?: (value: string) => void;

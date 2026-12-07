@@ -2,10 +2,6 @@ import { createToastManager, Toaster as ToastToaster } from "@registry/bases/ui-
 import { createToaster } from "@ui-sdk/react/toast";
 import type { ReactNode } from "react";
 
-// Sonner's API without the sonner package: `toast("Saved")`, `toast.success(...)`, `toast.promise(...)`
-// and one <Toaster />, drawn with Gantry's Toast (Untitled UI's notifications). UI SDK's toaster
-// already takes sonner's calls; this only renames an action's `onClick` to UI SDK's `onAction`.
-
 type SonnerType = "success" | "error" | "info" | "warning" | "loading";
 
 type SonnerOptions = {

@@ -1,9 +1,5 @@
 import { cva } from "class-variance-authority";
 
-// Attachment's look. Untitled UI has no chat attachment, so it is its file-upload item shrunk to a
-// chip: a 12px-radius surface (border-secondary ring, shadow-xs), a 32px tile with the file icon or
-// a picture, a 14/500 name over a 12px muted size, and a quiet remove action. `filled` drops the ring
-// for `bg-foreground/6` (for use inside a bubble or the composer).
 export const attachmentVariantNames = ["default", "filled"] as const;
 
 export const attachmentVariants = cva(
@@ -28,7 +24,6 @@ export const attachmentNameClassName = "truncate text-sm leading-4 font-medium t
 
 export const attachmentMetaClassName = "truncate text-xs leading-4 text-muted-foreground";
 
-// A thin bar along the bottom edge while a file is uploading.
 export const attachmentProgressClassName =
     "absolute inset-x-0 bottom-0 h-0.5 bg-foreground/6 [&>span]:block [&>span]:h-full [&>span]:w-(--progress) [&>span]:bg-primary [&>span]:transition-[width] [&>span]:duration-100 [&>span]:ease-linear";
 

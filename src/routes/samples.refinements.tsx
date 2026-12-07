@@ -13,7 +13,6 @@ import ThemeProvider from "@/contexts/theme-context/ThemeProvider";
 
 export const Route = createFileRoute("/samples/refinements")({ component: RefinementSamples });
 
-// Nine interaction refinements for the ported components, one sample each, for David to pick from.
 function RefinementSamples() {
     return (
         <ThemeProvider>

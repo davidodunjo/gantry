@@ -5,7 +5,6 @@ const usages = [40, 80, 95] as const;
 const ringRadius = 7;
 const ringLength = 2 * Math.PI * ringRadius;
 
-// Grey by default; amber from 75%, red from 90%. Never a decorative accent colour.
 function usageColorClassName(percent: number) {
     if (percent >= 90) return "text-destructive";
     if (percent >= 75) return "text-warning";
@@ -13,7 +12,6 @@ function usageColorClassName(percent: number) {
     return "text-muted-foreground";
 }
 
-// Progress as a small ring and a bar on the input-grey track, coloured only when it matters.
 function UsageRingSample() {
     return (
         <SampleSection

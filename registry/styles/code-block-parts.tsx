@@ -4,9 +4,6 @@ import { codeBlockScrollClassName } from "./code-block";
 
 type Highlighted = { key: string; html: string };
 
-// The coloured code, shared by both bases. Shiki loads in the browser (it is large, so it is
-// fetched on first use); until it has, the same lines render plain so nothing shifts. Colours for
-// both themes are written as variables and the page picks one (styles.css, `.code-block`).
 function CodeBlockCode({
     className,
     code,
@@ -15,7 +12,6 @@ function CodeBlockCode({
     ...props
 }: Omit<ComponentProps<"div">, "children"> & {
     code: string;
-    // Any language Shiki knows, such as "ts", "bash" or "json".
     lang?: string;
     lineNumbers?: boolean;
 }) {
@@ -37,9 +33,7 @@ function CodeBlockCode({
             .then((nextHtml) => {
                 if (isCurrent) setHighlighted({ key, html: nextHtml });
             })
-            .catch(() => {
-                // An unknown language stays plain.
-            });
+            .catch(() => {});
 
         return () => {
             isCurrent = false;
@@ -72,7 +66,6 @@ function CodeBlockCode({
     );
 }
 
-// Copies text and reports for 1.5 seconds that it did.
 function useCopy(text: string) {
     const [isCopied, setIsCopied] = useState(false);
     const timer = useRef<ReturnType<typeof setTimeout>>(undefined);

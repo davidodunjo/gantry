@@ -29,7 +29,6 @@ const samples: { id: HeaderDirectionId; title: string; bet: string }[] = [
 
 export const Route = createFileRoute("/samples/header-next")({ component: HeaderNextSamples });
 
-// Round two for the docs top bar, after David turned down A to C. Each sits in a slice of the page.
 function HeaderNextSamples() {
     return (
         <ThemeProvider>

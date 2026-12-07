@@ -21,8 +21,6 @@ type AppStoreButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
     size?: (typeof appStoreSizeNames)[number];
 };
 
-// The official store badges, as Untitled draws them. They are links with fixed artwork, so both
-// bases share this file. Pass `href` to the store page.
 function AppStoreButton({ store, size = "md", ...props }: AppStoreButtonProps) {
     const Badge = badges[store];
     return <Badge data-slot="app-store-button" data-store={store} size={size} {...props} />;

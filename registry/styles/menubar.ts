@@ -1,9 +1,3 @@
-// Menubar's look, shared by the UI SDK and Base UI versions. Untitled UI has no menubar, so the bar is
-// its button group's frame (bg-primary, a 1px border-primary ring, shadow-xs, an 8px radius) holding
-// 32px triggers with the menu's Tight padding and radius, which fill with bg-primary_hover on hover
-// and while their menu is open. The menus are Dropdown Menu's, opening 4px below the bar and lined up
-// with its edge.
-
 export const menubarClassName =
     "flex h-10 w-fit items-center gap-0.5 rounded-lg bg-foreground/6 p-1";
 

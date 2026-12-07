@@ -1,8 +1,3 @@
-// Writes a shadcn registry for each base into .registry-build/, from the components on disk, the
-// catalog and src/styles.css. `shadcn build` then turns each into public/r/*.json (UI SDK) and
-// public/r/base/*.json (Base UI). Reruns start from an empty .registry-build/ and public/r/.
-// REGISTRY_SITE_URL overrides the site in registry dependency URLs, for testing against localhost.
-
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import type { CatalogEntry } from "../registry/catalog/schema";
@@ -28,8 +23,6 @@ type CssNode =
     | { kind: "statement"; text: string }
     | { kind: "block"; prelude: string; children: CssNode[] };
 
-// Reads CSS into declarations, statements and nested blocks. Enough for src/styles.css, which
-// holds no braces or semicolons inside strings.
 function parseCss(source: string) {
     const text = source.replace(/\/\*[\s\S]*?\*\//g, "");
     let position = 0;
@@ -66,8 +59,6 @@ function parseCss(source: string) {
     return parseNodes();
 }
 
-// shadcn's `css` shape: declarations as strings, at-rules without a body as empty objects,
-// blocks as nested objects. Blocks with the same prelude merge, as they do in CSS.
 function convertCssNodesToTree(nodes: CssNode[], tree: CssTree = {}) {
     for (const node of nodes) {
         if (node.kind === "declaration") tree[node.property] = node.value;
@@ -83,11 +74,7 @@ function convertCssNodesToTree(nodes: CssNode[], tree: CssTree = {}) {
     return tree;
 }
 
-// Gantry's look as one item: fonts, tokens, keyframes and base styles from src/styles.css.
 function buildThemeItem(baseName: string) {
-    // shadcn replaces a token already in the user's @theme only when the theme item itself is
-    // added, never as a dependency. Gantry uses Tailwind's default radius scale, so it is spelled
-    // out here to replace shadcn's, which makes rounded-lg 10px instead of 8px.
     const themeVariables: Record<string, string> = {
         "radius-xs": "0.125rem",
         "radius-sm": "0.25rem",
@@ -98,8 +85,6 @@ function buildThemeItem(baseName: string) {
         "radius-3xl": "1.5rem",
         "radius-4xl": "2rem",
     };
-    // UI SDK's layer has to come before Tailwind's. shadcn adds imports after the existing ones,
-    // but writes an empty `@layer` statement at the top of the file, which fixes the order.
     const css: CssTree = baseName === "ui-sdk" ? { "@layer ui-sdk": {} } : {};
     const dependencies = new Set<string>();
 
@@ -114,8 +99,6 @@ function buildThemeItem(baseName: string) {
         }
         if (node.kind !== "block") throw new Error(`Unexpected top-level CSS: ${node.property}`);
 
-        // Everything outside @theme goes in `css`, whose declarations replace the user's own,
-        // so :root and .dark colours take over even when the theme comes in as a dependency.
         if (node.prelude !== "@theme inline") {
             convertCssNodesToTree([node], css);
             continue;
@@ -159,8 +142,6 @@ function resolveSourceFile(pathWithoutExtension: string) {
     return sourcePath;
 }
 
-// Follows a component's imports through registry/styles and rewrites them to where shadcn
-// installs each file: components in @/components/ui, styles modules in @/lib/gantry.
 function buildComponentItem(baseName: string, componentName: string, registryUrl: string) {
     const componentsDirectory = resolve(`registry/bases/${baseName}/ui`);
     const catalogEntry = Object.values(

@@ -41,7 +41,6 @@ function ButtonGroupDemoPreview({
     const buttonSize = isPill ? "xs" : "default";
 
     if (isPill) {
-        // Duet idea 1: small related controls share one filled pill.
         return (
             <ButtonGroup variant="pill" orientation={orientation} aria-label="Composer">
                 {content === "icons" ? (

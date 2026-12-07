@@ -22,7 +22,6 @@ const TabsContext = createContext<{ variant: TabsVariant; size: TabsSize }>({
     size: "default",
 });
 
-// Untitled's tabs select on Enter or Space, so the arrow keys only move focus.
 function Tabs({
     className,
     orientation = "horizontal",

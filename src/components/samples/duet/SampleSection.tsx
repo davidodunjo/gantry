@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 type SampleSectionProps = { title: string; bet: string; children: ReactNode };
 
-// One idea on the duet samples page: its name, what it bets on, then the sample on a soft stage.
 function SampleSection({ title, bet, children }: SampleSectionProps) {
     return (
         <section className="flex flex-col gap-3">

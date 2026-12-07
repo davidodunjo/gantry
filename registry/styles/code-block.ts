@@ -1,8 +1,3 @@
-// Code Block's look. Untitled UI has no code block, so it takes its card surface (12px radius,
-// border-secondary ring) filled `bg-secondary`, an optional header with the file name and the
-// language on a hairline, and Shiki's github-light / github-dark themes (the `.code-block` rules
-// in styles.css) at 13/24 JetBrains Mono. Line numbers are neutral-400 (`text-icon`). The copy
-// button is a ghost icon-xs in the corner, in the header when there is one.
 export const codeBlockClassName =
     "relative flex min-w-0 flex-col overflow-hidden rounded-xl bg-secondary ring-1 ring-border ring-inset";
 

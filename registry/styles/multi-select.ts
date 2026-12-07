@@ -1,9 +1,3 @@
-// Multi Select's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's
-// MultiSelect: Select's field showing "3 selected" in medium text-primary (with optional
-// supporting text) or the placeholder, opening Select's list as wide as the field, topped by a
-// search row with a bottom border and an fg-quaternary search icon, and closed by a footer with a
-// top border holding Reset and Select all. Selected rows carry Select's check on the right. Spacing
-// is Tight: 32px rows, a 36px search row and an 8px footer where Untitled has 12px.
 import { popupMotionClassName, popupSurfaceClassName } from "@registry/styles/popover";
 import type { SelectSize } from "@registry/styles/select";
 
@@ -73,11 +67,8 @@ export type MultiSelectProps = {
     onValueChange?: (value: string[]) => void;
     placeholder?: string;
     searchPlaceholder?: string;
-    // Muted text after the count, such as "of 12 people".
     supportingText?: string;
-    // How the count reads, "3 selected" by default.
     formatCount?: (count: number) => string;
-    // The Reset and Select all footer.
     showFooter?: boolean;
     size?: SelectSize;
     disabled?: boolean;

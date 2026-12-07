@@ -1,4 +1,3 @@
-// The sidebar list every sample shares, so only the page layout differs between them.
 const sampleSections = [
     { title: "Get started", items: ["Introduction", "Installation", "Theming"] },
     { title: "Components", items: ["Button", "Card", "Dialog", "Select"] },

@@ -9,8 +9,6 @@ import {
 
 type ButtonGroupProps = ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>;
 
-// Button Group only lays its children out, so the UI SDK and Base UI versions are the same markup.
-// Its children are Buttons from the same base (outline or secondary for `default`, ghost for `pill`).
 function ButtonGroup({
     className,
     variant = "default",

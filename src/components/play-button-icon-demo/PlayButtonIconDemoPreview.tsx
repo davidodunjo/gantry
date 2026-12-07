@@ -9,7 +9,6 @@ type PlayButtonIconDemoPreviewProps = {
     onToggle: () => void;
 };
 
-// The icon is only a picture, so the demo puts it in a real button that carries the name and `group`.
 function PlayButtonIconDemoPreview({ base, isPlaying, onToggle }: PlayButtonIconDemoPreviewProps) {
     const PlayButtonIcon = base === "base" ? BasePlayButtonIcon : UiSdkPlayButtonIcon;
     return (

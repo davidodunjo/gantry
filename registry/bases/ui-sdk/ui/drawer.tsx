@@ -20,12 +20,10 @@ import {
 import { type ComponentProps, createContext, type ReactNode, useContext } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 type SwipeDirection = "up" | "down" | "left" | "right";
 
-// shadcn names the edge by the swipe that closes the drawer; UI SDK names the edge itself.
 const sideBySwipeDirection = { down: "bottom", up: "top", left: "left", right: "right" } as const;
 
 const DrawerContext = createContext<{ showSwipeHandle: boolean }>({ showSwipeHandle: false });
@@ -53,7 +51,6 @@ function DrawerTrigger(props: ComponentProps<typeof DrawerTriggerPrimitive>) {
     return <DrawerTriggerPrimitive {...props} />;
 }
 
-// UI SDK puts the drawer above the page itself, so the portal only passes its children through.
 function DrawerPortal({ children }: { children?: ReactNode }) {
     return children;
 }
@@ -62,12 +59,10 @@ function DrawerClose(props: ComponentProps<typeof DrawerClosePrimitive>) {
     return <DrawerClosePrimitive {...props} />;
 }
 
-// UI SDK manages the backdrop's opacity as the drawer moves; Gantry gives it the colour.
 function DrawerOverlay({ className, ...props }: Styled<ComponentProps<typeof DrawerBackdrop>>) {
     return <DrawerBackdrop className={cn(drawerOverlayClassName, className)} {...props} />;
 }
 
-// Decorative: UI SDK drags from anywhere on the sheet. Its own DrawerHandle is a button for snap points.
 function DrawerSwipeHandle({ className, ...props }: ComponentProps<"div">) {
     return (
         <div

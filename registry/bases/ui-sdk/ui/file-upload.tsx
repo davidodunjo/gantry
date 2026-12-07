@@ -8,7 +8,6 @@ export { formatFileSize } from "@registry/styles/file-upload";
 export type { FileUploadDropZoneProps, FileUploadItemProps } from "@registry/styles/file-upload";
 export { FileUpload, FileUploadDropZone, FileUploadList } from "@registry/styles/file-upload-parts";
 
-// One file in the list. Its quiet delete button wears this base's Tooltip.
 function FileUploadItem({ onDelete, ...props }: FileUploadItemProps) {
     return (
         <FileUploadItemView

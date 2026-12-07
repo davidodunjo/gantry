@@ -2,7 +2,6 @@ import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card
 import { hoverCardContentClassName } from "@registry/styles/hover-card";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 function HoverCard(props: PreviewCardPrimitive.Root.Props) {

@@ -12,7 +12,6 @@ import {
 
 type EmptyProps = ComponentProps<"div"> & VariantProps<typeof emptyVariants>;
 
-// Empty has no behaviour to swap, so both bases share this markup.
 function Empty({ className, size = "default", ...props }: EmptyProps) {
     return (
         <div

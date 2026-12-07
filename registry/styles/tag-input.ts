@@ -1,8 +1,3 @@
-// Tag Input's look, shared by both bases. Copied from Untitled UI's InputTags: Input's field (ring
-// that turns into a 2px brand ring while focus is inside, red while invalid) holding Tag chips
-// with remove buttons and a borderless text input that takes the rest of the row. The field pulls
-// its start padding in once it holds tags, as Untitled's does. Small fields hold `default` tags,
-// medium and large fields hold `md` tags.
 import { fieldSurfaceClassName, type InputSize } from "@registry/styles/input";
 import type { TagSize } from "@registry/styles/tag";
 
@@ -29,7 +24,6 @@ export function tagInputClassName(size: TagInputSize) {
 export const tagInputControlClassName =
     "min-w-[20%] flex-[1_0_0] appearance-none bg-transparent text-ellipsis text-foreground outline-hidden placeholder:text-icon-hover disabled:cursor-not-allowed";
 
-// A focused tag shows Untitled's inset 2px focus ring.
 export const tagInputTagClassName =
     "has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring";
 
@@ -39,10 +33,8 @@ export type TagInputProps = {
     onValueChange?: (value: string[]) => void;
     placeholder?: string;
     size?: TagInputSize;
-    // The most tags it holds.
     maxTags?: number;
     allowDuplicates?: boolean;
-    // Returns false to refuse a tag, such as an invalid email address.
     validate?: (tag: string) => boolean;
     disabled?: boolean;
     name?: string;

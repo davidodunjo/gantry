@@ -25,7 +25,6 @@ type ToastItem = {
 
 const duration = 6000;
 const gap = 8;
-// Collapsed, each older toast peeks this far above the one in front and shrinks a little.
 const peek = 10;
 const visibleBehind = 3;
 const messages = [
@@ -64,7 +63,6 @@ function ToastStackSample() {
         return () => document.removeEventListener("visibilitychange", update);
     }, []);
 
-    // One clock for every toast. It stops while paused, so each toast keeps the time it had left.
     useEffect(() => {
         if (pauseReason || toasts.length === 0) return;
         const step = 100;
@@ -84,7 +82,6 @@ function ToastStackSample() {
         return () => window.clearInterval(timer);
     }, [pauseReason, toasts.length]);
 
-    // Leaving toasts fade for 200ms, then go.
     useEffect(() => {
         if (!toasts.some((toast) => toast.isLeaving)) return;
         const timer = window.setTimeout(
@@ -94,7 +91,6 @@ function ToastStackSample() {
         return () => window.clearTimeout(timer);
     }, [toasts]);
 
-    // Each toast's natural height, kept current, so the stack can lay them out and size itself.
     function observe(id: number, element: HTMLDivElement | null) {
         if (!element) return;
         observerRef.current ??= new ResizeObserver((records) => {
@@ -108,7 +104,6 @@ function ToastStackSample() {
             });
         });
         element.dataset.toastId = String(id);
-        // Measured now too: the observer only reports once the page paints.
         const height = element.offsetHeight;
         setHeights((current) => (current[id] === height ? current : { ...current, [id]: height }));
         observerRef.current.observe(element);
@@ -130,10 +125,8 @@ function ToastStackSample() {
         );
     }
 
-    // A leaving toast keeps its slot while it fades, so nothing jumps until it is gone.
     const slotHeights = toasts.map((toast) => heights[toast.id] ?? 0);
     const frontHeight = slotHeights[0] ?? 0;
-    // How far each live toast sits above the bottom when fanned out.
     const fannedOffsets = slotHeights.map((_, index) =>
         slotHeights.slice(0, index).reduce((sum, height) => sum + height + gap, 0),
     );

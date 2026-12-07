@@ -1,8 +1,3 @@
-// Native Select's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's
-// NativeSelect: the same field as Select (bg-primary, shadow-xs, a 1px border-primary ring that
-// becomes a 2px brand ring on keyboard focus, an 8px radius, medium text-primary) around the
-// browser's own select, with an fg-quaternary chevron on the right. Untitled leaves no room for the
-// chevron on the right, so Gantry pads the text clear of it.
 import type { SelectSize } from "@registry/styles/select";
 
 export const nativeSelectWrapperClassName =
@@ -28,5 +23,4 @@ export function nativeSelectIconClassName(size: SelectSize) {
     return `pointer-events-none absolute text-icon select-none ${iconSizeClassNames[size]}`;
 }
 
-// Option lists are drawn by the browser, so they take the system's colours.
 export const nativeSelectOptionClassName = "bg-[Canvas] text-[CanvasText]";

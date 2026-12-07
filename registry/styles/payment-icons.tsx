@@ -1,5 +1,3 @@
-// Card brand marks for Payment Input, copied from Untitled UI's payment icons (34x24, white cards
-// with a 0.75px border-secondary edge). The brand colours are the artwork, so raw colours stay.
 /* oxlint-disable shadcn/no-raw-colors */
 import type { SVGProps } from "react";
 export function VisaIcon(props: SVGProps<SVGSVGElement>) {

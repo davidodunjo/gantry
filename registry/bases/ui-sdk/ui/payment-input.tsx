@@ -10,7 +10,6 @@ import {
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-// A card number field: groups the digits in fours and shows the card's brand as it is recognised.
 function PaymentInput({
     value,
     defaultValue = "",

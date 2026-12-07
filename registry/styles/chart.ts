@@ -1,9 +1,3 @@
-// Chart's look, shared by both bases. Copied from Untitled UI's charts helpers: a legend of 8px
-// dots with 14px muted labels, a tooltip in the dark `bg-primary-solid` chip (8px radius, shadow-lg,
-// 12px white title over text-tooltip-supporting-text lines), and 12px muted axis labels with
-// hairlines in border-secondary. Colours come from the series config as `--color-<key>`, the shadcn
-// convention, so a series is `fill="var(--color-desktop)"`. Without a colour a series takes the next
-// of Gantry's monochrome steps. recharts does the plotting.
 export const chartSeriesColors = [
     "var(--primary)",
     "var(--icon-hover)",
@@ -37,17 +31,13 @@ export type ChartConfig = Record<
     string,
     {
         label?: string;
-        // Any CSS colour; defaults to the next of chartSeriesColors.
         color?: string;
     }
 >;
 
-// What recharts passes a legend or tooltip: one entry per series at the hovered point.
 export type ChartPayloadItem = {
-    // recharts also allows an accessor function; the name is used then.
     dataKey?: string | number | ((entry: never) => unknown);
     name?: string | number;
-    // A range series gives two values.
     value?: string | number | readonly (string | number)[];
     color?: string;
 };

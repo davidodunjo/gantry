@@ -60,7 +60,6 @@ type FieldProps = Styled<ComponentProps<typeof FieldPrimitive>> & {
     orientation?: "vertical" | "horizontal" | "responsive";
 };
 
-// UI SDK's Field links its label, description, error and control, so no ids are needed.
 function Field({ className, orientation = "vertical", ...props }: FieldProps) {
     return (
         <FieldPrimitive
@@ -138,7 +137,6 @@ type FieldErrorProps = Styled<ComponentProps<typeof FieldErrorPrimitive>> & {
     errors?: Array<{ message?: string } | undefined>;
 };
 
-// Shows `children` or the messages in `errors`, or the browser's own message for the control.
 function FieldError({ className, children, errors, ...props }: FieldErrorProps) {
     const content = useMemo(() => {
         if (children) return children;

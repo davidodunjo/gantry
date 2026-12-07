@@ -7,8 +7,6 @@ type CodeBlockProps = {
     className?: string;
 };
 
-// A full source file with line numbers, syntax colours for light and dark, and a copy button.
-// Shiki loads in the browser; until it has, the same lines render uncoloured so nothing shifts.
 function CodeBlock({ code, className }: CodeBlockProps) {
     const [highlighted, setHighlighted] = useState<{ code: string; html: string } | null>(null);
     const html = highlighted?.code === code ? highlighted.html : null;

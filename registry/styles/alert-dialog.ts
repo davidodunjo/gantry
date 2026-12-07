@@ -1,9 +1,3 @@
-// Alert Dialog's look, shared by the UI SDK and Base UI versions. It is Dialog's surface (Untitled UI's
-// stacked modals) without the close button, plus Untitled's "modern" featured icon as the media: a 40px
-// square with an 8px radius, bg-primary, a 1px border-primary ring and the skeuomorphic shadow, its 20px
-// icon in fg-secondary, 16px above the title. Everything else follows Dialog, Tight density included.
-// Untitled's destructive modal colours the icon and the action red; Gantry does the same with
-// `destructive`.
 export {
     dialogContentClassName as alertDialogContentClassName,
     dialogDescriptionClassName as alertDialogDescriptionClassName,
@@ -12,7 +6,6 @@ export {
     dialogTitleClassName as alertDialogTitleClassName,
 } from "@registry/styles/dialog";
 
-// No close button, so the header runs the full width.
 export const alertDialogHeaderClassName = "flex flex-col gap-0.5";
 
 export const alertDialogMediaClassName =

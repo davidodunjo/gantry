@@ -11,7 +11,6 @@ const models = [
 
 const selectedModel = "sonnet";
 
-// The chosen row is raised rather than tinted, and its check takes the shortcut's place.
 function RaisedSelectionSample() {
     return (
         <SampleSection

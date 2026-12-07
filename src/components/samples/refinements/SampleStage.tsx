@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 type SampleStageProps = { controls?: ReactNode; status?: ReactNode; children: ReactNode };
 
-// Inside a SampleSection: the switches on top, the sample, then a line saying what just happened.
 function SampleStage({ controls, status, children }: SampleStageProps) {
     return (
         <div className="flex w-full flex-col items-center gap-5">

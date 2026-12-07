@@ -1,7 +1,4 @@
 /* oxlint-disable shadcn/no-raw-colors -- A payment card is artwork: fixed white, black and gradient colours that must not follow the theme. */
-// Credit Card's looks, copied from Untitled UI's shared-assets credit card. Untitled's brand ramp is
-// neutral here (brand-900/700 are neutral-900/700, brand-100 is neutral-100). Each look gives the face
-// plus the colours of the company name, the footer text, the contactless icon and the logo chip.
 export const creditCardVariantNames = [
     "brand-dark",
     "brand-light",
@@ -29,7 +26,6 @@ export const creditCardVerticalStripVariants = [
     "gradient-strip-vertical",
     "salmon-strip-vertical",
 ] as const;
-// These faces are light, so they carry the colour Mastercard logo.
 export const creditCardColorLogoVariants = [
     "brand-dark",
     "brand-light",
@@ -38,7 +34,6 @@ export const creditCardColorLogoVariants = [
 ] as const;
 
 export const creditCardStyles = {
-    // Normal
     transparent: {
         root: "bg-black/10 bg-linear-to-br from-white/30 to-transparent backdrop-blur-[6px] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
         company: "text-white",
@@ -82,7 +77,6 @@ export const creditCardStyles = {
         cardTypeRoot: "bg-white",
     },
 
-    // Strip
     "transparent-strip": {
         root: "bg-linear-to-br from-white/30 to-transparent backdrop-blur-[6px] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
         company: "text-white",
@@ -112,7 +106,6 @@ export const creditCardStyles = {
         cardTypeRoot: "bg-white/10",
     },
 
-    // Vertical strip
     "gray-strip-vertical": {
         root: "bg-linear-to-br from-white/30 to-transparent before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:mask-linear-135 before:mask-linear-to-white/20 before:ring-1 before:ring-white/30 before:ring-inset",
         company: "text-white",

@@ -5,12 +5,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Every value below comes from Untitled UI's theme. Gantry keeps shadcn's token names
- * and fills them with Untitled's semantic colours, in a monochrome palette: where Untitled
- * uses its purple brand, Gantry uses its neutral text-primary instead.
- * Radius uses Tailwind's default scale, as Untitled does.
- */
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: "Inter Tight Variable", sans-serif;
@@ -31,7 +25,6 @@
         0px 0px 0px 1px rgba(0, 0, 0, 0.18) inset, 0px -2px 0px 0px rgba(0, 0, 0, 0.05) inset;
     --shadow-xs-skeuomorphic: var(--shadow-skeuomorphic), var(--shadow-xs);
 
-    /* A light sweep across text, for "working" labels. */
     --animate-text-shimmer: text-shimmer 2s linear infinite;
 
     @keyframes text-shimmer {
@@ -43,7 +36,6 @@
         }
     }
 
-    /* Progress with no known value: a short bar sweeping across the track. */
     --animate-progress-sweep: progress-sweep 1.4s ease-in-out infinite;
 
     @keyframes progress-sweep {
@@ -55,7 +47,6 @@
         }
     }
 
-    /* Input OTP's caret, Untitled's caret-blink: solid, then gone for the back half. */
     --animate-caret-blink: caret-blink 1.25s ease-out infinite;
 
     @keyframes caret-blink {
@@ -70,7 +61,6 @@
         }
     }
 
-    /* Streamed text arrives softly instead of popping in. */
     --animate-fade-in: fade-in 400ms ease-out both;
 
     @keyframes fade-in {
@@ -112,38 +102,35 @@
 
 :root {
     color-scheme: light;
-    --background: oklch(100% 0 0); /* bg-primary: white */
-    --foreground: oklch(20.5% 0 0); /* text-primary: neutral-900 */
-    --card: oklch(100% 0 0); /* bg-primary, as Untitled's cards use: white */
+    --background: oklch(100% 0 0);
+    --foreground: oklch(20.5% 0 0);
+    --card: oklch(100% 0 0);
     --card-foreground: var(--foreground);
     --popover: oklch(100% 0 0);
     --popover-foreground: var(--foreground);
-    --primary: oklch(20.5% 0 0); /* the solid button: neutral-900 */
-    --primary-hover: oklch(26.9% 0 0); /* neutral-800 */
+    --primary: oklch(20.5% 0 0);
+    --primary-hover: oklch(26.9% 0 0);
     --primary-foreground: oklch(100% 0 0);
-    --secondary: oklch(98.5% 0 0); /* bg-secondary: neutral-50 */
-    --secondary-foreground: oklch(37.1% 0 0); /* text-secondary: neutral-700 */
-    --tertiary: oklch(97% 0 0); /* bg-tertiary: neutral-100 */
-    --muted: oklch(98.5% 0 0); /* bg-secondary: neutral-50 */
-    --muted-foreground: oklch(43.9% 0 0); /* text-tertiary: neutral-600 */
-    --accent: oklch(98.5% 0 0); /* bg-primary_hover: neutral-50 */
-    --accent-foreground: oklch(26.9% 0 0); /* text-secondary_hover: neutral-800 */
-    --destructive: oklch(57.7% 0.245 27.325); /* bg-error-solid: red-600 */
-    --destructive-hover: oklch(50.5% 0.213 27.518); /* red-700 */
-    --warning: oklch(
-        76.9% 0.188 70.08
-    ); /* amber-500, only for a real warning such as usage past 75% */
-    --border: oklch(92.2% 0 0); /* border-secondary: neutral-200 */
-    --input: oklch(87% 0 0); /* border-primary: neutral-300 */
-    --ring: oklch(55.6% 0 0); /* focus ring: neutral-500, 4.7:1 on white */
-    --icon: oklch(70.8% 0 0); /* fg-quaternary: neutral-400 */
-    --icon-hover: oklch(55.6% 0 0); /* fg-quaternary_hover: neutral-500 */
+    --secondary: oklch(98.5% 0 0);
+    --secondary-foreground: oklch(37.1% 0 0);
+    --tertiary: oklch(97% 0 0);
+    --muted: oklch(98.5% 0 0);
+    --muted-foreground: oklch(43.9% 0 0);
+    --accent: oklch(98.5% 0 0);
+    --accent-foreground: oklch(26.9% 0 0);
+    --destructive: oklch(57.7% 0.245 27.325);
+    --destructive-hover: oklch(50.5% 0.213 27.518);
+    --warning: oklch(76.9% 0.188 70.08);
+    --border: oklch(92.2% 0 0);
+    --input: oklch(87% 0 0);
+    --ring: oklch(55.6% 0 0);
+    --icon: oklch(70.8% 0 0);
+    --icon-hover: oklch(55.6% 0 0);
     --thumb: oklch(100% 0 0);
-    --overlay: oklch(14.5% 0 0); /* bg-overlay: neutral-950, shown at 70% */
-    --tooltip: oklch(14.5% 0 0); /* bg-primary-solid: neutral-950 */
-    --tooltip-foreground: oklch(100% 0 0); /* white */
-    --tooltip-muted-foreground: oklch(87% 0 0); /* tooltip-supporting-text: neutral-300 */
-    /* The slim scrollbar, mixed from the theme so dark mode follows on its own. */
+    --overlay: oklch(14.5% 0 0);
+    --tooltip: oklch(14.5% 0 0);
+    --tooltip-foreground: oklch(100% 0 0);
+    --tooltip-muted-foreground: oklch(87% 0 0);
     --scrollbar-track: color-mix(in srgb, var(--foreground) 12%, var(--background));
     --scrollbar-thumb: color-mix(in srgb, var(--foreground) 38%, var(--background));
     --scrollbar-thumb-hover: color-mix(in srgb, var(--foreground) 52%, var(--background));
@@ -151,30 +138,30 @@
 
 .dark {
     color-scheme: dark;
-    --background: oklch(14.5% 0 0); /* bg-primary: neutral-950 */
-    --foreground: oklch(98.5% 0 0); /* text-primary: neutral-50 */
-    --card: oklch(14.5% 0 0); /* bg-primary, as Untitled's cards use: neutral-950 */
+    --background: oklch(14.5% 0 0);
+    --foreground: oklch(98.5% 0 0);
+    --card: oklch(14.5% 0 0);
     --popover: oklch(14.5% 0 0);
-    --primary: oklch(98.5% 0 0); /* neutral-50 */
-    --primary-hover: oklch(92.2% 0 0); /* neutral-200 */
+    --primary: oklch(98.5% 0 0);
+    --primary-hover: oklch(92.2% 0 0);
     --primary-foreground: oklch(14.5% 0 0);
-    --secondary: oklch(20.5% 0 0); /* bg-secondary: neutral-900 */
-    --secondary-foreground: oklch(87% 0 0); /* text-secondary: neutral-300 */
-    --tertiary: oklch(26.9% 0 0); /* bg-tertiary: neutral-800 */
+    --secondary: oklch(20.5% 0 0);
+    --secondary-foreground: oklch(87% 0 0);
+    --tertiary: oklch(26.9% 0 0);
     --muted: oklch(20.5% 0 0);
-    --muted-foreground: oklch(70.8% 0 0); /* text-tertiary: neutral-400 */
-    --accent: oklch(20.5% 0 0); /* bg-primary_hover: neutral-900 */
-    --accent-foreground: oklch(92.2% 0 0); /* text-secondary_hover: neutral-200 */
-    --destructive: oklch(57.7% 0.245 27.325); /* red-600 */
-    --destructive-hover: oklch(63.7% 0.237 25.331); /* red-500 */
-    --border: oklch(26.9% 0 0); /* border-secondary: neutral-800 */
-    --input: oklch(37.1% 0 0); /* border-primary: neutral-700 */
-    --ring: oklch(70.8% 0 0); /* neutral-400 */
-    --icon: oklch(43.9% 0 0); /* fg-quaternary: neutral-600 */
-    --icon-hover: oklch(55.6% 0 0); /* neutral-500 */
-    --thumb: oklch(26.9% 0 0); /* bg-tertiary: neutral-800 */
-    --overlay: oklch(26.9% 0 0); /* bg-overlay: neutral-800 */
-    --tooltip: oklch(20.5% 0 0); /* bg-primary-solid: bg-secondary, neutral-900 */
+    --muted-foreground: oklch(70.8% 0 0);
+    --accent: oklch(20.5% 0 0);
+    --accent-foreground: oklch(92.2% 0 0);
+    --destructive: oklch(57.7% 0.245 27.325);
+    --destructive-hover: oklch(63.7% 0.237 25.331);
+    --border: oklch(26.9% 0 0);
+    --input: oklch(37.1% 0 0);
+    --ring: oklch(70.8% 0 0);
+    --icon: oklch(43.9% 0 0);
+    --icon-hover: oklch(55.6% 0 0);
+    --thumb: oklch(26.9% 0 0);
+    --overlay: oklch(26.9% 0 0);
+    --tooltip: oklch(20.5% 0 0);
 }
 
 @layer base {
@@ -192,7 +179,6 @@
         @apply min-h-dvh bg-background text-foreground;
     }
 
-    /* Selected text is grey like the rest of Gantry, never the browser's blue. */
     ::selection {
         background: color-mix(in srgb, var(--foreground) 18%, var(--background));
         color: var(--foreground);
@@ -203,13 +189,6 @@
         cursor: pointer;
     }
 
-    /*
-     * One slim scrollbar everywhere, in both axes: a 6px rounded bar, no arrow buttons, invisible
-     * until the pointer is over the scrolling area or keyboard focus is inside it, as in
-     * davidodunjo/duet. A click leaves focus behind without a ring, so it does not count.
-     * The bar sits inset: a 3px transparent border keeps it off the edge, and a 4px track margin
-     * keeps it off the ends, so inside a popup it lines up with the popup's own 4px padding.
-     */
     ::-webkit-scrollbar {
         width: 12px;
         height: 12px;
@@ -247,11 +226,6 @@
         background-color: var(--scrollbar-thumb-hover);
     }
 
-    /*
-     * Lists that pair with scroll arrows (Select, Combobox) hide the native scrollbar entirely:
-     * the arrows do the scrolling. A styled native bar can't stay hidden, because Chrome repaints
-     * it whenever hover or focus changes, so it flashed in when an option was clicked.
-     */
     .scrollbar-hidden {
         scrollbar-width: none;
     }
@@ -260,7 +234,6 @@
         display: none;
     }
 
-    /* Firefox has no scrollbar pseudo-elements, so it gets the thin native bar in the same colours. */
     @supports not selector(::-webkit-scrollbar) {
         * {
             scrollbar-width: thin;
@@ -269,7 +242,6 @@
     }
 }
 
-/* Code blocks: Shiki writes both themes as variables, the page picks one. Lines are numbered with a counter. */
 @layer components {
     .code-block pre {
         @apply overflow-x-auto py-4 font-mono text-[13px] leading-6;
@@ -295,7 +267,6 @@
         color: var(--shiki-dark, var(--secondary-foreground));
     }
 
-    /* Code Block can hide the numbers: the text then keeps the left padding the number column had. */
     .code-block[data-numbers="false"] .line {
         @apply ps-4;
     }
@@ -311,7 +282,6 @@
     }
 }
 
-/* Textarea's resize handle: Untitled's two strokes, neutral-300 on light and neutral-700 on dark. */
 @layer base {
     [data-slot="textarea"]::-webkit-resizer {
         background: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 2L2 10' stroke='%23D5D7DA' stroke-linecap='round'/%3E%3Cpath d='M11 7L7 11' stroke='%23D5D7DA' stroke-linecap='round'/%3E%3C/svg%3E")

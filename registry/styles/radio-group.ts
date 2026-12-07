@@ -1,6 +1,3 @@
-// Radio Group's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's
-// RadioButton: the checkbox's box as a circle (16px, 20px at md) with a 6px (8px) white dot inside
-// a solid fill when selected. Untitled stacks options 16px apart; Tight makes it 12px.
 import { type CheckboxSize, choiceControlClassName } from "@registry/styles/checkbox";
 
 export const radioGroupClassName = "grid w-full gap-3";

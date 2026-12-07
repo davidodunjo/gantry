@@ -15,7 +15,6 @@ type ToggleGroupProps = Omit<ToggleGroupPrimitive.Props, "className"> & {
     className?: string;
     variant?: ToggleVariant;
     size?: ToggleSize;
-    // The gap between items, in 4px steps. 0 joins them into one bar.
     spacing?: number;
 };
 

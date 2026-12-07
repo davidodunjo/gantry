@@ -10,7 +10,6 @@ const chunks = [
     "generate it and drive it.",
 ] as const;
 
-// Streamed text arrives chunk by chunk, each one fading in instead of popping.
 function StreamingTextSample() {
     const [visibleChunkCount, setVisibleChunkCount] = useState(0);
     const isDone = visibleChunkCount >= chunks.length;

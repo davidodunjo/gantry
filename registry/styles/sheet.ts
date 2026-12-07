@@ -1,12 +1,3 @@
-// Sheet's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's slideout menus:
-// a 70% overlay with no blur that fades in over 300ms and out over 500ms, a 400px panel on bg-primary
-// with a 1px border-secondary_alt ring and shadow-xl that slides in from its edge over 300ms and out
-// over 500ms, leaving at least 24px of page (40px from md) on the other side, with Untitled's top-bordered
-// footer and 36px close button 12px from the corner. Spacing is Gantry's Tight density, as in Dialog:
-// 16px padding, 12px between sections, a 16px title, and footer buttons at their natural width on the
-// right, stacked on phones with the main action on top. Untitled only slides from the right; the
-// other sides mirror it.
-
 export const sheetOverlayClassName =
     "fixed inset-0 isolate z-50 bg-overlay/70 transition-opacity duration-300 ease-linear data-ending-style:opacity-0 data-ending-style:duration-500 data-starting-style:opacity-0";
 

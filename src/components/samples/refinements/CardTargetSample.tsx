@@ -16,9 +16,6 @@ import SampleStage from "@/components/samples/refinements/SampleStage";
 import SampleSwitch from "@/components/samples/refinements/SampleSwitch";
 import { cn } from "@/lib/utils";
 
-// The title's link stretches over the whole card with ::after, so the card is one target with one
-// tab stop and one focus ring, drawn on the card itself. Inner buttons sit above the stretched
-// link, so they still take their own clicks.
 function CardTargetSample() {
     const [isWholeCard, setIsWholeCard] = useState(true);
     const [isStarred, setIsStarred] = useState(false);

@@ -10,7 +10,6 @@ import {
 
 type AlertProps = ComponentProps<"div"> & VariantProps<typeof alertVariants>;
 
-// Alert has no behaviour to swap, so both bases share this markup.
 function Alert({ className, variant = "default", ...props }: AlertProps) {
     return (
         <div
@@ -39,7 +38,6 @@ function AlertDescription({ className, ...props }: ComponentProps<"div">) {
     );
 }
 
-// A quiet action in the top right corner, such as a close button.
 function AlertAction({ className, ...props }: ComponentProps<"div">) {
     return (
         <div data-slot="alert-action" className={cn(alertActionClassName, className)} {...props} />

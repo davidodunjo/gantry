@@ -13,8 +13,6 @@ import type { TagSelectProps } from "@registry/styles/tag-select";
 import { TagSelectAvatar } from "@registry/styles/tag-select-parts";
 import { cn } from "@/lib/utils";
 
-// A multiple Combobox whose field holds the chosen items as tags. Rows already chosen stay in the
-// list with their check; Backspace in the empty field removes the last tag.
 function TagSelect({
     items,
     value,

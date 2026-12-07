@@ -38,7 +38,6 @@ const TagGroupContext = createContext<TagGroupContextValue>({
     toggle: () => {},
 });
 
-// Padding Untitled trims on the side that holds a checkbox, avatar, dot, count or remove button.
 const sidePadding: Record<TagSize, Record<string, string>> = {
     default: {
         checkbox: "ps-1.25",
@@ -71,8 +70,6 @@ type TagGroupProps = Omit<ComponentProps<"div">, "defaultValue" | "onChange"> & 
     onValueChange?: (value: string[]) => void;
 };
 
-// Tag Group lays tags out and, with `selectionMode`, holds which ones are selected. It has no
-// behaviour a primitive supplies, so the UI SDK and Base UI versions are the same markup.
 function TagGroup({
     className,
     size = "default",
@@ -95,7 +92,6 @@ function TagGroup({
                 : isSelected
                   ? []
                   : [tagValue];
-        // A single-selection group keeps one tag selected, like Untitled's.
         if (selectionMode === "single" && isSelected) return;
         setInnerValue(next);
         onValueChange?.(next);
@@ -114,13 +110,11 @@ function TagGroup({
 }
 
 type TagProps = Omit<ComponentProps<"div">, "onClick"> & {
-    // Identifies the tag in a selectable group.
     value?: string;
     count?: number;
     dot?: boolean;
     avatarSrc?: string;
     disabled?: boolean;
-    // Shows a remove button; it is called when pressed.
     onRemove?: () => void;
     removeLabel?: string;
     children?: ReactNode;

@@ -1,7 +1,3 @@
-// Resizable's look, shared by the UI SDK and Base UI versions. Untitled UI has no resizable
-// panels, so the handle is a 1px border-secondary rule (the Separator's line) with a 12px hit
-// area, that darkens on hover, while dragging and on keyboard focus. `withHandle` adds a small
-// raised grip. Panels are unstyled.
 export const resizableDirectionNames = ["horizontal", "vertical"] as const;
 
 export type ResizableDirection = (typeof resizableDirectionNames)[number];

@@ -1,8 +1,3 @@
-// Number Input's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's
-// InputNumber: Input's field and sizes with an outline in place of the ring (1px border-primary,
-// 2px brand while focus is inside, red while invalid), so the step buttons can fill on hover without
-// covering the edge. `vertical` stacks two 28px chevron buttons on the end edge with border-primary
-// dividers; `horizontal` puts ghost minus and plus buttons either side of a centred value.
 import type { InputSize } from "@registry/styles/input";
 
 export const numberInputSizeNames = ["default", "md", "lg"] as const;
@@ -37,7 +32,6 @@ export function numberInputStepperClassName(size: NumberInputSize) {
     return `flex flex-1 cursor-pointer items-center justify-center text-icon outline-hidden transition duration-100 ease-linear not-first:border-t not-first:border-input hover:bg-accent hover:text-icon-hover focus-visible:bg-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent ${size === "lg" ? "[&_svg]:size-3.5 [&_svg]:stroke-[2.57px]" : "[&_svg]:size-3 [&_svg]:stroke-3"}`;
 }
 
-// The horizontal buttons are squares as tall as the field with 20px icons, as Untitled's are.
 const sideButtonSizeClassNames: Record<NumberInputSize, string> = {
     default: "w-9",
     md: "w-10",
@@ -55,7 +49,6 @@ export type NumberInputProps = {
     min?: number;
     max?: number;
     step?: number;
-    // Intl.NumberFormat options, such as { style: "currency", currency: "USD" }.
     format?: Intl.NumberFormatOptions;
     locale?: string;
     disabled?: boolean;

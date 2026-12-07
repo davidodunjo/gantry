@@ -8,7 +8,6 @@ type SonnerDemoPreviewProps = { base: ComponentBase };
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// Sonner's API: `toast("...")` and its typed and promise forms, shown by one <Toaster />.
 function SonnerDemoPreview({ base }: SonnerDemoPreviewProps) {
     const { Toaster, toast } = base === "base" ? BaseSonner : UiSdkSonner;
     const Button = base === "base" ? BaseButton : UiSdkButton;

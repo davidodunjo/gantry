@@ -8,7 +8,6 @@ const relativeTimes = [
     "2 weeks ago",
 ] as const;
 
-// Time groups open with a centred muted label; hover times step up in sensible units.
 function TimeDividerSample() {
     return (
         <SampleSection

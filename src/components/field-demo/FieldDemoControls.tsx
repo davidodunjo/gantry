@@ -6,7 +6,6 @@ type FieldDemoControlsProps<Size extends string> = {
     demo: FieldDemo<Size>;
     sizes: readonly Size[];
     states?: readonly (typeof fieldDemoStates)[number][];
-    // Extra controls for the page, after Size and State.
     children?: ReactNode;
 };
 

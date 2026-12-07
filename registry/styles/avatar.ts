@@ -1,7 +1,3 @@
-// Avatar's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's Avatar:
-// a circle on bg-tertiary with a 0.5px black/16 contrast outline, initials in medium weight,
-// a 1px white/32 highlight on photos, and a status dot ringed in the page colour. Sizes follow
-// Untitled's xs to 2xl; `default` is Untitled's sm (32px).
 export const avatarSizeNames = ["xs", "default", "md", "lg", "xl", "2xl"] as const;
 
 export type AvatarSize = (typeof avatarSizeNames)[number];
@@ -14,7 +10,6 @@ export const avatarImageClassName = "size-full rounded-full object-cover";
 export const avatarFallbackClassName =
     "flex size-full items-center justify-center overflow-hidden rounded-full bg-tertiary font-medium text-icon-hover group-data-[size=2xl]/avatar:text-2xl group-data-[size=default]/avatar:text-sm group-data-[size=lg]/avatar:text-lg group-data-[size=md]/avatar:text-base group-data-[size=xl]/avatar:text-xl group-data-[size=xs]/avatar:text-xs [&_svg]:text-icon group-data-[size=2xl]/avatar:[&_svg]:size-8 group-data-[size=default]/avatar:[&_svg]:size-5 group-data-[size=lg]/avatar:[&_svg]:size-7 group-data-[size=md]/avatar:[&_svg]:size-6 group-data-[size=xl]/avatar:[&_svg]:size-8 group-data-[size=xs]/avatar:[&_svg]:size-4";
 
-// A status dot or small mark in the bottom-right corner, ringed in the page colour.
 export const avatarBadgeClassName =
     "absolute right-0 bottom-0 z-20 inline-flex items-center justify-center rounded-full ring-[1.5px] ring-background group-data-[size=2xl]/avatar:size-4 group-data-[size=default]/avatar:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=md]/avatar:size-2.5 group-data-[size=xl]/avatar:size-3.5 group-data-[size=xs]/avatar:size-1.5";
 
@@ -23,7 +18,6 @@ export const avatarStatusClassNames = {
     offline: "bg-neutral-300 dark:bg-neutral-600",
 } as const;
 
-// Overlapping avatars: each one gets a ring in the page colour so the overlap reads as a cut.
 export const avatarGroupClassName = "flex -space-x-2 *:ring-2 *:ring-background";
 
 export const avatarGroupCountClassName =

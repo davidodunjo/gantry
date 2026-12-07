@@ -1,7 +1,3 @@
-// File Input's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's InputFile:
-// a read-only Input showing the chosen file names (or a placeholder) with a secondary Button
-// ("Upload") attached to its end, joined by a 1px overlap. Clicking either opens the picker. Sizes
-// follow Input: default 36, md 40, lg 44.
 import { buttonVariants } from "@registry/styles/button";
 import { type InputSize, inputClassName, inputSizeNames } from "@registry/styles/input";
 
@@ -25,13 +21,10 @@ export const fileInputSpinnerClassName =
 export type FileInputProps = {
     size?: FileInputSize;
     placeholder?: string;
-    // The button's text.
     buttonText?: string;
-    // MIME types or extensions, as the native accept attribute takes them.
     accept?: string;
     multiple?: boolean;
     disabled?: boolean;
-    // Shows a spinner in the field while the files are being sent.
     loading?: boolean;
     name?: string;
     id?: string;

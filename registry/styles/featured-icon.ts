@@ -1,7 +1,4 @@
 /* oxlint-disable shadcn/no-raw-colors -- Untitled's featured-icon palette (utility colours) is the point of this file. */
-// Featured Icon's look, shared by both bases. Copied from Untitled UI's Featured Icon: a framed
-// icon in six themes, four sizes (Untitled's sm to xl; `default` is its sm) and five colours.
-// `default` is Untitled's brand colour, which is neutral in a monochrome theme.
 export const featuredIconSizeNames = ["default", "md", "lg", "xl"] as const;
 export const featuredIconColorNames = [
     "default",

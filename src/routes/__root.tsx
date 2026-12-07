@@ -4,7 +4,6 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 
-// Runs before first paint so a dark-mode visitor never sees a light flash.
 const themeScript = `(() => {
     let theme = null;
     try { theme = localStorage.getItem("theme"); } catch {}

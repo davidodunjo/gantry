@@ -6,7 +6,6 @@ import type { FieldDemo } from "@/hooks/useFieldDemo";
 
 type InputOtpDemoPreviewProps = { demo: FieldDemo<InputOtpSize>; base: ComponentBase };
 
-// The largest boxes are 64px, so they take four digits to fit a phone.
 function InputOtpDemoPreview({ demo, base }: InputOtpDemoPreviewProps) {
     const { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } =
         base === "base" ? BaseInputOtp : UiSdkInputOtp;

@@ -4,7 +4,6 @@ import type { ComponentBase } from "@/configs/componentBases";
 
 type ContextMenuDemoPreviewProps = { base: ComponentBase };
 
-// Untitled UI's context menu example: a dashed area that opens the menu at the pointer.
 function ContextMenuDemoPreview({ base }: ContextMenuDemoPreviewProps) {
     const {
         ContextMenu,

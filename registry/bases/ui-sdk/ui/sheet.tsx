@@ -21,10 +21,8 @@ import { XClose } from "@untitledui/icons";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// A Sheet is a Dialog that slides in from an edge of the screen, as shadcn's is.
 function Sheet(props: ComponentProps<typeof Dialog>) {
     return <Dialog {...props} />;
 }
@@ -37,7 +35,6 @@ function SheetClose(props: ComponentProps<typeof DialogClose>) {
     return <DialogClose {...props} />;
 }
 
-// UI SDK puts the dialog above the page itself, so the portal only passes its children through.
 function SheetPortal({ children }: { children?: ReactNode }) {
     return children;
 }

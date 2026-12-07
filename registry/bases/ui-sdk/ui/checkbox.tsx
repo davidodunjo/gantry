@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils";
 type CheckboxProps = Omit<ComponentProps<typeof CheckboxPrimitive>, "className"> & {
     className?: string;
     size?: CheckboxSize;
-    // shadcn's Base UI prop; UI SDK spells it checked="indeterminate".
     indeterminate?: boolean;
 };
 

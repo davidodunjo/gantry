@@ -25,7 +25,6 @@ import { cn } from "@/lib/utils";
 
 export { NavigationMenuLinkHint } from "@registry/styles/navigation-menu-parts";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className" | "children"> & {
     className?: string;
     children?: ReactNode;
@@ -109,7 +108,6 @@ function NavigationMenuLink({
     bar = false,
     ...props
 }: Styled<ComponentProps<typeof NavigationMenuLinkPrimitive>> & {
-    // A top-level link in the bar, not a row in a panel.
     bar?: boolean;
 }) {
     return (

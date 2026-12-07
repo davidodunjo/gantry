@@ -9,7 +9,6 @@ const options = [
 
 const selectedOption = "local";
 
-// A name over a muted hint that says what choosing it does, never what the thing is.
 function TwoLineRowsSample() {
     return (
         <SampleSection

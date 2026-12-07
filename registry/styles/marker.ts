@@ -1,8 +1,5 @@
 import { cva } from "class-variance-authority";
 
-// Marker's look: a hairline with a short label in the middle, for "Today", "Unread messages" or
-// "Agent stopped". `default` has a quiet label; `new` fills it with the brand colour so the eye
-// lands on where unread begins. Hairlines are `border` (Untitled's border-secondary).
 export const markerVariantNames = ["default", "new"] as const;
 
 export const markerClassName =

@@ -1,8 +1,5 @@
 import { cva } from "class-variance-authority";
 
-// Kbd's look: a small key cap in the style of Untitled UI's shortcut chips (12px medium type, 4px
-// radius, a 1px border-secondary ring, muted text). `inverse` is for dark surfaces such as a
-// tooltip, where it is a faint white fill with white text. A tooltip holds a label and Kbd keys in one row.
 export const kbdVariantNames = ["default", "inverse"] as const;
 
 export const kbdVariants = cva(

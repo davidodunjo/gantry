@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 type ScrollAreaProps = Styled<ScrollAreaPrimitive.Root.Props> & {
-    // Which bars to draw. Vertical by default.
     orientation?: "vertical" | "horizontal" | "both";
 };
 

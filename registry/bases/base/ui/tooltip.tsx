@@ -2,7 +2,6 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { tooltipContentClassName, tooltipDelay, tooltipSideOffset } from "@registry/styles/tooltip";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 function TooltipProvider({ delay = tooltipDelay, ...props }: TooltipPrimitive.Provider.Props) {

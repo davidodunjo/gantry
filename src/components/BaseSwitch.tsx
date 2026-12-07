@@ -4,7 +4,6 @@ import { type ComponentBase, componentBases } from "@/configs/componentBases";
 
 const baseLabels: Record<ComponentBase, string> = { "ui-sdk": "UI SDK", base: "Base UI" };
 
-// Switches which base the page previews and installs. The choice lives in the URL, so a link keeps it.
 function BaseSwitch() {
     const { base } = useSearch({ strict: false });
     const navigate = useNavigate();

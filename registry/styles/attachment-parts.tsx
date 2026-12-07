@@ -10,8 +10,6 @@ import {
     attachmentVariants,
 } from "./attachment";
 
-// The parts without behaviour, shared by both bases. Each base adds AttachmentRemove, which wears
-// its own Button and Tooltip.
 function Attachment({
     className,
     variant = "default",
@@ -27,7 +25,6 @@ function Attachment({
     );
 }
 
-// The 32px tile: put one Untitled file icon, or an <img>, inside.
 function AttachmentIcon({ className, ...props }: ComponentProps<"div">) {
     return (
         <div
@@ -68,7 +65,6 @@ function AttachmentMeta({ className, ...props }: ComponentProps<"span">) {
     );
 }
 
-// Upload progress from 0 to 100.
 function AttachmentProgress({
     className,
     value,

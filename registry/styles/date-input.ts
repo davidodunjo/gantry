@@ -1,9 +1,3 @@
-// Date Input's look, shared by the UI SDK and Base UI versions and used inside Date Picker and Date
-// Range Picker. Copied from Untitled UI's InputDate: Input's field (bg-primary, shadow-xs, a 1px
-// border-primary ring that turns into a 2px brand ring while a segment has focus, red while
-// invalid), Input's sizes, and segments with 2px side padding and a 4px radius in tabular figures
-// that fill solid brand with white medium text while focused, uppercase text-placeholder while
-// empty, and fg-quaternary separators.
 import {
     fieldInvalidRingClassName,
     fieldSurfaceClassName,
@@ -41,7 +35,6 @@ export type DateInputProps = {
     name?: string;
     locale?: string;
     size?: DateInputSize;
-    // A leading calendar icon, as Untitled's examples show.
     icon?: boolean;
     id?: string;
     className?: string;

@@ -11,7 +11,6 @@ import {
     breadcrumbSeparatorClassName,
 } from "./breadcrumb";
 
-// Breadcrumb has no behaviour to swap, so the UI SDK and Base UI versions are the same markup.
 function Breadcrumb({ className, ...props }: ComponentProps<"nav">) {
     return (
         <nav
@@ -43,7 +42,6 @@ function BreadcrumbItem({ className, ...props }: ComponentProps<"li">) {
     );
 }
 
-// Pass your router's link as `render`, as in `render={<Link to="/docs" />}`.
 function BreadcrumbLink({
     className,
     render,

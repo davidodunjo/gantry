@@ -55,7 +55,6 @@ function Calendar({
     children,
     ...props
 }: CalendarProps) {
-    // The month is always held here, so each grid can name its own month in its header.
     const [ownMonth, setOwnMonth] = useState(
         () =>
             defaultMonth ?? firstDate(value ?? defaultValue)?.slice(0, 7) ?? todayISO().slice(0, 7),

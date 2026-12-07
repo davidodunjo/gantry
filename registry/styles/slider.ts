@@ -1,7 +1,3 @@
-// Slider's look, shared by the UI SDK and Base UI versions.
-// Copied from Untitled UI's Slider: an 8px full-radius track in bg-quaternary, a solid brand fill,
-// and a 24px white thumb with a 2px brand ring, a medium shadow and a 2px focus outline offset by
-// 2px. The control is 24px high. Brand is monochrome here, so the fill and thumb ring are `primary`.
 export const sliderClassName = "w-full";
 
 export const sliderControlClassName =

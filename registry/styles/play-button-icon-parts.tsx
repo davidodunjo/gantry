@@ -30,9 +30,6 @@ function PauseGlyph(props: SVGProps<SVGSVGElement>) {
 
 type PlayButtonIconProps = ComponentProps<"div"> & { isPlaying?: boolean };
 
-// The glyph for a video or audio control. It is only a picture: put it inside the button or link
-// that does the work, and name that button. Add `group` to the button so the icon brightens when
-// the whole button is hovered. Both bases share this markup.
 function PlayButtonIcon({ isPlaying = false, className, ...props }: PlayButtonIconProps) {
     const Glyph = isPlaying ? PauseGlyph : PlayGlyph;
     return (

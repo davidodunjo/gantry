@@ -133,7 +133,6 @@ type RatingBadgeProps = Omit<ComponentProps<"div">, "title"> & {
     theme?: (typeof ratingBadgeThemeNames)[number];
 };
 
-// An award-style badge: wreaths, stars, a title and a count. Both bases share this markup.
 function RatingBadge({
     title = "Best Design Tool",
     subtitle = "2,000+ reviews",

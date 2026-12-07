@@ -17,7 +17,6 @@ type FeaturedIconProps = Omit<ComponentProps<"div">, "color"> & {
     theme?: (typeof featuredIconThemeNames)[number];
 };
 
-// Featured Icon has no behaviour to swap, so both bases share this markup.
 function FeaturedIcon({
     className,
     icon,

@@ -32,10 +32,8 @@ import { Check, ChevronDown } from "@untitledui/icons";
 import { type ComponentProps, createContext, type ReactNode, useContext, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// The trigger and the list both read the size, so it is set once on Select.
 const SelectSizeContext = createContext<SelectSize>("default");
 
 function Select<Value = string, Multiple extends boolean | undefined = false>(
@@ -43,7 +41,6 @@ function Select<Value = string, Multiple extends boolean | undefined = false>(
 ) {
     const { size = "default", ...selectProps } = props;
 
-    // Taking size off loses the union UI SDK discriminates on multiple, so it is restored here.
     return (
         <SelectSizeContext.Provider value={size}>
             <SelectPrimitive<Value, Multiple> {...(selectProps as SelectProps<Value, Multiple>)} />
@@ -146,7 +143,6 @@ function SelectSeparator({
     );
 }
 
-// UI SDK's own arrows glide; these step a row at a time, as shadcn's do.
 function SelectScrollUpButton({ className }: { className?: string }) {
     return <SelectScrollArrow direction="up" className={className} />;
 }

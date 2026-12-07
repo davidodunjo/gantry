@@ -26,8 +26,6 @@ type PaginationProps = Omit<ComponentProps<"nav">, "onChange"> & {
     bordered?: boolean;
 };
 
-// Base UI has no pagination, so this keeps the page itself and renders buttons. The UI SDK
-// version has the same props and markup.
 function Pagination({
     className,
     page: pageProp,

@@ -36,8 +36,6 @@ import { Check, ChevronDown, SearchLg } from "@untitledui/icons";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-// UI SDK's multiple Select with a search row and a Reset / Select all footer. Choosing a row
-// toggles it and keeps the list open; the search clears when the list closes.
 function MultiSelect({
     items,
     value: valueProp,
@@ -110,8 +108,6 @@ function MultiSelect({
                 className={multiSelectContentClassName}
             >
                 <div
-                    // UI SDK focuses the highlighted option on open; the search field is the
-                    // first stop, as on Base UI, so it takes focus once the list has opened.
                     ref={(element) => {
                         if (!element) return;
                         const input = element.querySelector("input");

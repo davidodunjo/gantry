@@ -45,7 +45,6 @@ function TagDemoPreview({ base, size, content, selection, removable }: TagDemoPr
 
     return (
         <TagGroup
-            // Remounts when the mode changes so each starts with its own selection.
             key={selection}
             size={size}
             selectionMode={selection}

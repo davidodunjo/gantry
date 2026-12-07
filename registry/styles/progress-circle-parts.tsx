@@ -16,12 +16,9 @@ type ProgressCircleProps = Omit<ComponentProps<"div">, "children"> & {
     size?: ProgressCircleSize;
     shape?: "circle" | "half";
     label?: string;
-    // Replaces the centred percentage.
     children?: ReactNode;
 };
 
-// Progress Circle has no behaviour a library supplies, so the UI SDK and Base UI versions are
-// the same markup over shared styles.
 function ProgressCircle({
     value,
     min = 0,

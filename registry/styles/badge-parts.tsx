@@ -5,7 +5,6 @@ import { badgeDotClassName, badgeDotClassNames, badgeVariants } from "./badge";
 
 type BadgeProps = ComponentProps<"span"> & VariantProps<typeof badgeVariants>;
 
-// Badge has no behaviour, so the UI SDK and Base UI versions are the same markup over shared styles.
 function Badge({
     className,
     variant = "default",
@@ -24,7 +23,6 @@ function Badge({
     );
 }
 
-// A small status dot in the badge's own colour; pass the badge's variant.
 function BadgeDot({
     className,
     variant = "default",

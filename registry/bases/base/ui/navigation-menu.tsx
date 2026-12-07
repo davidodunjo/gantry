@@ -18,7 +18,6 @@ import { cn } from "@/lib/utils";
 
 export { NavigationMenuLinkHint } from "@registry/styles/navigation-menu-parts";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 function NavigationMenu({
@@ -108,9 +107,7 @@ function NavigationMenuContent({
 }
 
 type NavigationMenuLinkProps = Styled<NavigationMenuPrimitive.Link.Props> & {
-    // Marks the link for the page you are on.
     current?: boolean;
-    // A top-level link in the bar, not a row in a panel.
     bar?: boolean;
 };
 

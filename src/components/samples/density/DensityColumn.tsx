@@ -8,7 +8,6 @@ import {
 } from "@/components/samples/density/densityData";
 import { cn } from "@/lib/utils";
 
-// Every class that changes between the density samples. The markup is the same for all three.
 export type DensityStyles = {
     surface: string;
     menu: string;
@@ -16,7 +15,6 @@ export type DensityStyles = {
     menuSeparator: string;
     selectTrigger: string;
     selectList: string;
-    // A muted inset group the options sit in. `contents` when a sample has none.
     selectWell: string;
     selectItem: string;
     selectSelectedItem: string;
@@ -30,7 +28,6 @@ export type DensityStyles = {
 
 type DensityColumnProps = { styles: DensityStyles };
 
-// Batch 1's popups drawn open and side by side, so their spacing can be compared at a glance.
 function DensityColumn({ styles }: DensityColumnProps) {
     return (
         <div className="flex flex-col gap-6">

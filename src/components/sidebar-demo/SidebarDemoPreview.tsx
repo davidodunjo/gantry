@@ -56,7 +56,6 @@ function SidebarDemoPreview({ base, collapsed }: SidebarDemoPreviewProps) {
     const [current, setCurrent] = useState("Dashboard");
     const [open, setOpen] = useState(true);
 
-    // Collapsed rows are icon-only, so each gets a Tooltip with its name.
     function renderRow({ label, Icon, badge }: (typeof main)[number]) {
         const button = (
             <SidebarMenuButton

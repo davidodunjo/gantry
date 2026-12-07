@@ -40,9 +40,7 @@ function CodeBlockCopy({ code, className }: { code: string; className?: string }
 
 type CodeBlockProps = Omit<ComponentProps<"figure">, "children"> & {
     code: string;
-    // Any language Shiki knows. Shown in the header and used to colour the code.
     lang?: string;
-    // A file name for the header. Without it there is no header, only a floating copy button.
     title?: string;
     lineNumbers?: boolean;
 };

@@ -49,7 +49,6 @@ function AvatarFallback({ className, ...props }: Styled<AvatarPrimitive.Fallback
     );
 }
 
-// A status dot (online or offline) or any small mark, in the bottom-right corner.
 function AvatarBadge({
     className,
     status,

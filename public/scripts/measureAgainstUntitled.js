@@ -1,6 +1,3 @@
-// Measures an element and its direct children so a Gantry component can be compared with Untitled UI's.
-// Run on both pages: (await import("/scripts/measureAgainstUntitled.js?v=1")).measure(selector)
-// The function is self-contained, so on a page that can't import it, paste its source and call it.
 export function measure(selector) {
     const root = typeof selector === "string" ? document.querySelector(selector) : selector;
     if (!root) return JSON.stringify({ error: `Nothing matches ${selector}` });

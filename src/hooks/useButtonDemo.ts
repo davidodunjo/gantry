@@ -21,7 +21,6 @@ const iconOnlySizes = {
     xl: "icon-xl",
 } as const;
 
-// The Button page's playground state, and the full demo file it shows in the code view.
 export function useButtonDemo() {
     const [variant, setVariant] = useState<(typeof buttonDemoVariants)[number]>("default");
     const [size, setSize] = useState<(typeof buttonDemoSizes)[number]>("default");

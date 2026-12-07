@@ -2,7 +2,6 @@ import type { DensityStyles } from "@/components/samples/density/DensityColumn";
 
 const surface = "bg-popover text-popover-foreground shadow-lg ring-1 ring-border";
 
-// A: batch 1 as built, measured from Untitled. 36px rows, 24px dialog padding.
 export const currentDensity: DensityStyles = {
     surface: `${surface} rounded-lg`,
     menu: "flex w-62 flex-col py-1",
@@ -24,8 +23,6 @@ export const currentDensity: DensityStyles = {
     tooltip: "max-w-60 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground",
 };
 
-// B: Tight. Every popup shares the menu's padding: p-1, 32px rows at px-1.5, inset separators,
-// 16px dialogs with natural-width buttons on the right, a 12px tooltip with a small second line.
 export const tightDensity: DensityStyles = {
     surface: `${surface} rounded-lg`,
     menu: "flex w-56 flex-col gap-px p-1",
@@ -47,8 +44,6 @@ export const tightDensity: DensityStyles = {
     tooltip: "max-w-44 rounded-md bg-primary px-2 py-1 text-xs font-medium text-primary-foreground",
 };
 
-// C: Soft. The same tight spacing on rounder, softer surfaces: 19px menus with a 6px inset,
-// 11px rows, choices in a muted inset well with the selected one raised, as in duet's Pillow look.
 export const softDensity: DensityStyles = {
     surface: `${surface} rounded-[19px]`,
     menu: "flex w-56 flex-col gap-px p-1.5",

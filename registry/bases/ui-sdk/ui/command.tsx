@@ -42,10 +42,8 @@ import { SearchLg, XClose } from "@untitledui/icons";
 import { type ComponentProps, createContext, type ReactNode, useContext, useState } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// Gantry holds the query, unless it's passed in, so the input's clear button can empty it.
 const CommandQueryContext = createContext({ query: "", setQuery: (_query: string) => {} });
 
 function Command({
@@ -152,7 +150,6 @@ function CommandEmpty({
     return <CommandEmptyPrimitive className={cn(commandEmptyClassName, className)} {...props} />;
 }
 
-// cmdk's `heading` becomes UI SDK's group label.
 function CommandGroup({
     className,
     heading,
@@ -186,7 +183,6 @@ function CommandSeparator({
     );
 }
 
-// cmdk calls `onSelect` with the item's value; UI SDK passes the event, so Gantry converts it.
 function CommandItem({
     className,
     value,

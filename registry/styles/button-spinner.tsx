@@ -1,6 +1,5 @@
 import { buttonSpinnerClassName } from "@registry/styles/button";
 
-// Untitled UI's loading spinner: a faint track with a spinning arc.
 function ButtonSpinner() {
     return (
         <svg

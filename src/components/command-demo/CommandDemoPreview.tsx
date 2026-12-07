@@ -30,7 +30,6 @@ const groups = [
     },
 ];
 
-// Gantry's search palette, inline and in a dialog.
 function CommandDemoPreview({ base }: CommandDemoPreviewProps) {
     const parts = base === "base" ? BaseCommand : UiSdkCommand;
     const { CommandDialog } = parts;

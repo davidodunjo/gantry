@@ -8,10 +8,8 @@ import { DateInput as DateInputPrimitive, DateInputSegment } from "@ui-sdk/react
 import { Calendar } from "@untitledui/icons";
 import { cn } from "@/lib/utils";
 
-// Untitled's placeholders, shown uppercase, in place of UI SDK's dashes.
 const placeholders = { year: "yyyy", month: "mm", day: "dd" };
 
-// UI SDK's segmented date field: one small input per part, in the locale's order.
 function DateInput({
     size = "default",
     icon = false,

@@ -1,8 +1,3 @@
-// Tooltip's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's Tooltip:
-// bg-primary-solid, 12px medium white text, 8px/12px padding, an 8px radius, shadow-lg, at most
-// 320px wide, 6px from the trigger after a 300ms rest, fading and zooming in from 95% while
-// sliding 2px away from the trigger. Untitled's text-xs is 12/18px, hence leading-4.5. It shows no arrow by default, so neither does Gantry.
-
 export const tooltipDelay = 300;
 
 export const tooltipSideOffset = 6;

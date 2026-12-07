@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import SampleSection from "@/components/samples/duet/SampleSection";
 
-// A working line for anything agent-driven: a shimmering phrase and a quiet elapsed timer.
 function StatusLineSample() {
     const [elapsedSeconds, setElapsedSeconds] = useState(0);
 

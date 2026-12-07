@@ -17,7 +17,6 @@ import { cn } from "@/lib/utils";
 
 type SliderProps = Omit<ComponentProps<typeof SliderPrimitive>, "className"> & {
     className?: string;
-    // Names for each thumb of a range, which every thumb needs. Defaults to Minimum and Maximum.
     thumbLabels?: string[];
 };
 

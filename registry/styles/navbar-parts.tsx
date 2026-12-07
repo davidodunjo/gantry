@@ -11,12 +11,10 @@ import {
     navbarRowClassName,
 } from "./navbar";
 
-// Navbar has no behaviour to swap, so the UI SDK and Base UI versions are the same markup.
 function Navbar({ className, ...props }: ComponentProps<"header">) {
     return <header data-slot="navbar" className={cn(navbarClassName, className)} {...props} />;
 }
 
-// One row of the bar. The second row, `row="secondary"`, holds sub-navigation.
 function NavbarRow({
     className,
     row = "primary",
@@ -51,8 +49,6 @@ function NavbarItem({ className, ...props }: ComponentProps<"li">) {
     return <li data-slot="navbar-item" className={className} {...props} />;
 }
 
-// A nav button: a link by default, or your router's link as `render={<Link to="/" />}`.
-// `current` marks the page you are on. With only an icon, set `iconOnly` and add a Tooltip.
 function NavbarLink({
     className,
     render,

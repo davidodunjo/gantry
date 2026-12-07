@@ -23,8 +23,6 @@ export const Route = createFileRoute("/samples/component-page")({
     component: ComponentPageSamples,
 });
 
-// Three directions for the docs shell and component page. Kept after David picks one,
-// as the record of what was tried.
 function ComponentPageSamples() {
     const { sample, base = "ui-sdk" } = Route.useSearch();
 

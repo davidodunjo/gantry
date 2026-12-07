@@ -17,9 +17,6 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
-// Base UI has no resizable panels, so this is a small hand-built one with the same props as the
-// UI SDK version: sizes are percentages, a handle sits between two panels, and the drag or the
-// arrow keys move the line between them (Shift moves 10%, Home and End go to the limits).
 const DirectionContext = createContext<ResizableDirection>("horizontal");
 
 function ResizablePanelGroup({
@@ -45,7 +42,6 @@ type ResizablePanelProps = ComponentProps<"div"> & {
     maxSize?: number;
 };
 
-// Sizes grow as flex weights; a panel with no defaultSize takes an equal share of what is left.
 function ResizablePanel({
     className,
     defaultSize,
@@ -83,8 +79,6 @@ function ResizableHandle({
     const [dragging, setDragging] = useState(false);
     const horizontal = direction === "horizontal";
 
-    // Gives every panel its measured pixel size as its weight, then moves `delta` px between the
-    // two beside the handle, inside their min and max sizes.
     function move(handle: HTMLElement, start: [number, number], delta: number) {
         const panels = panelsAround(handle);
         const group = handle.parentElement;
@@ -114,7 +108,6 @@ function ResizableHandle({
             return null;
         }
 
-        // Measure every panel first, then write the sizes, so one write cannot move another's reading.
         const all = [...(handle.parentElement?.children ?? [])].filter(
             (panel): panel is HTMLElement =>
                 panel instanceof HTMLElement && panel.dataset.slot === "resizable-panel",

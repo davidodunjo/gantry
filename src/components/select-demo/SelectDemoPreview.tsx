@@ -13,7 +13,6 @@ function SelectDemoPreview({ demo, base }: SelectDemoPreviewProps) {
         </BaseSelect.SelectItem>
     ));
 
-    // Base UI's value shows labels only when it is given the items.
     if (base === "base") {
         const { Select, SelectContent, SelectTrigger, SelectValue } = BaseSelect;
 

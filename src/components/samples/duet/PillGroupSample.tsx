@@ -4,7 +4,6 @@ import SampleSection from "@/components/samples/duet/SampleSection";
 
 const groupButtonClassName = "h-7 rounded-full px-1.5 text-xs";
 
-// Related small controls share one muted pill, like duet's composer footer.
 function PillGroupSample() {
     return (
         <SampleSection

@@ -1,7 +1,3 @@
-// Message Scroller's look: a conversation viewport that rides the bottom while new messages arrive
-// and lets go the moment the reader scrolls up. The bar is the app-wide scrollbar (styles.css).
-// The jump button floats 12px above the bottom edge, centred: Button `outline` xs, fully round
-// (the other control that is a pill), with the arrow and a short label.
 export const messageScrollerClassName = "relative flex min-h-0 flex-col overflow-hidden";
 
 export const messageScrollerViewportClassName =

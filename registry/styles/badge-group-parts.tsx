@@ -10,8 +10,6 @@ import {
 
 type BadgeGroupProps = ComponentProps<"div"> & VariantProps<typeof badgeGroupVariants>;
 
-// Badge Group has no behaviour, so the UI SDK and Base UI versions are the same markup. Put it in
-// a link or button to make it clickable.
 function BadgeGroup({
     className,
     variant = "default",
@@ -41,7 +39,6 @@ function BadgeGroupAddon({ className, ...props }: ComponentProps<"span">) {
     );
 }
 
-// Untitled's trailing arrow, for the end of a leading-addon group.
 function BadgeGroupArrow({ className, ...props }: ComponentProps<typeof ArrowRight>) {
     return (
         <ArrowRight

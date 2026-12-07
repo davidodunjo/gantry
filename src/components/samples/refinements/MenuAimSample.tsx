@@ -53,14 +53,12 @@ const entries: MenuEntry[] = [
 
 const submenuWidth = 200;
 const edgeMargin = 8;
-// While aiming, a pointer that stops for this long is treated as resting where it is.
 const aimRestMilliseconds = 250;
 
 type Point = { x: number; y: number };
 
 type Options = { aims: boolean; showsArea: boolean; hasLetters: boolean };
 
-// True when `point` lies in the triangle from `apex` to the submenu's near edge.
 function isInTriangle(point: Point, apex: Point, top: Point, bottom: Point) {
     const side = (a: Point, b: Point, c: Point) =>
         (a.x - c.x) * (b.y - c.y) - (b.x - c.x) * (a.y - c.y);
@@ -80,8 +78,6 @@ type AimMenuProps = Options & {
     onRun: (label: string) => void;
 };
 
-// A menu built for this sample, styled with Gantry's menu classes: hover and keyboard as the real
-// Dropdown Menu, plus pointer aiming toward submenus and single-letter shortcuts.
 function AimMenu({
     position,
     isContext,
@@ -108,7 +104,6 @@ function AimMenu({
     const [area, setArea] = useState<Point[] | null>(null);
     const [rootPosition, setRootPosition] = useState(position);
 
-    // Keep the menu on screen.
     useLayoutEffect(() => {
         const root = rootRef.current;
         if (!root) return;
@@ -132,7 +127,6 @@ function AimMenu({
             if (anchorRef.current?.contains(target)) return;
             onClose();
         }
-        // Runs after the items' own handlers, so they still see the previous point.
         function handlePointerMove(event: PointerEvent) {
             lastPointRef.current = { x: event.clientX, y: event.clientY };
         }
@@ -181,7 +175,6 @@ function AimMenu({
         setArea(null);
     }
 
-    // The near corners of the open submenu, the base of the aiming triangle.
     function submenuEdge(): [Point, Point] | null {
         const sub = subRef.current?.getBoundingClientRect();
         if (!sub) return null;
@@ -216,7 +209,6 @@ function AimMenu({
             if (edge) setArea([lastPointRef.current, ...edge]);
         }
         if (aims && openSub >= 0 && index !== openSub && isAimingAtSubmenu(point)) {
-            // On its way to the submenu: leave everything as it is unless the pointer settles here.
             clearAimTimer();
             aimTimerRef.current = window.setTimeout(() => rest(index), aimRestMilliseconds);
             return;
@@ -297,7 +289,6 @@ function AimMenu({
                     const match = entries.find((entry) => entry.letter === key);
                     if (match) run(match.label);
                 } else {
-                    // The plain default: typeahead moves the highlight to the first row with that letter.
                     const index = entries.findIndex((entry) => entry.label.startsWith(key));
                     if (index >= 0) {
                         closeSubmenu();

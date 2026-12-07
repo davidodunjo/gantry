@@ -1,10 +1,3 @@
-// File Upload's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's
-// FileUpload: a drop zone (12px radius, a 1px border-secondary ring that becomes a 2px brand ring
-// while a file is over it, a 40px "modern" icon tile, a medium "Click to upload" link beside "or
-// drag and drop", then a 12px hint that turns red when a file is refused) and list items (the file
-// tile, a medium name, size and a status with an icon, a 24px delete button, an 8px progress bar
-// with its percentage). Items are `bar` (bordered, bar underneath) or `fill` (the item fills left
-// to right as it uploads). Spacing is Tight: 12px padding and gaps where Untitled has 16/24px.
 export const fileUploadClassName = "flex flex-col gap-3";
 
 export const fileUploadListClassName = "flex flex-col gap-2";
@@ -58,12 +51,9 @@ export function formatFileSize(bytes: number) {
 export type FileUploadItemVariant = "bar" | "fill";
 
 export type FileUploadDropZoneProps = {
-    // What can be dropped, shown under the link and red after a refusal.
     hint?: string;
-    // MIME types, wildcards or extensions, as the native accept attribute takes them.
     accept?: string;
     multiple?: boolean;
-    // Bytes per file.
     maxSize?: number;
     disabled?: boolean;
     className?: string;
@@ -74,9 +64,7 @@ export type FileUploadDropZoneProps = {
 
 export type FileUploadItemProps = {
     name: string;
-    // Bytes.
     size: number;
-    // 0 to 100.
     progress: number;
     failed?: boolean;
     variant?: FileUploadItemVariant;

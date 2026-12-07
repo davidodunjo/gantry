@@ -2,7 +2,6 @@ import { useState } from "react";
 
 export const dropdownMenuDemoContents = ["actions", "checkboxes", "radios"] as const;
 
-// The Dropdown Menu page's playground state.
 export function useDropdownMenuDemo() {
     const [content, setContent] = useState<(typeof dropdownMenuDemoContents)[number]>("actions");
     const [showStatusBar, setShowStatusBar] = useState(true);

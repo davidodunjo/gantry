@@ -1,6 +1,3 @@
-// Close Button's look, shared by both bases. Copied from Untitled UI's Close Button: a quiet icon
-// button (fg-quaternary, hover fill and darker icon) at 28/36/40/44px, with a `dark` theme for use
-// on dark surfaces (white/70 icon, white/20 hover). It wears Button's ghost variant for the rest.
 import { cva } from "class-variance-authority";
 
 export const closeButtonSizeNames = ["xs", "default", "md", "lg"] as const;

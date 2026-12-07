@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils";
 
 type CardProps = ComponentProps<"div"> & { size?: (typeof cardSizeNames)[number] };
 
-// Card has no behaviour, so the UI SDK and Base UI versions are the same markup over shared styles.
 function Card({ className, size = "default", ...props }: CardProps) {
     return (
         <div

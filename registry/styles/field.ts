@@ -1,7 +1,3 @@
-// Label and Field's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's
-// Label and HintText: a 14px medium label in text-secondary, a 14px text-tertiary hint and a red
-// error, 6px between label, control and hint. Spacing is Tight: fields in a group sit 16px apart.
-
 export const labelClassName =
     "flex cursor-default items-center gap-0.5 text-sm font-medium text-secondary-foreground select-none peer-disabled:cursor-not-allowed group-data-[disabled=true]:pointer-events-none";
 
@@ -15,7 +11,6 @@ export const fieldLegendClassName =
 export const fieldGroupClassName =
     "group/field-group @container/field-group flex w-full flex-col gap-4";
 
-// Horizontal puts a checkbox, radio or switch beside its text, 8px apart as Untitled's are.
 export const fieldClassNames = {
     base: "group/field flex w-full gap-1.5",
     vertical: "flex-col *:w-full [&>.sr-only]:w-auto",

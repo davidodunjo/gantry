@@ -21,8 +21,6 @@ type IllustrationProps = HTMLAttributes<HTMLDivElement> & {
     childrenClassName?: string;
 };
 
-// Untitled's four empty-state illustrations. The icon in the middle is `children` (a 24 to 28px
-// Untitled icon by default). No behaviour, so both bases re-export this markup.
 function Illustration({ type, size = "lg", ...props }: IllustrationProps) {
     const Component = illustrations[type];
     return <Component data-slot="illustration" data-type={type} size={size} {...props} />;

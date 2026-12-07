@@ -53,10 +53,8 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// The field and the list share the size, and the list opens against the whole field.
 const ComboboxContext = createContext<{
     size: SelectSize;
     anchorRef: RefObject<HTMLDivElement | null>;
@@ -74,7 +72,6 @@ function Combobox<Value = string, Multiple extends boolean | undefined = false>(
     const { size = "default", ...comboboxProps } = props;
     const anchorRef = useRef<HTMLDivElement | null>(null);
 
-    // Taking size off loses the union UI SDK discriminates on multiple, so it is restored here.
     return (
         <ComboboxContext.Provider value={{ size, anchorRef }}>
             <ComboboxPrimitive<Value, Multiple>
@@ -130,7 +127,6 @@ function ComboboxInput({
     children?: ReactNode;
     showTrigger?: boolean;
     showClear?: boolean;
-    // Untitled leads with a search icon. Pass null to leave it out.
     icon?: ReactNode;
 }) {
     const { size, anchorRef } = useComboboxContext();
@@ -164,7 +160,6 @@ function ComboboxContent({
     ...props
 }: Styled<ComponentProps<typeof ComboboxContentPrimitive>>) {
     const { size, anchorRef } = useComboboxContext();
-    // UI SDK reads the anchor's box on every check, so the field is passed as a live rectangle.
     const fieldAnchor = useMemo(
         () => ({
             getBoundingClientRect: () =>
@@ -221,7 +216,6 @@ function ComboboxLabel({ className, ...props }: Styled<ComponentProps<typeof Com
     return <ComboboxGroupLabel className={cn(selectLabelClassName, className)} {...props} />;
 }
 
-// UI SDK's Items part renders the filtered items, as Base UI's Collection does.
 function ComboboxCollection(props: ComponentProps<typeof ComboboxItems>) {
     return <ComboboxItems {...props} />;
 }
@@ -298,7 +292,6 @@ function ComboboxChipsInput({
     );
 }
 
-// The list anchors to the field on its own; this stays for code written for shadcn.
 function useComboboxAnchor() {
     return useRef<HTMLDivElement | null>(null);
 }

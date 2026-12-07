@@ -1,11 +1,5 @@
 import { cva } from "class-variance-authority";
 
-// Item's look. Untitled UI has no Item, so it is built from its list rows: a title in medium
-// text-primary over an optional muted one-line hint (duet idea 6: `text-sm leading-4` over
-// `text-xs leading-4`), an optional 32px icon tile or image on the start side and quiet actions on
-// the end. Variants: `default` is bare and soft on hover when it is a link or button, `outline`
-// wears Untitled's bordered surface (12px radius, border-secondary ring, shadow-xs), `muted` is
-// filled `bg-foreground/6`. Sizes: `default` is Tight (8px by 10px padding), `md` is roomier.
 export const itemVariantNames = ["default", "outline", "muted"] as const;
 
 export const itemSizeNames = ["default", "md"] as const;

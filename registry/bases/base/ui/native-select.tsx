@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 
 type NativeSelectProps = Omit<ComponentProps<"select">, "size"> & { size?: SelectSize };
 
-// The browser's own select has no behaviour to swap, so both bases share this markup.
 function NativeSelect({ className, size = "default", ...props }: NativeSelectProps) {
     return (
         <div

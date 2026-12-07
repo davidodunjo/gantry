@@ -1,6 +1,4 @@
 import type { InputSize } from "@registry/styles/input";
-// The parts of Input Group that have no behaviour to swap, shared by the UI SDK and Base UI
-// versions: the group, its addons and its text. The control and button differ per base.
 import {
     inputGroupAddonAlignClassNames,
     inputGroupAddonClassName,
@@ -35,7 +33,6 @@ export function InputGroup({ className, size = "default", ...props }: InputGroup
 
 type InputGroupAddonProps = ComponentProps<"div"> & {
     align?: keyof typeof inputGroupAddonAlignClassNames;
-    // Untitled's attached addon: a box with a divider where it meets the control.
     attached?: boolean;
 };
 
@@ -51,8 +48,6 @@ export function InputGroupAddon({
             ? inputGroupAttachedClassNames[align]
             : inputGroupAddonAlignClassNames[align];
 
-    // A press on an addon's text or icon focuses the control, as Untitled's does. Keyboard users
-    // reach the control directly, so the handler adds nothing they need.
     return (
         // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
         <div

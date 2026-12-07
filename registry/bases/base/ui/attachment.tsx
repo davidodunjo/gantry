@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
-// The remove action: a ghost icon-xs button with its name in a Tooltip.
 function AttachmentRemove({
     className,
     label = "Remove",

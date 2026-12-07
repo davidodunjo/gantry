@@ -1,8 +1,3 @@
-// Card's look, shared by the UI SDK and Base UI versions. Untitled UI has no standalone Card, so
-// this copies its card surface (TableCard on untitledui.com): 12px radius, bg-primary, a 1px
-// border-secondary ring with shadow-xs, a header with a bottom border, and a footer with a top border.
-// Sizes follow Gantry's rule: Untitled's smallest (sm) is `default`, its md is `md`.
-
 export const cardSizeNames = ["default", "md"] as const;
 
 export const cardClassName =

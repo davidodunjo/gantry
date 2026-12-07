@@ -1,9 +1,5 @@
 import { cva } from "class-variance-authority";
 
-// Bubble's look. Untitled UI has no chat parts, so it is built from Gantry's tokens: a 16px
-// radius, a 12px by 8px padding and 14/20 type. `default` is the quiet fill (`bg-foreground/6`, as
-// every pill and group), `primary` is the sender's own message (brand fill), `outline` is Untitled's
-// ring. Inside a Message the corner nearest the sender is squared, so a row reads as speech.
 export const bubbleVariantNames = ["default", "primary", "outline"] as const;
 
 export const bubbleVariants = cva(

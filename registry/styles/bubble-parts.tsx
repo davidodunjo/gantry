@@ -5,7 +5,6 @@ import { bubbleTypingClassName, bubbleVariants } from "./bubble";
 
 type BubbleProps = ComponentProps<"div"> & VariantProps<typeof bubbleVariants>;
 
-// Bubble has no behaviour to swap, so both bases share this markup.
 function Bubble({ className, variant = "default", ...props }: BubbleProps) {
     return (
         <div
@@ -17,7 +16,6 @@ function Bubble({ className, variant = "default", ...props }: BubbleProps) {
     );
 }
 
-// Three pulsing dots for a reply that is on its way. Still under reduced motion.
 function BubbleTyping({ className, ...props }: ComponentProps<"span">) {
     return (
         <span

@@ -20,7 +20,6 @@ import {
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 type ActionProps = ComponentProps<typeof AlertDialogClose> &
@@ -34,7 +33,6 @@ function AlertDialogTrigger(props: ComponentProps<typeof AlertDialogTriggerPrimi
     return <AlertDialogTriggerPrimitive {...props} />;
 }
 
-// UI SDK puts the dialog above the page itself, so the portal only passes its children through.
 function AlertDialogPortal({ children }: { children?: ReactNode }) {
     return children;
 }
@@ -122,8 +120,6 @@ function AlertDialogDescription({
     );
 }
 
-// The main action closes the dialog, as shadcn's does; run the work in onClick. Buttons are xs,
-// natural width, as in Dialog's Tight footer.
 function AlertDialogAction({ variant = "default", size = "xs", ...props }: ActionProps) {
     return <AlertDialogClose render={<Button variant={variant} size={size} />} {...props} />;
 }

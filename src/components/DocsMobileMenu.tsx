@@ -10,7 +10,6 @@ import { Menu01 } from "@untitledui/icons";
 import { useState } from "react";
 import DocsNavigation from "@/components/DocsNavigation";
 
-// Below lg the sidebar moves into a sheet that slides in from the left, opened from the top bar.
 function DocsMobileMenu() {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -36,7 +35,6 @@ function DocsMobileMenu() {
                     Gantry
                 </DrawerTitle>
 
-                {/* The list scrolls on its own so the drawer keeps its title in place. */}
                 <div className="-mx-3 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-8">
                     <DocsNavigation onNavigate={() => setIsOpen(false)} />
                 </div>

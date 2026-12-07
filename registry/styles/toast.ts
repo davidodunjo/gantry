@@ -1,11 +1,3 @@
-// Toast's look, shared by Toast and Sonner on the UI SDK and Base UI bases. Copied from Untitled UI's
-// notifications: 384px wide in the bottom-right corner (inset 16px, full width on phones), a 12px
-// radius, bg-primary_alt, shadow-lg and a 1px border-secondary_alt ring, 16px padding, Untitled's
-// 20px outline featured icon (two faint rings), 14px medium title over a 14px fg-secondary
-// description 4px apart, text actions 12px below and 12px apart, and a 36px close button 8px from the
-// corner. Below md the icon sits above the text, as Untitled's does. Icons are monochrome; errors are
-// red. The stacking and swiping belong to each base.
-
 export const toastViewportClassName =
     "fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full";
 

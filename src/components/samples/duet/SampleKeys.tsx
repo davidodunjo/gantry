@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 
 type SampleKeysProps = { keys: readonly string[]; isOnDark?: boolean };
 
-// Keyboard keys as small caps, until Gantry's Kbd component exists.
 function SampleKeys({ keys, isOnDark = false }: SampleKeysProps) {
     return (
         <span className="inline-flex gap-0.5">

@@ -32,14 +32,12 @@ import { Check, ChevronRight } from "@untitledui/icons";
 import { type ComponentProps, type ReactNode, useId } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 function DropdownMenu(props: ComponentProps<typeof MenuPrimitive>) {
     return <MenuPrimitive {...props} />;
 }
 
-// UI SDK puts the menu above the page itself, so the portal only passes its children through.
 function DropdownMenuPortal({ children }: { children?: ReactNode }) {
     return children;
 }
@@ -152,7 +150,6 @@ function DropdownMenuCheckboxItem({
 }: Omit<Styled<ComponentProps<typeof MenuCheckboxItem>>, "value"> & {
     inset?: boolean;
     children?: ReactNode;
-    // UI SDK names each checkbox item; shadcn code leaves it out, so one is generated.
     value?: string;
 }) {
     const generatedValue = useId();

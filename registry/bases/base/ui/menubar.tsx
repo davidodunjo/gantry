@@ -25,10 +25,8 @@ import {
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// The menus are Dropdown Menus, as shadcn's are; the bar links their triggers for arrow keys.
 function Menubar({ className, ...props }: Styled<MenubarPrimitive.Props>) {
     return (
         <MenubarPrimitive

@@ -59,8 +59,6 @@ function acceptsFile(file: File, accept: string | undefined) {
         });
 }
 
-// A native file input behind a styled link, plus drag and drop. File Upload has no base primitive
-// to swap, so both bases share this markup.
 function FileUploadDropZone({
     hint = "SVG, PNG, JPG or GIF (max. 800x400px)",
     accept,
@@ -149,7 +147,6 @@ function FileUploadDropZone({
     );
 }
 
-// The delete button is passed in by each base so it can wear that base's Tooltip.
 type FileUploadItemViewProps = FileUploadItemProps & { deleteAction: ReactNode };
 
 function FileUploadItemView({

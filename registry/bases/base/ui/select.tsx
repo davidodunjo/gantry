@@ -20,10 +20,8 @@ import { Check, ChevronDown, ChevronUp } from "@untitledui/icons";
 import { type ComponentProps, createContext, useContext } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// The trigger and the portalled list both read the size, so it is set once on Select.
 const SelectSizeContext = createContext<SelectSize>("default");
 
 function Select<Value, Multiple extends boolean | undefined = false>({

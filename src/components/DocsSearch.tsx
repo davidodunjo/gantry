@@ -22,11 +22,9 @@ function subscribeToNothing() {
     return () => {};
 }
 
-// The search pill and its palette, from the old Gantry: Ctrl or ⌘ K opens it from anywhere.
 function DocsSearch() {
     const [isOpen, setIsOpen] = useState(false);
     const inputId = useId();
-    // The modifier depends on the platform, which only the browser knows; the server says Ctrl.
     const modifierKeyLabel = useSyncExternalStore(
         subscribeToNothing,
         () => (/Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘" : "Ctrl"),

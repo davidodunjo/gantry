@@ -27,7 +27,6 @@ const samples = [
 
 export const Route = createFileRoute("/samples/header")({ component: HeaderSamples });
 
-// Three directions for the docs top bar, each a real-width header over a strip of page.
 function HeaderSamples() {
     return (
         <ThemeProvider>

@@ -6,7 +6,6 @@ import ThemeProvider from "@/contexts/theme-context/ThemeProvider";
 
 export const Route = createFileRoute("/_docs")({ component: DocsLayout });
 
-// A bordered sidebar, then the reading column with the floating header above it.
 function DocsLayout() {
     return (
         <ThemeProvider>

@@ -17,8 +17,6 @@ function FieldDemoPreview({ demo, base }: FieldDemoPreviewProps) {
     const { Checkbox } = base === "base" ? BaseCheckbox : UiSdkCheckbox;
     const invalid = demo.state === "invalid";
     const disabled = demo.state === "disabled";
-    // UI SDK's Field links its parts and takes the state; Base UI's is plain markup, so ids and
-    // the invalid flag go on the parts by hand.
     const fieldProps = base === "base" ? {} : { disabled, invalid };
     const labelProps = base === "base" ? { htmlFor: "field-demo-email" } : {};
     const termsLabelProps = base === "base" ? { htmlFor: "field-demo-terms" } : {};

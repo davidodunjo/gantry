@@ -3,8 +3,6 @@ import { isValidElement } from "react";
 
 export type IconProp = ComponentType<{ className?: string }> | ReactNode;
 
-// Icons arrive as a component (`icon={Home01}`) or as an element (`icon={<Home01 />}`). A component
-// gets `data-icon` so its parent can size and colour it; an element is wrapped so it can too.
 function isComponent(icon: IconProp): icon is ComponentType<{ className?: string }> {
     return (
         typeof icon === "function" ||

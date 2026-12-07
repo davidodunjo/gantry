@@ -16,8 +16,6 @@ import {
 import { type ComponentProps, type ReactNode, useMemo } from "react";
 import { cn } from "@/lib/utils";
 
-// Base UI's own Field is not used: shadcn's Field on Base UI is plain markup, with ids and htmlFor
-// set by hand, and Gantry's follows it.
 function FieldSet({ className, ...props }: ComponentProps<"fieldset">) {
     return (
         <fieldset data-slot="field-set" className={cn(fieldSetClassName, className)} {...props} />

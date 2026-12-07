@@ -20,8 +20,6 @@ const validationTypes = {
     alphanumeric: "alphanumeric",
 } as const;
 
-// shadcn's names and props on Base UI's OTP field: `onChange` and `onComplete` take the code, and
-// `pattern` is "digits", "letters" or "alphanumeric". Base UI draws each slot as its own input, and marks all of them focused together, so the active box is the one with real focus.
 type InputOTPProps = Omit<
     ComponentProps<typeof OTPFieldPrimitive.Root>,
     "className" | "length" | "onValueChange" | "onValueComplete" | "validationType"
@@ -61,7 +59,6 @@ function InputOTP({
     );
 }
 
-// Base UI numbers the slots in the order they appear, so `index` is only kept for parity.
 function InputOTPSlot({
     className,
     index: _index,

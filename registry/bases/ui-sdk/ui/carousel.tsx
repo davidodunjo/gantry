@@ -25,10 +25,8 @@ import { cn } from "@/lib/utils";
 
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// The arrows draw their chevrons from the orientation, which only the root knows.
 const OrientationContext = createContext<"horizontal" | "vertical">("horizontal");
 
-// UI SDK's Carousel, which scrolls natively with CSS snap and adds drag, loop and autoplay.
 function Carousel({
     className,
     orientation = "horizontal",
@@ -45,7 +43,6 @@ function Carousel({
     );
 }
 
-// shadcn's CarouselContent holds the scrolling window and the row of slides in one part.
 function CarouselContent({
     className,
     ...props
@@ -103,7 +100,6 @@ function CarouselNext({
     );
 }
 
-// One dot per page: pass `count`, the number of pages (slides, at one slide a page).
 function CarouselIndicators({
     count,
     className,

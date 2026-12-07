@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import CommandBlockName from "@/components/command-block/CommandBlockName";
 import CopyButton from "@/components/CopyButton";
 import { useStoredValue } from "@/hooks/useStoredValue";
-// The full URL installs with no setup, unlike @gantry/<name>, which needs a components.json entry.
 import { registryUrl } from "@/lib/registry";
 
 const packageManagers = [

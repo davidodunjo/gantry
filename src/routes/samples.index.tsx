@@ -12,7 +12,6 @@ import { ChevronRight } from "@untitledui/icons";
 import ThemeToggle from "@/components/ThemeToggle";
 import ThemeProvider from "@/contexts/theme-context/ThemeProvider";
 
-// Every sample page, newest decisions first. `waiting` marks a page with a pick still to make.
 const samples = [
     {
         to: "/samples/header-next",
@@ -54,7 +53,6 @@ const samples = [
 
 export const Route = createFileRoute("/samples/")({ component: SamplesIndex });
 
-// The landing page for samples: one row per sample page.
 function SamplesIndex() {
     return (
         <ThemeProvider>

@@ -1,7 +1,3 @@
-// Date Picker and Date Range Picker are compositions of Popover, Button, Calendar and Date Input, so
-// both bases build them from this one file by passing in their own parts. The behaviour is
-// Untitled's, with one fix: the panel edits a draft, Apply commits it and Cancel (or closing the
-// panel any other way) throws it away. Untitled's Cancel only closes and keeps the change.
 import type { CalendarProps, CalendarSize } from "@registry/styles/calendar";
 import { calendarToolbarClassName } from "@registry/styles/calendar";
 import {
@@ -95,7 +91,6 @@ function useControllable<Value>(
     return [current, set] as const;
 }
 
-// Two months side by side from 768px up, as Untitled's range calendar shows them.
 function useWideScreen() {
     return useSyncExternalStore(
         (onChange) => {
@@ -283,7 +278,6 @@ export function createDateRangePicker({
             setOpen(next);
         }
 
-        // A preset, or a date typed in, shows its start month (or its end month in the second grid).
         function pickRange(next: [string, string]) {
             setStart(next[0]);
             setEnd(next[1]);

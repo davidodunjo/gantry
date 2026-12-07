@@ -1,8 +1,3 @@
-// Carousel's look, shared by the UI SDK and Base UI versions. Untitled UI ships only an unstyled
-// Embla carousel (root, content, item, triggers, indicators), so the look is its card and
-// ButtonUtility language: slides 12px apart, round 36px arrows (90% white, 20px icons, as measured on
-// untitledui.com) floating over the slide edges and hidden when there is
-// no page that way, and 8px dot indicators under the slides, the current one in the brand colour.
 export const carouselClassName = "group/carousel relative";
 
 export const carouselViewportClassName =

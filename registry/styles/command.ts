@@ -1,11 +1,3 @@
-// Command's look, shared by the UI SDK and Base UI versions: the search palette David picked
-// (/samples/duet-ideas, section 4). Untitled UI has no free command menu, so it takes Untitled's
-// colours, ring and shadow with Gantry's Tight spacing: a 12px-radius surface with shadow-xl, a
-// borderless 44px search row (16px quiet icon, 14px text in Untitled's placeholder colour, a clear
-// button) over a border-secondary line, optional 12px tabs with the active one on bg-primary_hover,
-// groups 8px apart with 12px muted labels, 32px rows (16px muted icon, name in the foreground, an
-// optional muted hint after it), and an optional footer of key hints. In a dialog the dialog is the
-// surface.
 import { menuItemClassName } from "@registry/styles/menu";
 
 export {
@@ -50,6 +42,5 @@ export const commandKeyHintClassName = "flex items-center gap-1";
 export const commandKeyClassName =
     "grid h-4.5 min-w-4.5 place-items-center rounded-sm bg-background px-1 font-sans text-[11px] font-medium text-muted-foreground ring-1 ring-border ring-inset";
 
-// Inside CommandDialog: the dialog draws the surface, so the command drops its own.
 export const commandDialogContentClassName =
     "gap-0 overflow-hidden p-0 sm:p-0 [&_[data-slot=command]]:rounded-none [&_[data-slot=command]]:shadow-none [&_[data-slot=command]]:ring-0";

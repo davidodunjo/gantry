@@ -1,9 +1,5 @@
 import { cva } from "class-variance-authority";
 
-// Empty's look, copied from Untitled UI's empty state: a centred column at most 512px wide, an icon
-// in a 48px "modern" featured tile (white, 10px radius, ring-input, shadow-xs-skeuomorphic), a
-// medium title over a 14px muted description, then the actions 12px apart. Sizes follow Untitled's
-// sm, md and lg: the title is 16, 18 and 20px and the gaps grow with it. No background pattern.
 export const emptySizeNames = ["default", "md", "lg"] as const;
 
 export const emptyVariants = cva(

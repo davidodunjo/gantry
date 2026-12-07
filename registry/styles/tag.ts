@@ -1,6 +1,3 @@
-// Tag's look, shared by both bases. Copied from Untitled UI's Tags: an 8px-radius chip with a 1px
-// ring on bg-primary, 12/14px medium text, an optional dot, avatar, count and remove button, and
-// a selection checkbox in selectable groups. Sizes: default is Untitled's sm.
 import { cva } from "class-variance-authority";
 
 export const tagSizeNames = ["default", "md", "lg"] as const;

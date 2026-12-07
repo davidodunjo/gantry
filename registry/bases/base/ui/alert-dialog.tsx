@@ -12,7 +12,6 @@ import {
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 type ActionProps = AlertDialogPrimitive.Close.Props &
@@ -111,8 +110,6 @@ function AlertDialogDescription({
     );
 }
 
-// The main action closes the dialog, as shadcn's does; run the work in onClick. Buttons are xs,
-// natural width, as in Dialog's Tight footer.
 function AlertDialogAction({ variant = "default", size = "xs", ...props }: ActionProps) {
     return (
         <AlertDialogPrimitive.Close

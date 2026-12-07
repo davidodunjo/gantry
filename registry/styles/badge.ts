@@ -1,9 +1,4 @@
 /* oxlint-disable shadcn/no-raw-colors -- Untitled's badge palette (utility colours) is the point of this file. */
-// Badge's look, shared by both bases. Copied from Untitled UI's Badge: a 1px inset ring on a
-// tinted fill (50 over 200 in light, 950 over 800 in dark), 700 text, 500 icons. `default` is
-// Untitled's gray, which is also its brand colour in a monochrome theme; `outline` is its
-// "modern" badge (white, ring-input, shadow-xs). Sizes: default is Untitled's sm (12px type),
-// md and lg are its md and lg. Shapes: pill (Untitled's default) or square.
 import { cva } from "class-variance-authority";
 
 export const badgeVariantNames = [
@@ -24,7 +19,6 @@ export const badgeVariantNames = [
 export const badgeSizeNames = ["default", "md", "lg"] as const;
 export const badgeShapeNames = ["pill", "square"] as const;
 
-// Tailwind reads classes as whole strings, so each colour is spelled out.
 export const badgeColorClassNames = {
     default:
         "bg-neutral-50 text-neutral-700 ring-neutral-200 dark:bg-neutral-900 dark:text-neutral-300 dark:ring-neutral-700 [&_svg]:text-neutral-500",
@@ -44,7 +38,6 @@ export const badgeColorClassNames = {
     orange: "bg-orange-50 text-orange-700 ring-orange-200 dark:bg-orange-950 dark:text-orange-300 dark:ring-orange-800 [&_svg]:text-orange-500",
 } as const;
 
-// The dot's own colour, per variant.
 export const badgeDotClassNames = {
     default: "bg-neutral-500",
     outline: "bg-neutral-500",
@@ -73,7 +66,6 @@ export const badgeVariants = cva(
             shape: { pill: "rounded-full", square: "rounded-md" },
         },
         compoundVariants: [
-            // Untitled's pill is 2px wider per side than its square badge.
             {
                 shape: "pill",
                 size: "default",

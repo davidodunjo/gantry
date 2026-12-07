@@ -10,7 +10,6 @@ type ComboboxDemoPreviewProps = { demo: SelectDemo; base: ComponentBase };
 function ComboboxDemoPreview({ demo, base }: ComboboxDemoPreviewProps) {
     const disabled = demo.state === "disabled";
 
-    // Base UI filters the items it is given and renders the list from a function.
     if (base === "base") {
         const {
             Combobox,

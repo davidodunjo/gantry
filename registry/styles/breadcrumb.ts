@@ -1,6 +1,3 @@
-// Breadcrumb's look, shared by the UI SDK and Base UI versions. Untitled UI's breadcrumbs are
-// 14px medium links in text-quaternary that darken on hover, a current page in text-secondary,
-// and 16px fg-quaternary chevrons between them. Spacing is Tight: 6px between parts.
 export const breadcrumbClassName = "text-sm";
 
 export const breadcrumbListClassName =

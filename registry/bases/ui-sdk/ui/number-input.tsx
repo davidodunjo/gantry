@@ -16,7 +16,6 @@ import {
 import { ChevronDown, ChevronUp, Minus, Plus } from "@untitledui/icons";
 import { cn } from "@/lib/utils";
 
-// UI SDK's Number Input in Untitled's field: Arrow keys, Page Up/Down and held buttons step it.
 function NumberInput({
     size = "default",
     orientation = "vertical",

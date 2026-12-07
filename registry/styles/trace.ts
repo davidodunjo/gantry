@@ -1,7 +1,3 @@
-// Trace's look: the steps an agent took, as a quiet list on a hairline rail. Each step is a 20px
-// status mark (spinner while running, check when done, red alert on error, a hollow dot while
-// waiting), a 14px title, a muted duration on the end and, when it has detail, a chevron that
-// opens a monospace panel. Untitled UI has no trace; this follows its notification and list rows.
 export const traceStatusNames = ["pending", "running", "done", "error"] as const;
 
 export const traceClassName = "flex w-full flex-col text-sm";
@@ -30,7 +26,6 @@ export const traceMetaClassName = "shrink-0 text-xs leading-4.5 text-muted-foreg
 
 export const traceChevronClassName = "size-4 shrink-0 text-icon";
 
-// Open and closed share one grid, so the panel eases its height without measuring it.
 export const traceDetailClassName =
     "grid ps-8 transition-[grid-template-rows] duration-150 ease-out motion-reduce:transition-none grid-rows-[0fr] data-open:grid-rows-[1fr] [&>div]:min-h-0 [&>div]:overflow-hidden";
 

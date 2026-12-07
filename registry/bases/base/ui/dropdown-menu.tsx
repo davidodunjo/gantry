@@ -17,7 +17,6 @@ import { Check, ChevronRight } from "@untitledui/icons";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
 function DropdownMenu(props: MenuPrimitive.Root.Props) {

@@ -1,23 +1,17 @@
 import { type PointerEvent, useRef } from "react";
 
 type DragToCloseOptions = {
-    // The way the surface leaves: down for a bottom sheet, right for a right-hand sheet.
     direction: "down" | "right";
     onClose: () => void;
-    // Off, only distance counts: the surface must be dragged past half its size.
     usesVelocity?: boolean;
-    // Off, dragging past the open edge moves the surface 1:1 instead of resisting.
     resists?: boolean;
     isEnabled?: () => boolean;
 };
 
-// Faster than this (px/ms) toward the closed edge counts as a fling, however short the drag.
 const flingVelocity = 0.45;
-// Velocity is read over the last few moves only, so a drag that stops before release is not a fling.
 const velocityWindowMilliseconds = 80;
 const settleTransition = "transform 320ms cubic-bezier(0.32, 0.72, 0, 1)";
 
-// Rubber band past the open edge: the further you pull, the less it moves, never more than `size`.
 function resist(distance: number, size: number) {
     return (1 - 1 / ((Math.abs(distance) * 0.55) / size + 1)) * size * Math.sign(distance);
 }
@@ -29,8 +23,6 @@ function isInteractive(target: EventTarget) {
     );
 }
 
-// Pointer handlers that let a surface be dragged toward its closed edge and flung shut. The
-// transform is written straight to the element, so dragging never re-renders React.
 function useDragToClose({
     direction,
     onClose,
@@ -61,7 +53,6 @@ function useDragToClose({
         if (event.button !== 0 || !isEnabled() || isInteractive(event.target)) return;
 
         const element = event.currentTarget;
-        // Synthetic or already-released pointers cannot be captured; the drag still works.
         try {
             element.setPointerCapture(event.pointerId);
         } catch {}
@@ -106,7 +97,6 @@ function useDragToClose({
 
         if (!isFling && !isFar) return settle(drag.element);
 
-        // Finish at the fling's own speed, so a quick flick leaves quickly and a slow drag eases out.
         const remaining = size - drag.offset;
         const duration = Math.min(320, Math.max(120, remaining / Math.max(velocity, 1.2)));
         setTransform(
@@ -124,8 +114,6 @@ function useDragToClose({
         settle(drag.element);
     }
 
-    // Spring back, then hand transform and transition back to the component's own classes, so
-    // its close button still plays the normal exit.
     function settle(element: HTMLElement) {
         setTransform(element, 0, settleTransition);
         window.setTimeout(() => {

@@ -4,7 +4,6 @@ import type { ComponentBase } from "@/configs/componentBases";
 
 type MenubarDemoPreviewProps = { base: ComponentBase };
 
-// An editor's menus: actions with shortcuts, a submenu, a toggle and a choice.
 function MenubarDemoPreview({ base }: MenubarDemoPreviewProps) {
     const {
         Menubar,

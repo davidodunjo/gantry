@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
     VariantProps<typeof buttonVariants> & {
         className?: string;
-        // Shows the spinner and ignores presses.
         loading?: boolean;
     };
 

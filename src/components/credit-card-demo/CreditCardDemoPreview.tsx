@@ -14,7 +14,6 @@ type CreditCardDemoPreviewProps = {
 
 function CreditCardDemoPreview({ base, variant, width }: CreditCardDemoPreviewProps) {
     const CreditCard = base === "base" ? BaseCreditCard : UiSdkCreditCard;
-    // Faces with transparent fills need something behind them.
     return (
         <div className="rounded-2xl bg-linear-to-br from-foreground/40 to-foreground/70 p-6">
             <CreditCard variant={variant} width={widths[width]} />

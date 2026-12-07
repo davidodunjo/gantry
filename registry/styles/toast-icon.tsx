@@ -9,7 +9,6 @@ const icons = {
     loading: Loading02,
 };
 
-// Untitled UI's outline featured icon for a toast's type. A plain toast has none.
 function ToastIcon({ type }: { type?: string }) {
     const Icon = type ? icons[type as keyof typeof icons] : undefined;
     if (!Icon) return null;

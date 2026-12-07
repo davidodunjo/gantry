@@ -9,7 +9,6 @@ type ButtonProps = Omit<ComponentProps<typeof ButtonPrimitive>, "className" | "c
     VariantProps<typeof buttonVariants> & {
         className?: string;
         children?: ReactNode;
-        // Shows the spinner and ignores presses. Returning a Promise from onClick does the same.
         loading?: boolean;
     };
 

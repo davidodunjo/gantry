@@ -5,7 +5,6 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 
-// The jump button: hidden (and out of the tab order) while the reader is at the bottom.
 function MessageScrollerJump({
     className,
     children = "Jump to latest",
@@ -31,7 +30,6 @@ function MessageScrollerJump({
     );
 }
 
-// The scroller with its jump button in place.
 function MessageScroller(props: ComponentProps<typeof MessageScrollerRoot>) {
     return <MessageScrollerRoot jump={<MessageScrollerJump />} {...props} />;
 }

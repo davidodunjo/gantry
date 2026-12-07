@@ -1,9 +1,3 @@
-// Tabs' look, shared by the UI SDK and Base UI versions.
-// Copied from Untitled UI's Tabs: `default` is its "button-border" (a 10px-radius well, filled bg-foreground/6 as Gantry's one look says,
-// items that lift to a raised tab, bg-thumb with the skeuomorphic shadow) and `line` is its
-// "underline" (a 1px baseline with a 2px bar under the selected tab; a left bar when vertical).
-// Sizes are Untitled's 14px and 16px type. Weight is medium, not semibold. Spacing is Tight:
-// 32px tabs in a 4px well.
 export const tabsVariantNames = ["default", "line"] as const;
 
 export const tabsSizeNames = ["default", "md"] as const;

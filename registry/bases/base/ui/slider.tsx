@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 
 type SliderProps = Omit<SliderPrimitive.Root.Props, "className"> & {
     className?: string;
-    // Names for each thumb of a range, which every thumb needs. Defaults to Minimum and Maximum.
     thumbLabels?: string[];
 };
 

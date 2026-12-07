@@ -5,7 +5,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "@registry/bases/base/ui
 import type { DateRangePickerProps } from "@registry/styles/date-picker";
 import { createDateRangePicker } from "@registry/styles/date-picker-parts";
 
-// An outline button that opens presets, a two-month range calendar and start and end date fields.
 const DateRangePicker = createDateRangePicker({
     Popover,
     PopoverTrigger,

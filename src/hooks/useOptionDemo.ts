@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useFieldDemo } from "@/hooks/useFieldDemo";
 
-// The form-field playground (size and state) plus one page-specific option, such as Calendar's mode.
 export function useOptionDemo<Size extends string, Option extends string>(
     initialSize: Size,
     initialOption: Option,

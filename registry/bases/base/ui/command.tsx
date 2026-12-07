@@ -40,12 +40,8 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// Base UI has no command menu. Its Autocomplete, always open and inline, gives the search field,
-// keyboard highlight and Enter; Base UI filters only an `items` array, so Gantry filters shadcn's
-// JSX items itself by their text, `value` and `keywords`, as cmdk does.
 const CommandContext = createContext({ query: "", setQuery: (_query: string) => {} });
 
 function textOf(node: ReactNode): string {
@@ -153,7 +149,6 @@ function CommandList({ className, ...props }: Styled<AutocompletePrimitive.List.
     );
 }
 
-// Shown while no item matches; CSS hides it as soon as the command holds one.
 function CommandEmpty({ className, ...props }: ComponentProps<"div">) {
     return (
         <div
@@ -195,7 +190,6 @@ function CommandGroup({
     );
 }
 
-// Separators step aside while searching, as cmdk's do.
 function CommandSeparator({ className, ...props }: Styled<AutocompletePrimitive.Separator.Props>) {
     const { query } = useContext(CommandContext);
     if (query) return null;

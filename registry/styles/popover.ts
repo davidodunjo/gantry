@@ -1,9 +1,3 @@
-// Popover's look, and the floating surface every Gantry popup shares (Popover, Dropdown Menu,
-// Context Menu, Select, Combobox). Copied from Untitled UI's popovers: an 8px radius, bg-primary,
-// shadow-lg and a 1px border-secondary_alt ring, fading in over 150ms ease-out while sliding 2px
-// away from the trigger, and out over 100ms ease-in. Untitled has no free-content popover, so the
-// padding and type follow its card's smallest size.
-
 export const popupSurfaceClassName =
     "rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border outline-hidden";
 

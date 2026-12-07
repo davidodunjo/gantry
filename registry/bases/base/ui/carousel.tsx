@@ -21,9 +21,6 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
-// Base UI has no carousel, so this one is hand-built on native scrolling: the viewport scrolls and
-// snaps with CSS, slides report how much of them is in view, and the arrows and dots move the
-// viewport with scrollIntoView. It has no drag-with-mouse, loop or autoplay (UI SDK's does).
 type CarouselContextValue = {
     orientation: CarouselOrientation;
     setViewport: (element: HTMLElement | null) => void;
@@ -55,7 +52,6 @@ function Carousel({
     const [slides, setSlides] = useState<HTMLElement[]>([]);
     const [visible, setVisible] = useState<number[]>([0]);
 
-    // Keep the slide list current and label each one "2 of 5".
     useEffect(() => {
         const content = viewport?.firstElementChild;
         if (!viewport || !content) return;
@@ -74,7 +70,6 @@ function Carousel({
         return () => observer.disconnect();
     }, [viewport]);
 
-    // A slide counts as in view once half of it shows.
     useEffect(() => {
         if (!viewport || slides.length === 0) return;
         const seen = new Set<number>();
@@ -152,11 +147,9 @@ function Carousel({
     );
 }
 
-// shadcn's CarouselContent holds the scrolling window and the row of slides in one part.
 function CarouselContent({ className, ...props }: ComponentProps<"div">) {
     const { orientation, setViewport } = useCarousel();
 
-    // The viewport takes focus so the arrow keys can page it, as UI SDK's does.
     return (
         <div
             ref={setViewport}
@@ -234,8 +227,6 @@ function CarouselNext({ className, ...props }: ComponentProps<"button">) {
     );
 }
 
-// One dot per page: pass `count`, the number of pages (slides, at one slide a page). Arrow keys
-// move between the dots and show their slide.
 function CarouselIndicators({
     count,
     className,

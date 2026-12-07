@@ -1,9 +1,3 @@
-// Sidebar's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's app
-// navigation (sidebar-simple): a bg-primary column with a border-secondary edge, nav rows with a
-// 6px radius, 14px medium text-secondary and a 20px fg-quaternary icon, a bg-secondary current
-// row, a bg-primary_hover hover, collapsible groups that nest children under a 40px inset,
-// sub-headings in 12px text-quaternary, and a footer for account and support. Spacing is Tight:
-// 32px rows, 8px column padding, 256px wide (Untitled's is 280px), 56px when collapsed to icons.
 export const sidebarCollapsibleNames = ["none", "icon"] as const;
 
 export const sidebarSideNames = ["left", "right"] as const;
@@ -29,7 +23,6 @@ export const sidebarSeparatorClassName = "mx-2 my-1 h-px shrink-0 bg-border";
 
 export const sidebarGroupClassName = "flex flex-col gap-px";
 
-// Untitled's sub-heading: 12px medium text-quaternary above the rows.
 export const sidebarGroupLabelClassName =
     "flex h-6 items-center px-2 text-xs leading-4.5 font-medium text-icon-hover transition-opacity duration-200 group-data-[state=collapsed]/sidebar:group-data-[collapsible=icon]/sidebar:h-0 group-data-[state=collapsed]/sidebar:group-data-[collapsible=icon]/sidebar:opacity-0";
 
@@ -48,7 +41,6 @@ export const sidebarMenuBadgeClassName =
 export const sidebarMenuChevronClassName =
     "ms-auto size-4 shrink-0 stroke-[2.5px] text-icon transition-transform duration-150 group-aria-expanded/menu-button:-scale-y-100";
 
-// Children sit under a 40px inset (Untitled's collapsible-child), so the parent's icon stays the anchor.
 export const sidebarMenuSubClassName =
     "flex min-w-0 flex-col gap-px py-px ps-8 group-data-[state=collapsed]/sidebar:group-data-[collapsible=icon]/sidebar:hidden";
 

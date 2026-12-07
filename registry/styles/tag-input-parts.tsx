@@ -5,11 +5,6 @@ import {
     tagInputTagClassName,
     tagInputTagSizes,
 } from "@registry/styles/tag-input";
-// Tag Input's behaviour, shared by both bases, which pass in their own text input. Enter adds what
-// was typed as a tag (trimmed, refused when empty, a duplicate, over maxTags or failing validate).
-// Backspace or ArrowLeft at the start of an empty field moves to the last tag; on a tag, Backspace
-// or Delete removes it, the arrows move between tags, and ArrowRight past the last returns to the
-// field. Each tag's remove button also removes it, as in Untitled's.
 import { Tag, TagGroup } from "@registry/styles/tag-parts";
 import {
     type ComponentProps,
@@ -88,7 +83,6 @@ export function createTagInput(Input: TextInput) {
 
         function remove(index: number) {
             commit(tags.filter((_, position) => position !== index));
-            // Focus moves to the tag that took its place, or back to the field, once it has rendered.
             pendingFocus.current = tags.length > 1 ? Math.min(index, tags.length - 2) : -1;
         }
 
@@ -132,7 +126,6 @@ export function createTagInput(Input: TextInput) {
         }
 
         return (
-            // Pressing anywhere in the field types into it, as Untitled's does.
             // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- the input inside takes the keys.
             <div
                 data-slot="tag-input"

@@ -1,9 +1,4 @@
 /* oxlint-disable shadcn/no-raw-colors -- Untitled's badge palette (utility colours) is the point of this file. */
-// Badge Group's look, shared by both bases. Copied from Untitled UI's Badge Group (light theme):
-// a pill on a tinted fill with a white addon pill inside, darkening on hover. `outline` is its
-// "modern" theme (white, ring-input, shadow-xs, 10px radius, square addon). `default` is
-// Untitled's gray, which is also its brand colour in a monochrome theme. Sizes: default is
-// Untitled's md (12px type), md is its lg.
 import { cva } from "class-variance-authority";
 
 export const badgeGroupVariantNames = [
@@ -54,9 +49,7 @@ export const badgeGroupVariants = cva(
     },
 );
 
-// The inner pill. Its fill and ring follow the group's colour through `group-*` variants.
 export const badgeGroupAddonClassName =
     "inline-flex items-center font-medium group-data-[align=leading]/badge-group:mr-2 group-data-[align=trailing]/badge-group:ml-2 group-data-[size=default]/badge-group:group-data-[align=leading]/badge-group:px-2 group-data-[size=default]/badge-group:group-data-[align=trailing]/badge-group:pr-1.5 group-data-[size=default]/badge-group:group-data-[align=trailing]/badge-group:pl-2 group-data-[size=md]/badge-group:group-data-[align=leading]/badge-group:px-2.5 group-data-[size=md]/badge-group:group-data-[align=trailing]/badge-group:pr-2 group-data-[size=md]/badge-group:group-data-[align=trailing]/badge-group:pl-2.5 rounded-full bg-background py-0.5 text-current ring-1 ring-inset group-data-[variant=default]/badge-group:ring-neutral-200 group-data-[variant=destructive]/badge-group:ring-red-200 group-data-[variant=success]/badge-group:ring-green-200 group-data-[variant=warning]/badge-group:ring-yellow-200 group-data-[variant=outline]/badge-group:rounded-md group-data-[variant=outline]/badge-group:shadow-xs group-data-[variant=outline]/badge-group:ring-input dark:bg-neutral-950 dark:group-data-[variant=default]/badge-group:ring-neutral-700 dark:group-data-[variant=destructive]/badge-group:ring-red-800 dark:group-data-[variant=success]/badge-group:ring-green-800 dark:group-data-[variant=warning]/badge-group:ring-yellow-800 [&_svg]:size-3 [&_svg]:stroke-3 group-data-[align=trailing]/badge-group:[&_svg]:ml-0.5";
 
-// The leading arrow Untitled draws after the text.
 export const badgeGroupIconClassName = "ml-1 size-4";

@@ -3,8 +3,6 @@ import { ArrowUp, Microphone02, Plus, Square } from "@untitledui/icons";
 import { useState } from "react";
 import SampleSection from "@/components/samples/duet/SampleSection";
 
-// A prompt field for AI apps: a soft pill whose edge and glow rise on focus, send only once
-// there is text, and send turning into Stop while the reply runs.
 function PromptFieldSample() {
     const [text, setText] = useState("");
     const [isRunning, setIsRunning] = useState(false);

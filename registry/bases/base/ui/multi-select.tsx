@@ -26,8 +26,6 @@ import { Check, ChevronDown, SearchLg } from "@untitledui/icons";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-// Base UI has no searchable multiple Select, so this is its multiple Combobox with the search field
-// inside the popup and a Select-style trigger: choosing a row toggles it and keeps the list open.
 function MultiSelect({
     items,
     value: valueProp,
@@ -64,7 +62,6 @@ function MultiSelect({
             itemToStringLabel={(item) => labels.get(item) ?? item}
             value={value}
             onValueChange={(next) => commit(next)}
-            // Keep the search while rows are toggled, as Untitled does; it still clears on close.
             onInputValueChange={(_, details) => {
                 if (details.isItemPress) details.cancel();
             }}

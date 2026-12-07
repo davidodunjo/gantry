@@ -9,15 +9,10 @@ import {
 import { type ComponentProps, createContext, useContext, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry's additions to shadcn's Command, the same on both bases: tabs, a hint after an item's name,
-// and a footer of key hints. Plain React, because neither base has them.
-
 type TabsContextValue = { value: string; setValue: (value: string) => void };
 
 const CommandTabsContext = createContext<TabsContextValue | null>(null);
 
-// Tabs that ← and → switch while the search field has focus, once the caret is at that end of the
-// text, so editing the query still works. Show the matching results for `value` yourself.
 function CommandTabs({
     value: controlledValue,
     defaultValue = "",
@@ -109,7 +104,6 @@ function CommandTab({
     );
 }
 
-// A quiet description after an item's name.
 function CommandHint({ className, ...props }: ComponentProps<"span">) {
     return (
         <span data-slot="command-hint" className={cn(commandHintClassName, className)} {...props} />
@@ -126,7 +120,6 @@ function CommandFooter({ className, ...props }: ComponentProps<"div">) {
     );
 }
 
-// One hint in the footer: the keys, then what they do.
 function CommandKeyHint({
     keys,
     children,

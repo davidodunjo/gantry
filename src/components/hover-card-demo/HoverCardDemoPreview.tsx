@@ -4,7 +4,6 @@ import type { ComponentBase } from "@/configs/componentBases";
 
 type HoverCardDemoPreviewProps = { base: ComponentBase };
 
-// A profile preview on a link, the case hover cards are for.
 function HoverCardDemoPreview({ base }: HoverCardDemoPreviewProps) {
     const { HoverCard, HoverCardContent, HoverCardTrigger } =
         base === "base" ? BaseHoverCard : UiSdkHoverCard;

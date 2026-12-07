@@ -18,8 +18,6 @@ type Side = "right" | "bottom";
 
 type FlingSheetProps = { side: Side; usesVelocity: boolean; resists: boolean };
 
-// The real UI SDK Sheet, dragged by its body. Release decides: a fling toward the edge closes it
-// however short the drag; otherwise it must pass half its size, or it springs back.
 function FlingSheet({ side, usesVelocity, resists }: FlingSheetProps) {
     const [isOpen, setIsOpen] = useState(false);
     const drag = useDragToClose({

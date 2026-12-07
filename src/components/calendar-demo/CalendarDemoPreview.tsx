@@ -13,7 +13,6 @@ type CalendarDemoPreviewProps = {
     base: ComponentBase;
 };
 
-// Two months for a range on wider screens, as Untitled's range calendar shows them.
 function CalendarDemoPreview({ demo, base }: CalendarDemoPreviewProps) {
     const Calendar = base === "base" ? BaseCalendar : UiSdkCalendar;
     const range = demo.option === "range";

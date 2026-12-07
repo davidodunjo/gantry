@@ -8,7 +8,6 @@ const quietActions = [
     { id: "like", label: "Good response", Icon: ThumbsUp },
 ] as const;
 
-// Small things duet does: grey text selection, quiet 24px action buttons, one red for destruction.
 function DetailsSample() {
     return (
         <SampleSection

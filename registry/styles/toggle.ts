@@ -1,7 +1,3 @@
-// Toggle's look, shared by the UI SDK and Base UI versions, and Toggle Group's items.
-// Untitled has no toggle button, so it wears Button's sizes, 8px radius, type and 100ms linear
-// transitions. `default` is quiet like a ghost button, `outline` is Untitled's secondary button
-// (white, 1px border-primary ring, skeuomorphic shadow). Pressed is a step darker than hover.
 import { cva } from "class-variance-authority";
 
 export const toggleVariantNames = ["default", "outline"] as const;
@@ -31,7 +27,6 @@ export const toggleVariants = cva(
     },
 );
 
-// Toggle Group: items sit apart at `spacing` (a multiple of 4px) or, at 0, joined into one bar.
 export const toggleGroupClassName =
     "group/toggle-group flex w-fit flex-row items-center gap-(--toggle-group-gap) data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch";
 

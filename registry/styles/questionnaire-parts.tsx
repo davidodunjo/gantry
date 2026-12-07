@@ -43,14 +43,10 @@ type QuestionnaireProps = Omit<ComponentProps<"form">, "onSubmit" | "defaultValu
     value?: string[];
     defaultValue?: string[];
     onValueChange?: (value: string[]) => void;
-    // Pick several answers (checkboxes) instead of one (radios).
     multiple?: boolean;
     onSubmit?: (value: string[]) => void;
 };
 
-// The question and its answers, as a form. It has no overlay or popup to swap, so both bases
-// share it. One answer is a radio group (arrows move and pick), several are checkboxes (Space
-// toggles); the number keys 1 to 9 pick the matching row from anywhere inside.
 function Questionnaire({
     className,
     value: valueProp,
@@ -167,7 +163,6 @@ function QuestionnaireOptions({ className, onKeyDown, ...props }: ComponentProps
 type QuestionnaireOptionProps = Omit<ComponentProps<"button">, "value" | "children"> & {
     value: string;
     label: ReactNode;
-    // One muted line under the label.
     hint?: ReactNode;
 };
 
@@ -183,7 +178,6 @@ function QuestionnaireOption({
     const { value: selected, isMultiple, toggle } = useQuestionnaire();
     const ref = useRef<HTMLButtonElement>(null);
     const isChecked = selected.includes(value);
-    // Radios keep one tab stop, the picked row; while nothing is picked every row can be tabbed to.
     const isTabStop = isMultiple || isChecked || selected.length === 0;
 
     function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {

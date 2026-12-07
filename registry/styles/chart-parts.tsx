@@ -29,7 +29,6 @@ function useChart() {
     return context;
 }
 
-// A series' label and colour, from the config.
 function seriesOf(config: ChartConfig, key: string, index: number) {
     return {
         label: config[key]?.label ?? key,
@@ -37,10 +36,6 @@ function seriesOf(config: ChartConfig, key: string, index: number) {
     };
 }
 
-// Holds a chart: it turns the config into `--color-<key>` variables, applies Gantry's axis and grid
-// look to recharts' output and keeps a 16:9 box. Put one recharts chart inside it; recharts'
-// ResponsiveContainer sizes it. Chart has no
-// behaviour a base could swap, so both bases share this markup.
 function ChartContainer({
     config,
     className,
@@ -50,8 +45,6 @@ function ChartContainer({
     config: ChartConfig;
     children: ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"];
 }) {
-    // Every series colour is a custom property on the container: the keys come from the config, so
-    // the lint cannot check them, but each one starts with "--color-".
     const variables = Object.fromEntries(
         Object.keys(config).map((key, index) => [
             `--color-${key}`,
@@ -76,8 +69,6 @@ function ChartContainer({
     );
 }
 
-// The legend: a dot and a label for each series. Give it `payload` (as recharts' Legend does) or
-// leave it out to list the whole config.
 function ChartLegendContent({
     payload,
     className,
@@ -110,8 +101,6 @@ function ChartLegendContent({
     );
 }
 
-// The tooltip: Untitled's dark chip with the hovered point's label over one line per series. Pass
-// recharts' tooltip props through: `<ChartTooltip content={<ChartTooltipContent />} />`.
 function ChartTooltipContent({
     active = true,
     payload,
@@ -167,8 +156,6 @@ function ChartTooltipContent({
     );
 }
 
-// recharts' own Tooltip and Legend; give them Gantry's content:
-// `<ChartTooltip content={<ChartTooltipContent />} />`, `<ChartLegend content={<ChartLegendContent />} />`.
 const ChartTooltip = RechartsPrimitive.Tooltip;
 const ChartLegend = RechartsPrimitive.Legend;
 

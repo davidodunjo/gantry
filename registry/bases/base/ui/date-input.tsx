@@ -16,9 +16,6 @@ import { Calendar } from "@untitledui/icons";
 import { type ChangeEvent, Fragment, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-// Base UI has no date field, so this one is built by hand with UI SDK's behaviour: one small input
-// per part in the locale's order, digits fill a part and move on, ArrowUp/ArrowDown step it,
-// ArrowLeft/ArrowRight move between parts, Backspace empties it and then moves back.
 function DateInput({
     size = "default",
     icon = false,
@@ -37,7 +34,6 @@ function DateInput({
     const invalid = invalidProp || field.outOfRange || undefined;
 
     return (
-        // A group of spin fields, like UI SDK's: the label names the group, each input names its part.
         <div
             role="group"
             id={id}
@@ -125,8 +121,6 @@ function valueFrom(texts: Texts) {
     return isISODate(value) ? value : null;
 }
 
-// The state and keys behind the hand-built field. Handlers read the latest parts from a ref, since
-// one key can move focus and fire the next part's events before React renders again.
 function useDateField({
     value: valueProp,
     defaultValue,
@@ -146,7 +140,6 @@ function useDateField({
     };
     const { order, separator } = dateSegmentOrder(locale);
 
-    // A new value from outside replaces what is typed, unless it is what the field already holds.
     useEffect(() => {
         if (valueProp === undefined || valueProp === emitted.current) return;
         emitted.current = valueProp;
@@ -173,7 +166,6 @@ function useDateField({
         }
     }
 
-    // Focusing another part from code keeps what was typed towards it.
     function focusPart(type: SegmentType) {
         const keep = typed.current;
         refs[type].current?.focus();
@@ -185,16 +177,13 @@ function useDateField({
         if (next) focusPart(next);
     }
 
-    // Types digits into a part, moving on as each part fills, so a pasted "12252026" works too.
     function typeDigits(start: SegmentType, digits: string) {
         let type = start;
         for (const digit of digits) {
             const length = segmentLengths[type];
             const max = maxOf(type, latest.current);
             let buffer = (typed.current + digit).slice(-length);
-            // A number too big for the part starts over from this digit.
             if (type !== "year" && Number(buffer) > max) buffer = digit;
-            // A digit that can't start a longer number fills the part on its own.
             const done = buffer.length === length || Number(buffer) * 10 > max;
             update({ [type]: done ? buffer.padStart(length, "0") : buffer });
             typed.current = done ? "" : buffer;
@@ -239,7 +228,6 @@ function useDateField({
         action();
     }
 
-    // Digits arrive as input, so phone keyboards that send no key codes work too.
     function onChange(event: ChangeEvent<HTMLInputElement>, type: SegmentType) {
         const text = latest.current[type];
         const value = event.target.value;
@@ -267,7 +255,6 @@ function useDateField({
         onFocus: () => {
             typed.current = "";
         },
-        // Leaving a part pads what was typed into it, as "3" becomes "03".
         onBlur: (type: SegmentType) => {
             const text = latest.current[type];
             if (type !== "year" && text && text.length < segmentLengths[type]) {

@@ -40,9 +40,6 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
-// Base UI has no calendar, so this one is built by hand on the same props and markup as the UI SDK
-// version: a grid per month, roving focus, arrow keys, Page Up/Down for months (Shift for years),
-// Home/End for the week, Enter or Space to pick, and Escape to drop an unfinished range.
 function Calendar({
     mode = "single",
     value: valueProp,
@@ -79,14 +76,12 @@ function Calendar({
     const rootRef = useRef<HTMLDivElement>(null);
     const headingId = useId();
 
-    // Today is read in the browser, so server and client markup agree.
     const today = useSyncExternalStore(subscribeToNothing, todayISO, () => null);
 
     const firstVisible = `${month}-01`;
     const lastVisible = addDays(addMonths(firstVisible, numberOfMonths), -1);
     const visible = (date: string) => date >= firstVisible && date <= lastVisible;
 
-    // Keep the focusable day on screen when the month changes from outside.
     const tabbable = visible(focused) ? focused : (firstDate(value) ?? firstVisible);
 
     useEffect(() => {
@@ -157,7 +152,6 @@ function Calendar({
         }
     }
 
-    // The committed range, or the one being picked from its start to the day under the pointer.
     const [rangeStart, rangeEnd] = (() => {
         if (!range) return [null, null];
         if (anchor) {
@@ -266,7 +260,6 @@ function Calendar({
                                         <tr key={week[0]}>
                                             {week.map((date) => {
                                                 const outside = date.slice(0, 7) !== gridKey;
-                                                // A date another visible month shows leaves an empty cell.
                                                 if (outside && (!showOutside || visible(date))) {
                                                     // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- an empty cell holds no date
                                                     return <td key={date} aria-hidden="true" />;
@@ -356,7 +349,6 @@ function Calendar({
     );
 }
 
-// Today never changes while the calendar is open, so nothing is subscribed to.
 const subscribeToNothing = () => () => {};
 
 function firstDate(value: CalendarValue | undefined) {

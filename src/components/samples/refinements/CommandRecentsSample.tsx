@@ -45,8 +45,6 @@ const commands: CommandEntry[] = [
 
 const maxRecents = 3;
 
-// Words that start with the query rank above matches inside a word, so the top match is the one
-// Tab can finish.
 function rank(query: string) {
     const needle = query.trim().toLowerCase();
     if (!needle) return commands;
@@ -82,7 +80,6 @@ function CommandRecentsSample() {
             : [{ label: isEmpty ? "All commands" : "Results", entries: rank(query) }];
     const flat = groups.flatMap((group) => group.entries);
     const active = flat[Math.min(activeIndex, flat.length - 1)];
-    // The ghost completion: only when the active command starts with what was typed.
     const completion =
         completesOnTab && !isEmpty && active?.label.toLowerCase().startsWith(query.toLowerCase())
             ? active.label.slice(query.length)

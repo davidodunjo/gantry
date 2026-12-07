@@ -1,7 +1,3 @@
-// Message's look. A row holds an optional avatar and a column of meta, bubbles and actions. The
-// sender's own rows (`role="user"`) sit on the end side; the other party's (`assistant`) on the
-// start side, at most 85% wide so a long reply never touches the far edge. Actions are quiet ghost
-// `icon-xs` buttons that show on hover or focus inside, and always on touch.
 export const messageRoleNames = ["assistant", "user"] as const;
 
 export const messageClassName =

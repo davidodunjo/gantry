@@ -17,11 +17,9 @@ type ButtonUtilityProps = Omit<
     VariantProps<typeof buttonUtilityVariants> & {
         color?: (typeof buttonUtilityColorNames)[number];
         icon: IconProp;
-        // The button's name: shown in a Tooltip and read aloud. Icon-only buttons always need one.
         tooltip: string;
     };
 
-// A small icon-only button. Pass `render={<Link />}` to make it a router link.
 function ButtonUtility({
     className,
     size = "default",

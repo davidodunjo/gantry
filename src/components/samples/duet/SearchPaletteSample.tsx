@@ -26,7 +26,6 @@ const groups = [
     },
 ] as const;
 
-// Gantry's Command as an app-wide search palette, drawn open.
 function SearchPaletteSample() {
     return (
         <SampleSection

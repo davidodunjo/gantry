@@ -7,11 +7,8 @@ import {
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// UI SDK tooltips already open at once while another was just open, so the provider only passes
-// its children through. It stays so code written for shadcn keeps working.
 function TooltipProvider({ children }: { children?: ReactNode; delay?: number }) {
     return children;
 }

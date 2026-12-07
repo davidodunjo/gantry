@@ -32,8 +32,6 @@ import {
     sidebarWrapperClassName,
 } from "./sidebar";
 
-// Sidebar has no behaviour a base could swap, so the UI SDK and Base UI versions are the same
-// markup. It sits in the page flow (give its parent a height); it is not fixed to the viewport.
 type SidebarContextValue = { open: boolean; setOpen: (open: boolean) => void; toggle: () => void };
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
@@ -100,7 +98,6 @@ function Sidebar({ className, side = "left", collapsible = "icon", ...props }: S
     );
 }
 
-// An icon button that opens and closes the sidebar. Wrap it in a Tooltip.
 function SidebarTrigger({ className, onClick, children, ...props }: ComponentProps<"button">) {
     const { toggle, open } = useSidebar();
 
@@ -223,8 +220,6 @@ type RenderProps = { render?: ReactElement<Record<string, unknown>> };
 type SidebarMenuButtonProps = ComponentProps<"button"> &
     RenderProps & { isActive?: boolean; hasSubmenu?: boolean };
 
-// A row: a button by default, or your router's link as `render={<Link to="/" />}`. `isActive`
-// marks the current page. With `hasSubmenu` it shows a chevron that flips with `aria-expanded`.
 function SidebarMenuButton({
     className,
     render,

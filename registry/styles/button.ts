@@ -1,8 +1,3 @@
-// Button's look, shared by the UI SDK and Base UI versions so both render identically.
-// Copied from Untitled UI's Button: sizes, rings, skeuomorphic shadow, colours per variant,
-// 100ms linear transitions, a 2px focus outline offset by 2px, 50% opacity when disabled,
-// and no press scale. Variant names follow shadcn: default is Untitled's primary, outline is
-// secondary, ghost is tertiary, link is link-gray, destructive is primary-destructive.
 import { cva } from "class-variance-authority";
 
 export const buttonVariantNames = [
@@ -30,11 +25,9 @@ export const buttonSizeNames = [
 type ButtonVariant = (typeof buttonVariantNames)[number];
 type ButtonSize = (typeof buttonSizeNames)[number];
 
-// The inner top highlight Untitled draws on solid buttons.
 const solidHighlight =
     "before:pointer-events-none before:absolute before:inset-px before:rounded-[7px] before:border before:border-white/12 before:mask-b-from-0%";
 
-// Untitled's quiet icon colours: fg-quaternary, darkening on hover.
 const quietIcons = "[&_svg]:text-icon not-data-disabled:hover:[&_svg]:text-icon-hover";
 
 const variantClassNames: Record<ButtonVariant, string> = {
@@ -70,7 +63,6 @@ export const buttonVariants = cva(
     },
 );
 
-// Hidden while loading or pending, so the spinner shows alone and the width never changes.
 export const buttonContentClassName =
     "contents group-data-loading/button:invisible group-data-pending/button:invisible";
 

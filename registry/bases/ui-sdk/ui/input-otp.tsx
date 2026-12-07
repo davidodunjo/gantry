@@ -18,8 +18,6 @@ import {
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-// shadcn's names and props on UI SDK's OTP Input: `onChange` and `onComplete` take the code,
-// and `pattern` is "digits", "letters" or "alphanumeric".
 type InputOTPProps = Omit<
     ComponentProps<typeof OTPInputPrimitive>,
     "className" | "onChange" | "pattern" | "onValueChange" | "onValueCommit"

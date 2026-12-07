@@ -23,7 +23,6 @@ function FileUploadDemoPreview({ base, variant, disabled }: FileUploadDemoPrevie
         base === "base" ? BaseUpload : UiSdkUpload;
     const [files, setFiles] = useState(initialFiles);
 
-    // The demo has no server: every unfinished file creeps forward so the bars move.
     useEffect(() => {
         const timer = setInterval(() => {
             setFiles((current) =>

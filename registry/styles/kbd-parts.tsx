@@ -5,7 +5,6 @@ import { kbdGroupClassName, kbdVariants } from "./kbd";
 
 type KbdProps = ComponentProps<"kbd"> & VariantProps<typeof kbdVariants>;
 
-// Kbd has no behaviour to swap, so both bases share this markup.
 function Kbd({ className, variant = "default", ...props }: KbdProps) {
     return (
         <kbd
@@ -17,7 +16,6 @@ function Kbd({ className, variant = "default", ...props }: KbdProps) {
     );
 }
 
-// Keys pressed together, such as ⌘ and K.
 function KbdGroup({ className, ...props }: ComponentProps<"span">) {
     return <span data-slot="kbd-group" className={cn(kbdGroupClassName, className)} {...props} />;
 }

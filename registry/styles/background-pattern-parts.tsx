@@ -15,9 +15,6 @@ type BackgroundPatternProps = Omit<SVGProps<SVGSVGElement>, "size"> & {
     size?: (typeof backgroundPatternSizeNames)[number];
 };
 
-// Untitled's four decorative backdrops, drawn in the border colour and faded toward the edges by a
-// radial mask. They are decoration: hidden from assistive tech and ignoring the pointer. Grid Check
-// has no `lg`, so it falls back to `md`. No behaviour, so both bases re-export this markup.
 function BackgroundPattern({ pattern, size, className, ...props }: BackgroundPatternProps) {
     const Pattern = patterns[pattern] as (
         p: SVGProps<SVGSVGElement> & { size?: "sm" | "md" | "lg" },

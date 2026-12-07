@@ -1,8 +1,3 @@
-// Combobox's look, shared by the UI SDK and Base UI versions. Copied from Untitled UI's ComboBox:
-// Select's field with a leading fg-quaternary search icon, a 2px brand ring while focus is inside,
-// medium text-primary input with a text-placeholder placeholder, and Select's list as wide as the
-// field. Chips borrow Untitled's small tag: a 6px radius, a 1px border-primary ring, 12px medium
-// text-secondary.
 import { fieldClassName, type SelectSize } from "@registry/styles/select";
 
 export const comboboxFieldClassName = `${fieldClassName} cursor-text focus-within:ring-2 focus-within:ring-primary has-disabled:cursor-not-allowed has-disabled:opacity-50 [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='text-'])]:text-icon`;
@@ -17,7 +12,6 @@ export const comboboxFieldSizeClassNames: Record<SelectSize, string> = {
 export const comboboxInputClassName =
     "min-w-0 flex-1 appearance-none bg-transparent font-medium text-foreground outline-none placeholder:font-normal placeholder:text-icon-hover disabled:cursor-not-allowed";
 
-// The trigger and clear buttons inside the field: quiet icons that darken on hover.
 export const comboboxFieldButtonClassName =
     "-my-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-icon outline-ring transition-colors duration-100 ease-linear hover:text-icon-hover focus-visible:outline-2 disabled:cursor-not-allowed [&_svg]:size-4 [&_svg]:stroke-[2.25px]";
 

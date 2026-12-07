@@ -49,7 +49,7 @@ const countries = [
     "United Kingdom",
 ];
 
-// Room the field keeps for typing, and what the "+3" chip needs, when chips collapse.
+const searchIconWidth = 16;
 const inputRoom = 64;
 const moreChipRoom = 36;
 const chipGap = 6;
@@ -83,8 +83,6 @@ function ComboboxChipsSample() {
     const isCollapsed = collapsesChips && !isFocused && fitCount < selected.length;
     const shownChips = isCollapsed ? selected.slice(0, fitCount) : selected;
 
-    // Count how many chips fit on one line beside the input and a "+3" chip, from a hidden copy of
-    // every chip at its natural width.
     useLayoutEffect(() => {
         const field = fieldRef.current;
         const measure = measureRef.current;
@@ -97,7 +95,7 @@ function ComboboxChipsSample() {
                 field.clientWidth -
                 Number.parseFloat(style.paddingLeft) -
                 Number.parseFloat(style.paddingRight) -
-                16 - // the search icon
+                searchIconWidth -
                 8 -
                 inputRoom;
             const widths = [...measure.children].map((chip) => (chip as HTMLElement).offsetWidth);
@@ -240,7 +238,6 @@ function ComboboxChipsSample() {
                         />
                     </div>
 
-                    {/* Every chip at its natural width, off screen, for the fold to measure. */}
                     <div
                         ref={measureRef}
                         aria-hidden="true"
@@ -262,7 +259,6 @@ function ComboboxChipsSample() {
                                 selectContentClassName("default"),
                                 "absolute top-full mt-1 w-full",
                             )}
-                            // No anchoring library here, so cap the height the way Select gets it.
                             style={{ "--available-height": "100dvh" } as CSSProperties}
                         >
                             <SelectScrollListContext.Provider value={listRef}>

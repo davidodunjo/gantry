@@ -7,7 +7,6 @@ import type { ComponentBase } from "@/configs/componentBases";
 
 type AlertDialogDemoPreviewProps = { base: ComponentBase };
 
-// Untitled UI's destructive stacked modal.
 function AlertDialogDemoPreview({ base }: AlertDialogDemoPreviewProps) {
     const {
         AlertDialog,

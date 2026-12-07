@@ -13,7 +13,6 @@ export const selectDemoPeople = [
     { value: "drew", label: "Drew Cano" },
 ];
 
-// The Select page's playground state.
 export function useSelectDemo() {
     const [size, setSize] = useState<(typeof selectDemoSizes)[number]>("default");
     const [state, setState] = useState<(typeof selectDemoStates)[number]>("idle");

@@ -17,7 +17,6 @@ import {
 
 type TraceStatus = (typeof traceStatusNames)[number];
 
-// Trace has no behaviour to swap (a button, a region and some state), so both bases share it.
 function Trace({ className, ...props }: ComponentProps<"ol">) {
     return <ol data-slot="trace" className={cn(traceClassName, className)} {...props} />;
 }
@@ -41,9 +40,7 @@ function TraceMark({ status }: { status: TraceStatus }) {
 type TraceStepProps = Omit<ComponentProps<"li">, "title"> & {
     status?: TraceStatus;
     title: ReactNode;
-    // How long it took, such as "1.2s".
     duration?: string;
-    // The detail panel: a request, a result or a log. Without it the step is a plain row.
     children?: ReactNode;
     defaultOpen?: boolean;
 };

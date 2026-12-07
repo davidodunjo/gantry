@@ -8,7 +8,6 @@ const lines = Array.from({ length: 14 }, (_, lineIndex) => ({
     text: `Message ${lineIndex + 1}: a line of conversation in a scrolling feed.`,
 }));
 
-// A feed fades into the page over its last 40px, and a round ↓ appears once you scroll up.
 function FadeEdgeSample() {
     const listRef = useRef<HTMLDivElement>(null);
     const [isAwayFromBottom, setIsAwayFromBottom] = useState(false);

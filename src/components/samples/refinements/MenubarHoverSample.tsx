@@ -46,8 +46,6 @@ const menus = [
     },
 ] as const;
 
-// The real UI SDK Menubar with its menus controlled: while one is open, entering another trigger
-// opens that one instead, as desktop menu bars do. UI SDK alone waits for a click.
 function MenubarHoverSample() {
     const [isHoverSwitching, setIsHoverSwitching] = useState(true);
     const [openMenu, setOpenMenu] = useState<string | null>(null);

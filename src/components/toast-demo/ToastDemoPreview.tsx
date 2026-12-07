@@ -6,7 +6,6 @@ import type { ComponentBase } from "@/configs/componentBases";
 
 type ToastDemoPreviewProps = { base: ComponentBase };
 
-// shadcn's Toast API: `toast.add(...)` from anywhere, shown by one <Toaster />.
 function ToastDemoPreview({ base }: ToastDemoPreviewProps) {
     const { Toaster, toast } = base === "base" ? BaseToast : UiSdkToast;
     const Button = base === "base" ? BaseButton : UiSdkButton;

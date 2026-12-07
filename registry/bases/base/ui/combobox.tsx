@@ -25,10 +25,8 @@ import { Check, ChevronDown, SearchLg, XClose } from "@untitledui/icons";
 import { createContext, type ReactNode, type RefObject, useContext, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-// Gantry passes plain class strings, so state functions are left out.
 type Styled<Props> = Omit<Props, "className"> & { className?: string };
 
-// The field and the portalled list share the size, and the list opens against the whole field.
 const ComboboxContext = createContext<{
     size: SelectSize;
     anchorRef: RefObject<HTMLDivElement | null>;
@@ -97,7 +95,6 @@ function ComboboxInput({
 }: Styled<ComboboxPrimitive.Input.Props> & {
     showTrigger?: boolean;
     showClear?: boolean;
-    // Untitled leads with a search icon. Pass null to leave it out.
     icon?: ReactNode;
 }) {
     const { size, anchorRef } = useComboboxContext();
@@ -284,7 +281,6 @@ function ComboboxChipsInput({ className, ...props }: Styled<ComboboxPrimitive.In
     );
 }
 
-// The list anchors to the field on its own; this stays for code written for shadcn.
 function useComboboxAnchor() {
     return useRef<HTMLDivElement | null>(null);
 }
